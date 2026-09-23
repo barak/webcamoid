@@ -1,0 +1,10 @@
+# QML modules registered from C++ by this source package itself. They come
+# from binaries the scanned packages already depend on, so resolve them to
+# nothing rather than letting dh_qmldeps fail over them.
+Ak
+AkControls
+Webcamoid
+ColorKeyElement
+DelayGrabElement
+FaceDetectElement
+RippleElement

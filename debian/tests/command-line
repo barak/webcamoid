@@ -1,0 +1,8 @@
+#!/bin/sh
+# The binary must at least start up and parse its command line.
+set -ex
+
+export QT_QPA_PLATFORM=offscreen
+
+webcamoid --version
+webcamoid --help

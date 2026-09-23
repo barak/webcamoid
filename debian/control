@@ -1,9 +1,9 @@
 Source: webcamoid
 Section: video
-Priority: optional
 Maintainer: Barak A. Pearlmutter <bap@debian.org>
-Build-Depends: debhelper-compat (= 13),
+Build-Depends: debhelper-compat (= 14),
 	       cmake,
+	       dh-sequence-qmldeps,
 	       pkgconf,
 	       libasound2-dev,
 	       libavcodec-dev (>= 4.0),
@@ -63,17 +63,10 @@ Vcs-Browser: https://salsa.debian.org/debian/webcamoid
 
 Package: webcamoid
 Architecture: linux-any
-Depends: qml6-module-qt-labs-folderlistmodel,
-         qml6-module-qt-labs-settings,
-         qml6-module-qtqml-models,
-         qml6-module-qtquick-controls,
-         qml6-module-qtquick-dialogs,
-         qml6-module-qtquick-templates,
-         qml6-module-qtgraphicaleffects,
-         qml6-module-qt-labs-platform,
-         webcamoid-data (= ${binary:Version}),
+Depends: webcamoid-data (= ${source:Version}),
          webcamoid-plugins (= ${binary:Version}),
          ${misc:Depends},
+         ${qml6:Depends},
          ${shlibs:Depends}
 Description: full featured webcam capture application
  webcamoid allows one to capture, save and view a video stream. It also can
@@ -180,7 +173,7 @@ Description: full featured webcam capture application - plugins
 Package: webcamoid-data
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}
+Depends: ${misc:Depends}, ${qml6:Depends}
 Description: icons and locale files for webcamoid
  webcamoid allows one to capture, save and view a video stream. It also can
  do a lot of funny things.

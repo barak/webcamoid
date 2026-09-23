@@ -1,0 +1,7 @@
+Tests: command-line
+Depends: @
+Restrictions: allow-stderr, superficial
+
+Tests: qml-modules
+Depends: @, libgl1-mesa-dri, xauth, xvfb
+Restrictions: allow-stderr
