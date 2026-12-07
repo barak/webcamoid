@@ -18,12 +18,11 @@
  */
 
 #include <QQmlContext>
-#include <qrgb.h>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 
 #include "contrastelement.h"
 
@@ -31,14 +30,11 @@ class ContrastElementPrivate
 {
     public:
         int m_contrast {0};
-
-        const QVector<quint8> &contrastTable() const;
-        QVector<quint8> initContrastTable() const;
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
 };
 
-ContrastElement::ContrastElement():
-    AkElement()
+ContrastElement::ContrastElement(): AkVideoEffect()
 {
     this->d = new ContrastElementPrivate;
 }
@@ -53,6 +49,107 @@ int ContrastElement::contrast() const
     return this->d->m_contrast;
 }
 
+bool ContrastElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/Contrast/share/shaders/contrast.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/Contrast/share/shaders/contrast.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void ContrastElement::process(QOpenGLFramebufferObject *inputFbo,
+                              QOpenGLFramebufferObject *&outputFbo,
+                              qint64 streamId,
+                              qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo
+        || outputFbo->width() != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    // Convert contrast from [-255, 255] to [-1, 1] for the shader
+    int contrast = qBound(-255, this->d->m_contrast, 255);
+    this->d->m_shader->setUniformValue("uContrast", float(contrast) / 255.0f);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void ContrastElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
 QString ContrastElement::controlInterfaceProvide(const QString &controlId) const
 {
     Q_UNUSED(controlId)
@@ -61,57 +158,11 @@ QString ContrastElement::controlInterfaceProvide(const QString &controlId) const
 }
 
 void ContrastElement::controlInterfaceConfigure(QQmlContext *context,
-                                            const QString &controlId) const
+                                                const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     context->setContextProperty("Contrast", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
     context->setContextProperty("controlId", this->objectName());
-}
-
-AkPacket ContrastElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (this->d->m_contrast == 0) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-    auto dataCt = this->d->contrastTable();
-    auto contrast = qBound(-255, this->d->m_contrast, 255);
-    size_t contrastOffset = size_t(contrast + 255) << 8;
-
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto destLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto pixel = srcLine[x];
-            auto r = dataCt[contrastOffset | qRed(pixel)];
-            auto g = dataCt[contrastOffset | qGreen(pixel)];
-            auto b = dataCt[contrastOffset | qBlue(pixel)];
-            destLine[x] = qRgba(r, g, b, qAlpha(pixel));
-        }
-    }
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
 }
 
 void ContrastElement::setContrast(int contrast)
@@ -128,27 +179,9 @@ void ContrastElement::resetContrast()
     this->setContrast(0);
 }
 
-const QVector<quint8> &ContrastElementPrivate::contrastTable() const
+void ContrastElement::reset()
 {
-    static auto contrastTable = this->initContrastTable();
-
-    return contrastTable;
-}
-
-QVector<quint8> ContrastElementPrivate::initContrastTable() const
-{
-    QVector<quint8> contrastTable;
-
-    for (int contrast = -255; contrast < 256; contrast++) {
-        double f = 259. * (255 + contrast) / (255. * (259 - contrast));
-
-        for (int i = 0; i < 256; i++) {
-            int ic = int(f * (i - 128) + 128.);
-            contrastTable << quint8(qBound(0, ic, 255));
-        }
-    }
-
-    return contrastTable;
+    this->resetContrast();
 }
 
 #include "moc_contrastelement.cpp"

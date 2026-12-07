@@ -1,4 +1,4 @@
-/* Webcamoid, camera capture application.
+ /* Webcamoid, camera capture application.
  * Copyright (C) 2019  Gonzalo Exequiel Pedone
  *
  * Webcamoid is free software: you can redistribute it and/or modify
@@ -33,9 +33,7 @@
 #include <akcaps.h>
 #include <akfrac.h>
 #include <akpacket.h>
-#include <akpluginmanager.h>
 #include <akvideopacket.h>
-#include <iak/akelement.h>
 #include <camera/NdkCameraManager.h>
 #include <media/NdkImageReader.h>
 
@@ -351,7 +349,6 @@ class CaptureNdkCameraPrivate
         bool m_permissionResultReady {false};
 #endif
 
-        AkElementPtr m_rotate {akPluginManager->create<AkElement>("VideoFilter/Rotate")};
         int m_nBuffers {4};
         Capture::TorchMode m_torchMode {Capture::Torch_Off};
 
@@ -465,6 +462,8 @@ CaptureNdkCamera::CaptureNdkCamera(QObject *parent):
 
             if (eventDispatcher)
                 eventDispatcher->processEvents(QEventLoop::AllEvents);
+
+            QThread::msleep(1);
         }
     }
 #endif
@@ -670,13 +669,7 @@ AkPacket CaptureNdkCamera::readFrame()
 
     this->d->m_mutex.unlock();
 
-    if (!this->d->m_rotate)
-        return packet;
-
-    auto angle = this->d->cameraRotation(this->d->m_curDeviceId);
-    this->d->m_rotate->setProperty("angle", angle);
-
-    return this->d->m_rotate->iStream(packet);
+    return packet;
 }
 
 bool CaptureNdkCamera::isTorchSupported() const
@@ -1067,6 +1060,11 @@ void CaptureNdkCamera::reset()
     this->resetCameraControls();
 }
 
+void CaptureNdkCamera::updateDevices()
+{
+    this->d->updateDevices();
+}
+
 CaptureNdkCameraPrivate::CaptureNdkCameraPrivate(CaptureNdkCamera *self):
     self(self)
 {
@@ -1219,16 +1217,21 @@ void CaptureNdkCameraPrivate::imageAvailable(void *context,
             int32_t iLineSize = 0;
             AImage_getPlaneRowStride(image, plane, &iLineSize);
             auto oLineSize = videoPacket.lineSize(plane);
-            auto lineSize = qMin<size_t>(iLineSize, oLineSize);
             auto widthDiv = videoPacket.widthDiv(plane);
             auto heightDiv = videoPacket.heightDiv(plane);
 
             if (pixelStride == 1) {
-                for (int y = 0; y < height; ++y) {
-                    auto ys = y >> heightDiv;
-                    auto srcLine = data + ys * iLineSize;
-                    auto dstLine = videoPacket.line(plane, y);
-                    memcpy(dstLine, srcLine, lineSize);
+                if (heightDiv == 0 && iLineSize == oLineSize) {
+                    memcpy(videoPacket.plane(plane), data, oLineSize * height);
+                } else {
+                    auto lineSize = qMin<size_t>(iLineSize, oLineSize);
+
+                    for (int y = 0; y < height; ++y) {
+                        auto ys = y >> heightDiv;
+                        auto srcLine = data + ys * iLineSize;
+                        auto dstLine = videoPacket.line(plane, y);
+                        memcpy(dstLine, srcLine, lineSize);
+                    }
                 }
             } else {
                 for (int y = 0; y < height; ++y) {
@@ -1256,20 +1259,26 @@ void CaptureNdkCameraPrivate::imageAvailable(void *context,
             int32_t iLineSize = 0;
             AImage_getPlaneRowStride(image, plane, &iLineSize);
             auto oLineSize = videoPacket.lineSize(plane);
-            auto lineSize = qMin<size_t>(iLineSize, oLineSize);
             auto heightDiv = videoPacket.heightDiv(plane);
 
-            for (int y = 0; y < height; ++y) {
-                auto ys = y >> heightDiv;
-                auto srcLine = data + ys * iLineSize;
-                auto dstLine = videoPacket.line(plane, y);
-                memcpy(dstLine, srcLine, lineSize);
+            if (heightDiv == 0 && iLineSize == oLineSize) {
+                memcpy(videoPacket.plane(plane), data, oLineSize * height);
+            } else {
+                auto lineSize = qMin<size_t>(iLineSize, oLineSize);
+
+                for (int y = 0; y < height; ++y) {
+                    auto ys = y >> heightDiv;
+                    auto srcLine = data + ys * iLineSize;
+                    auto dstLine = videoPacket.line(plane, y);
+                    memcpy(dstLine, srcLine, lineSize);
+                }
             }
 
             data += iLineSize * (height >> heightDiv);
         }
     }
 
+    videoPacket.setRotation(self->cameraRotation(self->m_curDeviceId));
     videoPacket.setPts(timestampNs);
     videoPacket.setDuration(1000000000L
                             * self->m_fps.den()

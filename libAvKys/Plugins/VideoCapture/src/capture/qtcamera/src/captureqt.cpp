@@ -32,13 +32,11 @@
 #include <akfrac.h>
 #include <akcaps.h>
 #include <akpacket.h>
-#include <akpluginmanager.h>
 #include <akvideocaps.h>
 #include <akvideoformatspec.h>
 #include <akvideopacket.h>
 #include <akcompressedvideocaps.h>
 #include <akcompressedvideopacket.h>
-#include <iak/akelement.h>
 
 #if (defined(Q_OS_ANDROID) || defined(Q_OS_MACOS)) && QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
 #include <QPermissions>
@@ -144,10 +142,6 @@ class CaptureQtPrivate
         bool m_permissionResultReady {false};
 #endif
 
-        AkElementPtr m_hslFilter {akPluginManager->create<AkElement>("VideoFilter/AdjustHSL")};
-        AkElementPtr m_contrastFilter {akPluginManager->create<AkElement>("VideoFilter/Contrast")};
-        AkElementPtr m_gammaFilter {akPluginManager->create<AkElement>("VideoFilter/Gamma")};
-        AkElementPtr m_rotateFilter {akPluginManager->create<AkElement>("VideoFilter/Rotate")};
         qint64 m_id {-1};
         AkFrac m_fps;
         bool m_isTorchSupported {false};
@@ -217,6 +211,8 @@ CaptureQt::CaptureQt(QObject *parent):
 
             if (eventDispatcher)
                 eventDispatcher->processEvents(QEventLoop::AllEvents);
+
+            QThread::msleep(1);
         }
     }
 #endif
@@ -429,15 +425,6 @@ AkPacket CaptureQt::readFrame()
     auto packet = this->d->m_videoPacket;
     this->d->m_videoPacket = {};
     this->d->m_frameMutex.unlock();
-
-    if (this->d->m_hslFilter)
-        packet = this->d->m_hslFilter->iStream(packet);
-
-    if (this->d->m_gammaFilter)
-        packet = this->d->m_gammaFilter->iStream(packet);
-
-    if (this->d->m_contrastFilter)
-        packet = this->d->m_contrastFilter->iStream(packet);
 
     return packet;
 }
@@ -726,6 +713,11 @@ void CaptureQt::reset()
     this->resetCameraControls();
 }
 
+void CaptureQt::updateDevices()
+{
+    this->d->updateDevices();
+}
+
 CaptureQtPrivate::CaptureQtPrivate(CaptureQt *self):
     self(self)
 {
@@ -737,93 +729,14 @@ CaptureQtPrivate::~CaptureQtPrivate()
 
 QVariantList CaptureQtPrivate::imageControls() const
 {
-    QVariantList controlsList;
-
-    if (this->m_hslFilter)
-        controlsList << QVariant(QVariantList {
-            "Brightness",
-            "integer",
-            -255,
-            255,
-            1,
-            0,
-            this->m_hslFilter->property("luminance").toInt(),
-            QStringList()
-        });
-
-    if (this->m_contrastFilter)
-        controlsList << QVariant(QVariantList {
-            "Contrast",
-            "integer",
-            -255,
-            255,
-            1,
-            0,
-            this->m_contrastFilter->property("contrast").toInt(),
-            QStringList()
-        });
-
-    if (this->m_hslFilter)
-        controlsList << QVariant(QVariantList {
-            "Saturation",
-            "integer",
-            -255,
-            255,
-            1,
-            0,
-            this->m_hslFilter->property("saturation").toInt(),
-            QStringList()
-        });
-
-    if (this->m_hslFilter)
-        controlsList << QVariant(QVariantList {
-            "Hue",
-            "integer",
-            -359,
-            359,
-            1,
-            0,
-            this->m_hslFilter->property("hue").toInt(),
-            QStringList()
-        });
-
-    if (this->m_gammaFilter)
-        controlsList << QVariant(QVariantList {
-            "Gamma",
-            "integer",
-            -255,
-            255,
-            1,
-            0,
-            this->m_gammaFilter->property("gamma").toInt(),
-            QStringList()
-        });
-
-    return controlsList;
+    return {};
 }
 
 bool CaptureQtPrivate::setImageControls(const QVariantMap &imageControls) const
 {
-    for (auto it = imageControls.cbegin(); it != imageControls.cend(); it++) {
-        if (it.key() == "Brightness") {
-            if (this->m_hslFilter)
-                this->m_hslFilter->setProperty("luminance", it.value());
-        } else if (it.key() == "Contrast") {
-            if (this->m_contrastFilter)
-                this->m_contrastFilter->setProperty("contrast", it.value());
-        } else if (it.key() == "Saturation") {
-            if (this->m_hslFilter)
-                this->m_hslFilter->setProperty("saturation", it.value());
-        } else if (it.key() == "Hue") {
-            if (this->m_hslFilter)
-                this->m_hslFilter->setProperty("hue", it.value());
-        } else if (it.key() == "Gamma") {
-            if (this->m_gammaFilter)
-                this->m_gammaFilter->setProperty("gamma", it.value());
-        }
-    }
+    Q_UNUSED(imageControls)
 
-    return true;
+    return false;
 }
 
 QVariantMap CaptureQtPrivate::controlStatus(const QVariantList &controls) const
@@ -873,6 +786,7 @@ void CaptureQtPrivate::frameReady(const QVideoFrame &frame)
                               videoFrame.height(),
                               this->m_fps);
         AkVideoPacket packet(videoCaps);
+        packet.setRotation(this->cameraRotation(frame));
         packet.setPts(videoFrame.startTime());
         packet.setDuration(videoFrame.endTime() - videoFrame.startTime());
         packet.setTimeBase({1, 1000000});
@@ -907,35 +821,36 @@ void CaptureQtPrivate::frameReady(const QVideoFrame &frame)
                                   videoFrame.height(),
                                   this->m_fps);
             AkVideoPacket packet(videoCaps);
+            packet.setRotation(this->cameraRotation(frame));
             packet.setPts(videoFrame.startTime());
             packet.setDuration(videoFrame.endTime() - videoFrame.startTime());
             packet.setTimeBase({1, 1000000});
             packet.setIndex(0);
             packet.setId(this->m_id);
 
-            auto lineSize = qMin<size_t>(packet.lineSize(0),
-                                         image.bytesPerLine());
+            auto height = videoFrame.height();
+            auto iLineSize = size_t(image.bytesPerLine());
+            auto oLineSize = packet.lineSize(0);
+            auto lineSize = qMin(iLineSize, oLineSize);
 
-            for (int y = 0; y < videoFrame.height(); ++y)
-                memcpy(packet.line(0, y),
-                       image.constScanLine(y),
-                       lineSize);
+            if (iLineSize == oLineSize) {
+                memcpy(packet.data(),
+                       image.constScanLine(0),
+                       oLineSize * height);
+            } else {
+                for (int y = 0; y < height; ++y)
+                    memcpy(packet.line(0, y),
+                            image.constScanLine(y),
+                            lineSize);
+            }
 
             videoPacket = packet;
         }
     }
 
     if (videoPacket) {
-        auto angle = this->cameraRotation(frame);
-
-        if (this->m_rotateFilter)
-            this->m_rotateFilter->setProperty("angle", angle);
-
         this->m_frameMutex.lockForWrite();
-        this->m_videoPacket =
-            this->m_rotateFilter?
-                this->m_rotateFilter->iStream(videoPacket):
-                videoPacket;
+        this->m_videoPacket = videoPacket;
         this->m_packetReady.wakeAll();
         this->m_frameMutex.unlock();
     }

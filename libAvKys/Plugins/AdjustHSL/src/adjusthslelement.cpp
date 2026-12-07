@@ -17,14 +17,12 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <QColor>
 #include <QQmlContext>
-#include <QVariant>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 
 #include "adjusthslelement.h"
 
@@ -34,16 +32,12 @@ class AdjustHSLElementPrivate
         int m_hue {0};
         int m_saturation {0};
         int m_luminance {0};
-        AkVideoConverter m_videoConverter {AkVideoCaps(AkVideoCaps::Format_argbpack, 0, 0, {})};
 
-        template<typename T>
-        inline T mod(T value, T mod)
-        {
-            return (value % mod + mod) % mod;
-        }
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
 };
 
-AdjustHSLElement::AdjustHSLElement(): AkElement()
+AdjustHSLElement::AdjustHSLElement(): AkVideoEffect()
 {
     this->d = new AdjustHSLElementPrivate;
 }
@@ -68,10 +62,139 @@ int AdjustHSLElement::luminance() const
     return this->d->m_luminance;
 }
 
+bool AdjustHSLElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/AdjustHSL/share/shaders/adjusthsl.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/AdjustHSL/share/shaders/adjusthsl.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void AdjustHSLElement::process(QOpenGLFramebufferObject *inputFbo,
+                               QOpenGLFramebufferObject *&outputFbo,
+                               qint64 streamId,
+                               qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo
+        || outputFbo->width() != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    // Fast path: no adjustments, just blit
+    if (this->d->m_hue == 0
+        && this->d->m_saturation == 0
+        && this->d->m_luminance == 0) {
+        outputFbo->bind();
+        this->m_gl->glViewport(0, 0, width, height);
+        this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+        this->m_gl->glActiveTexture(GL_TEXTURE0);
+        this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+
+        this->d->m_vao.bind();
+        this->d->m_shader->bind();
+        this->d->m_shader->setUniformValue("uTex", 0);
+        this->d->m_shader->setUniformValue("uHue", 0.0f);
+        this->d->m_shader->setUniformValue("uSaturation", 0.0f);
+        this->d->m_shader->setUniformValue("uLuminance", 0.0f);
+
+        this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+        this->d->m_shader->release();
+        this->d->m_vao.release();
+        outputFbo->release();
+
+        return;
+    }
+
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    // Convert int offsets to shader scale:
+    // hue: degrees, saturation/luminance: [-255,255] -> [-1,1]
+    this->d->m_shader->setUniformValue("uHue", float(this->d->m_hue));
+    this->d->m_shader->setUniformValue("uSaturation", float(this->d->m_saturation) / 255.0f);
+    this->d->m_shader->setUniformValue("uLuminance", float(this->d->m_luminance) / 255.0f);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void AdjustHSLElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
 QString AdjustHSLElement::controlInterfaceProvide(const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     return QString("qrc:/AdjustHSL/share/qml/main.qml");
 }
 
@@ -79,63 +202,8 @@ void AdjustHSLElement::controlInterfaceConfigure(QQmlContext *context,
                                                  const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     context->setContextProperty("AdjustHSL", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
     context->setContextProperty("controlId", this->objectName());
-}
-
-AkPacket AdjustHSLElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (this->d->m_hue == 0
-        && this->d->m_saturation == 0
-        && this->d->m_luminance == 0) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-   auto hue = this->d->m_hue;
-   auto saturation = this->d->m_saturation;
-   auto luminance = this->d->m_luminance;
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-
-    for (int y = 0; y < src.caps().height(); ++y) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto dstLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-
-        for (int x = 0; x < src.caps().width(); ++x) {
-            int h;
-            int s;
-            int l;
-            int a;
-            QColor(srcLine[x]).getHsl(&h, &s, &l, &a);
-            int ht = this->d->mod(h + hue, 360);
-            int st = qBound(0, s + saturation, 255);
-            int lt = qBound(0, l + luminance, 255);
-            QColor color;
-            color.setHsl(ht, st, lt, a);
-            dstLine[x] = color.rgba();
-        }
-    }
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
 }
 
 void AdjustHSLElement::setHue(int hue)
@@ -178,6 +246,13 @@ void AdjustHSLElement::resetSaturation()
 void AdjustHSLElement::resetLuminance()
 {
     this->setLuminance(0);
+}
+
+void AdjustHSLElement::reset()
+{
+    this->resetHue();
+    this->resetSaturation();
+    this->resetLuminance();
 }
 
 #include "moc_adjusthslelement.cpp"

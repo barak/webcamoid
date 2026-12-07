@@ -17,28 +17,28 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <QImage>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 #include <QQmlContext>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
 
 #include "aspectratioelement.h"
 
 class AspectRatioElementPrivate
 {
     public:
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
         int m_width {16};
         int m_height {9};
-        AkVideoConverter m_videoConverter;
+        QRgb m_backgroundColor {qRgba(0, 0, 0, 0)};
 };
 
-AspectRatioElement::AspectRatioElement(): AkElement()
+AspectRatioElement::AspectRatioElement(): AkVideoEffect()
 {
     this->d = new AspectRatioElementPrivate;
-    this->d->m_videoConverter.setAspectRatioMode(AkVideoConverter::AspectRatioMode_Expanding);
 }
 
 AspectRatioElement::~AspectRatioElement()
@@ -56,6 +56,145 @@ int AspectRatioElement::height() const
     return this->d->m_height;
 }
 
+QRgb AspectRatioElement::backgroundColor() const
+{
+    return this->d->m_backgroundColor;
+}
+
+bool AspectRatioElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/AspectRatio/share/shaders/aspectratio.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/AspectRatio/share/shaders/aspectratio.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void AspectRatioElement::process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width  = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo
+        || outputFbo->width() != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    qreal targetAspect = qreal(qMax(this->d->m_width, 1))
+                         / qreal(qMax(this->d->m_height, 1));
+    qreal inputAspect = qreal(width) / qreal(height);
+
+    int drawWidth, drawHeight;
+
+    if (inputAspect > targetAspect) {
+        drawHeight = height;
+        drawWidth = qRound(height * targetAspect);
+    } else {
+        drawWidth = width;
+        drawHeight = qRound(width / targetAspect);
+    }
+
+    int drawX = (width - drawWidth) / 2;
+    int drawY = (height - drawHeight) / 2;
+
+    float srcCropX = float(drawX) / float(width);
+    float srcCropY = 1.0f - float(drawY + drawHeight) / float(height);
+    float srcCropW = float(drawWidth) / float(width);
+    float srcCropH = float(drawHeight) / float(height);
+
+    outputFbo->bind();
+
+    float r = qRed(this->d->m_backgroundColor) / 255.0f;
+    float g = qGreen(this->d->m_backgroundColor) / 255.0f;
+    float b = qBlue(this->d->m_backgroundColor) / 255.0f;
+    float a = qAlpha(this->d->m_backgroundColor) / 255.0f;
+    this->m_gl->glClearColor(r, g, b, a);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->m_gl->glViewport(drawX, drawY, drawWidth, drawHeight);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    // Texture unit 0: source frame
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    this->d->m_shader->setUniformValue("uTex", 0);
+    this->d->m_shader->setUniformValue("uSrcCrop", srcCropX, srcCropY, srcCropW, srcCropH);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void AspectRatioElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
 QString AspectRatioElement::controlInterfaceProvide(const QString &controlId) const
 {
     Q_UNUSED(controlId)
@@ -64,41 +203,12 @@ QString AspectRatioElement::controlInterfaceProvide(const QString &controlId) co
 }
 
 void AspectRatioElement::controlInterfaceConfigure(QQmlContext *context,
-                                              const QString &controlId) const
+                                                   const QString &controlId) const
 {
     Q_UNUSED(controlId)
 
     context->setContextProperty("AspectRatio", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
     context->setContextProperty("controlId", this->objectName());
-}
-
-AkPacket AspectRatioElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (!packet)
-        return {};
-
-    int oWidth = qRound(qreal(packet.caps().height())
-                         * qMax(this->d->m_width, 1)
-                         / qMax(this->d->m_height, 1));
-    oWidth = qMin(oWidth, packet.caps().width());
-    int oHeight = qRound(qreal(packet.caps().width())
-                         * qMax(this->d->m_height, 1)
-                         / qMax(this->d->m_width, 1));
-    oHeight = qMin(oHeight, packet.caps().height());
-
-    AkVideoCaps oCaps(packet.caps());
-    oCaps.setWidth(oWidth);
-    oCaps.setHeight(oHeight);
-    this->d->m_videoConverter.setOutputCaps(oCaps);
-
-    this->d->m_videoConverter.begin();
-    auto dst = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
 }
 
 void AspectRatioElement::setWidth(int width)
@@ -119,6 +229,15 @@ void AspectRatioElement::setHeight(int height)
     emit this->heightChanged(height);
 }
 
+void AspectRatioElement::setBackgroundColor(QRgb color)
+{
+    if (this->d->m_backgroundColor == color)
+        return;
+
+    this->d->m_backgroundColor = color;
+    emit this->backgroundColorChanged(color);
+}
+
 void AspectRatioElement::resetWidth()
 {
     this->setWidth(16);
@@ -127,6 +246,18 @@ void AspectRatioElement::resetWidth()
 void AspectRatioElement::resetHeight()
 {
     this->setHeight(9);
+}
+
+void AspectRatioElement::resetBackgroundColor()
+{
+    this->setBackgroundColor(qRgba(0, 0, 0, 0));
+}
+
+void AspectRatioElement::reset()
+{
+    this->resetWidth();
+    this->resetHeight();
+    this->resetBackgroundColor();
 }
 
 #include "moc_aspectratioelement.cpp"

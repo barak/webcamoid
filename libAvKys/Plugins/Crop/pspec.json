@@ -4,8 +4,8 @@
         {
             "name": "Crop",
             "description": "Crop",
-            "id": "VideoFilter/Crop",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Crop",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

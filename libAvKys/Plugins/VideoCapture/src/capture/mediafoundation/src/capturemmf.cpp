@@ -55,6 +55,10 @@ AK_DEFINE_GUID(AK_MEDIASUBTYPE_H264, 0x34363248, 0x0000, 0x0010, 0x80, 0x00, 0x0
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_h264, 0x34363268, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_X264, 0x34363258, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_x264, 0x34363278, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_I420, 0x30323449, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_NV21, 0x3132564e, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_Y800, 0x30303859, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_Y8  , 0x20203859, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 
 Q_CORE_EXPORT HINSTANCE qWinAppInst();
 
@@ -113,21 +117,23 @@ inline RawFmtToAkFmtMap initRawFmtToAkFmt()
         {MEDIASUBTYPE_ARGB32  , AkVideoCaps::Format_argbpack},
         {MEDIASUBTYPE_ARGB4444, AkVideoCaps::Format_argb4444},
         {MEDIASUBTYPE_AYUV    , AkVideoCaps::Format_ayuvpack},
-        {MEDIASUBTYPE_IF09    , AkVideoCaps::Format_yvu410p },
+        {AK_MEDIASUBTYPE_I420 , AkVideoCaps::Format_yuv420p },
         {MEDIASUBTYPE_IYUV    , AkVideoCaps::Format_yuv420p },
         {MEDIASUBTYPE_NV12    , AkVideoCaps::Format_nv12    },
+        {AK_MEDIASUBTYPE_NV21 , AkVideoCaps::Format_nv21    },
         {MEDIASUBTYPE_RGB24   , AkVideoCaps::Format_bgr24   },
         {MEDIASUBTYPE_RGB32   , AkVideoCaps::Format_xrgbpack},
         {MEDIASUBTYPE_RGB555  , AkVideoCaps::Format_rgb555  },
         {MEDIASUBTYPE_RGB565  , AkVideoCaps::Format_rgb565  },
         {MEDIASUBTYPE_UYVY    , AkVideoCaps::Format_uyvy422 },
         {MEDIASUBTYPE_Y211    , AkVideoCaps::Format_yuyv211 },
-        {MEDIASUBTYPE_Y41P    , AkVideoCaps::Format_uyvy411 },
         {MEDIASUBTYPE_YUY2    , AkVideoCaps::Format_yuyv422 },
         {MEDIASUBTYPE_YUYV    , AkVideoCaps::Format_yuyv422 },
         {MEDIASUBTYPE_YV12    , AkVideoCaps::Format_yvu420p },
         {MEDIASUBTYPE_YVU9    , AkVideoCaps::Format_yvu410p },
         {MEDIASUBTYPE_YVYU    , AkVideoCaps::Format_yvyu422 },
+        {AK_MEDIASUBTYPE_Y800 , AkVideoCaps::Format_y8      },
+        {AK_MEDIASUBTYPE_Y8   , AkVideoCaps::Format_y8      },
     };
 
     return rawFmtToAkFmt;
@@ -200,6 +206,7 @@ class CaptureMMFPrivate
         QVariantList m_globalCameraControls;
         QVariantMap m_localImageControls;
         QVariantMap m_localCameraControls;
+        bool m_controlsSeeded {false};
 
         explicit CaptureMMFPrivate(CaptureMMF *self);
         QVector<ActivatePtr> sources() const;
@@ -421,6 +428,20 @@ AkPacket CaptureMMF::readFrame()
     if (!this->d->m_sourceReader)
         return AkPacket();
 
+    if (!this->d->m_controlsSeeded) {
+        // Start from the real state of the device, so only the controls that
+        // differ from it (user changes or saved settings) are written.
+        // Writing every control at startup can make some cameras change their
+        // mode (eg. night/infrared mode).
+        auto mediaSource = this->d->m_mediaSource.data();
+        this->d->m_localImageControls =
+                this->d->controlStatus(this->d->imageControls(mediaSource));
+        this->d->m_localCameraControls =
+                this->d->controlStatus(this->d->cameraControls(mediaSource)
+                                       + UvcExtendedControls::controls(mediaSource));
+        this->d->m_controlsSeeded = true;
+    }
+
     this->d->m_controlsMutex.lockForRead();
     auto imageControls = this->d->controlStatus(this->d->m_globalImageControls);
     this->d->m_controlsMutex.unlock();
@@ -528,6 +549,7 @@ AkPacket CaptureMMF::readFrame()
 
             d2Buffer->Lock2D(&data, &stride);
             auto iData = data;
+            auto height = packet.caps().height();
 
             for (int plane = 0; plane < packet.planes(); ++plane) {
                 auto iLineSize = stride
@@ -538,22 +560,28 @@ AkPacket CaptureMMF::readFrame()
                 auto heightDiv = packet.heightDiv(plane);
 
                 if (mirror) {
-                    for (int y = 0; y < packet.caps().height(); ++y) {
+                    for (int y = 0; y < height; ++y) {
                         int ys = y >> heightDiv;
-                        memcpy(packet.line(plane, packet.caps().height() - y - 1),
+                        memcpy(packet.line(plane, height - y - 1),
                                iData + ys * iLineSize,
                                lineSize);
                     }
                 } else {
-                    for (int y = 0; y < packet.caps().height(); ++y) {
-                        int ys = y >> heightDiv;
-                        memcpy(packet.line(plane, y),
-                               iData + ys * iLineSize,
-                               lineSize);
+                    if (iLineSize == oLineSize && heightDiv == 0) {
+                        memcpy(packet.plane(plane),
+                               iData,
+                               oLineSize * height);
+                    } else {
+                        for (int y = 0; y < height; ++y) {
+                            int ys = y >> heightDiv;
+                            memcpy(packet.line(plane, y),
+                                   iData + ys * iLineSize,
+                                   lineSize);
+                        }
                     }
                 }
 
-                iData += (iLineSize * packet.caps().height()) >> heightDiv;
+                iData += (iLineSize * height) >> heightDiv;
             }
 
             d2Buffer->Unlock2D();
@@ -578,6 +606,7 @@ AkPacket CaptureMMF::readFrame()
 
         buffer->Lock(&data, &bufferLength, &currentLength);
         auto iData = data;
+        auto height = packet.caps().height();
 
         for (int plane = 0; plane < packet.planes(); ++plane) {
             auto iLineSize = srcLineSize
@@ -588,22 +617,26 @@ AkPacket CaptureMMF::readFrame()
             auto heightDiv = packet.heightDiv(plane);
 
             if (mirror) {
-                for (int y = 0; y < packet.caps().height(); ++y) {
+                for (int y = 0; y < height; ++y) {
                     int ys = y >> heightDiv;
-                    memcpy(packet.line(plane, packet.caps().height() - y - 1),
+                    memcpy(packet.line(plane, height - y - 1),
                            iData + ys * iLineSize,
                            lineSize);
                 }
             } else {
-                for (int y = 0; y < packet.caps().height(); ++y) {
-                    int ys = y >> heightDiv;
-                    memcpy(packet.line(plane, y),
-                           iData + ys * iLineSize,
-                           lineSize);
+                if (iLineSize == oLineSize && heightDiv == 0) {
+                    memcpy(packet.plane(plane), iData, oLineSize * height);
+                } else {
+                    for (int y = 0; y < height; ++y) {
+                        int ys = y >> heightDiv;
+                        memcpy(packet.line(plane, y),
+                               iData + ys * iLineSize,
+                               lineSize);
+                    }
                 }
             }
 
-            iData += (iLineSize * packet.caps().height()) >> heightDiv;
+            iData += (iLineSize * height) >> heightDiv;
         }
 
         buffer->Unlock();
@@ -621,14 +654,16 @@ AkPacket CaptureMMF::readFrame()
     }
 
     // Send compressed packet.
-    AkCompressedVideoPacket packet(caps, bufferLength);
     BYTE *data = nullptr;
     DWORD currentLength = 0;
 
     buffer->Lock(&data, &bufferLength, &currentLength);
-    memcpy(packet.data(),
-           data,
-           qMin<size_t>(bufferLength, currentLength));
+
+    // The packet must have the size of the frame, not the capacity of the
+    // buffer, or the decoder will receive uninitialized data after the frame.
+    size_t dataSize = qMin<size_t>(bufferLength, currentLength);
+    AkCompressedVideoPacket packet(caps, dataSize);
+    memcpy(packet.data(), data, dataSize);
     buffer->Unlock();
 
     packet.setPts(sampleTime);
@@ -784,6 +819,7 @@ bool CaptureMMF::init()
     }
 
     this->d->m_mediaSource = mediaSource;
+    this->d->m_controlsSeeded = false;
     this->d->m_id = Ak::id();
     this->d->m_streamIndex = streamIndex;
     attributes->Release();
@@ -907,6 +943,11 @@ void CaptureMMF::reset()
     this->resetStreams();
     this->resetImageControls();
     this->resetCameraControls();
+}
+
+void CaptureMMF::updateDevices()
+{
+    this->d->updateDevices();
 }
 
 CaptureMMFPrivate::CaptureMMFPrivate(CaptureMMF *self):

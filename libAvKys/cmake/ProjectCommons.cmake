@@ -21,15 +21,19 @@ set(QT_MINIMUM_VERSION 6.2 CACHE INTERNAL "")
 
 if (APPLE)
     set(CMAKE_CXX_STANDARD 17)
-    set(CMAKE_OSX_DEPLOYMENT_TARGET 12.3)
+
+    if (NOT DEFINED CMAKE_OSX_DEPLOYMENT_TARGET
+        AND NOT DEFINED ENV{MACOSX_DEPLOYMENT_TARGET})
+        set(CMAKE_OSX_DEPLOYMENT_TARGET 12.3)
+    endif ()
 else ()
     set(CMAKE_CXX_STANDARD 11)
 endif ()
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(VER_MAJ 9)
-set(VER_MIN 4)
+set(VER_MAJ 10)
+set(VER_MIN 0)
 set(VER_PAT 0)
 set(VERSION ${VER_MAJ}.${VER_MIN}.${VER_PAT})
 
@@ -44,6 +48,7 @@ set(ENABLE_ANDROID_DEBUGGING OFF CACHE BOOL "Enable debugging logs in Android")
 set(ENABLE_ANDROID_LOG_FILE OFF CACHE BOOL "Enable debugging logs in Android")
 set(ENABLE_IPO OFF CACHE BOOL "Enable interprocedural optimization")
 set(NOCHECKUPDATES OFF CACHE BOOL "Disable updates check")
+set(GITHUB_APP_CLIENT_ID "Iv23li60Hi0pA2zgoeer" CACHE STRING "Client ID of the GitHub App used to sign in and download the sponsors daily builds")
 set(NOOPENMP OFF CACHE BOOL "Disable OpenMP support")
 set(NOALSA OFF CACHE BOOL "Disable ALSA support")
 set(NODSHOW OFF CACHE BOOL "Disable DirectShow support")
@@ -51,9 +56,9 @@ set(NOFFMPEG OFF CACHE BOOL "Disable FFmpeg support")
 set(NOFFMPEGSCREENCAP OFF CACHE BOOL "Disable FFmpeg screen capture support")
 set(NOLIBAVDEVICE OFF CACHE BOOL "Disable libavdevice support in FFmpeg")
 set(NOLIBUSB OFF CACHE BOOL "Disable libusb  support")
-set(NOLIBUVC OFF CACHE BOOL "Disable libuvc  support")
 set(NOMEDIAFOUNDATION OFF CACHE BOOL "Disable Microsoft Media Foundation support")
-set(NONDKMEDIA OFF CACHE BOOL "Disable Android NDK Media support")
+set(NONDKAUDIO OFF CACHE BOOL "Disable Android NDK audio support")
+set(NONDKCAMERA OFF CACHE BOOL "Disable Android NDK camera capture support")
 set(NOPIPEWIRE OFF CACHE BOOL "Disable Pipewire support")
 set(NOPORTAUDIO OFF CACHE BOOL "Disable PortAudio support")
 set(NOPULSEAUDIO OFF CACHE BOOL "Disable PulseAudio support")
@@ -88,6 +93,7 @@ set(PULSEAUDIO_DYNLOAD OFF CACHE BOOL "Load PulseAudio libraries on runtime inst
 # Ads configurations
 
 set(ENABLE_ANDROID_ADS OFF CACHE BOOL "Enable Android AdMob")
+set(ENABLE_ANDROID_APK_UPDATES OFF CACHE BOOL "Enable downloading and installing APK updates in Android. Not allowed in the builds distributed in Google Play")
 
 # Set testing ads units as defaults
 
@@ -183,6 +189,10 @@ add_definitions(-DQT_DEPRECATED_WARNINGS)
 
 if (DAILY_BUILD)
     add_definitions(-DDAILY_BUILD)
+endif ()
+
+if (NOT "${GITHUB_APP_CLIENT_ID}" STREQUAL "")
+    add_definitions(-DGITHUB_APP_CLIENT_ID="${GITHUB_APP_CLIENT_ID}")
 endif ()
 
 # Enable the virtual camera support in Flatpak.
@@ -299,6 +309,7 @@ find_package(PkgConfig)
 # Sudoer tool search directory
 
 set(EXTRA_SUDOER_TOOL_DIR "" CACHE PATH "Additional sudoer tool search directory")
+set(EXTRA_KERNEL_MODULES_DIR "" CACHE PATH "Additional kernel modules search directory (the one containing the <kernel version> directories)")
 set(QML_IMPORT_PATH "${CMAKE_SOURCE_DIR}/libAvKys/Lib/share/qml" CACHE STRING "additional libraries" FORCE)
 
 # Try detecting the target architecture.
@@ -358,12 +369,6 @@ if (WIN32)
     {
         return 0;
     }" IS_WIN32_ARM_TARGET)
-
-    if (IS_WIN64_TARGET OR IS_WIN64_ARM_TARGET)
-        set(QTIFW_TARGET_DIR "\@ApplicationsDirX64\@/Webcamoid")
-    else ()
-        set(QTIFW_TARGET_DIR "\@ApplicationsDirX86\@/Webcamoid")
-    endif()
 
     if (IS_WIN64_TARGET)
         set(TARGET_ARCH win64)
@@ -606,6 +611,9 @@ function(enable_openmp TARGET)
     message(STATUS "Enabling OpenMP support for ${TARGET}")
     target_link_libraries(${TARGET} PRIVATE OpenMP::OpenMP_CXX)
     target_compile_definitions(${TARGET} PRIVATE OPENMP_ENABLED)
+    target_compile_options(${TARGET}
+                           PRIVATE
+                           $<$<CXX_COMPILER_ID:Clang,AppleClang>:-Wno-pass-failed>)
 endfunction()
 
 # Try detecting Qmake executable.

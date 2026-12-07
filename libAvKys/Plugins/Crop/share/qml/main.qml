@@ -46,21 +46,6 @@ ColumnLayout {
 
         onToggled: Crop.relative = checked
     }
-    Button {
-        text: qsTr("Reset")
-        icon.source: "image://icons/reset"
-        Accessible.description: qsTr("Reset parameters")
-
-        onClicked: Crop.reset()
-    }
-    Switch {
-        text: qsTr("Keep resolution")
-        checked: Crop.keepResolution
-        Accessible.name: text
-        Layout.fillWidth: true
-
-        onCheckedChanged: Crop.keepResolution = checked
-    }
     Label {
         id: lblLeft
         text: qsTr("Left")

@@ -17,10 +17,12 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
+#include <QFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QQmlContext>
+#include <QSharedPointer>
 #include <QtQml>
 
 #include "downloadmanager.h"
@@ -30,11 +32,15 @@ class DownloadInfo
     public:
         QString title;
         QString url;
-        QFile file;
+        // QFile is not copyable, and QVector copies/assigns its elements when
+        // it grows or erases items. A shared pointer keeps the open file (and
+        // its state) alive across those copies.
+        QSharedPointer<QFile> file {new QFile};
         qint64 size {0};
         qint64 downloaded {0};
         DownloadManager::DownloadStatus status {DownloadManager::DownloadStatusFinished};
         bool abort {false};
+        bool writeFailed {false};
         QElapsedTimer timeElapsed;
         QString errorString;
 
@@ -63,6 +69,7 @@ class DownloadManagerPrivate
         void downloadFinished(const QString &url, QNetworkReply *reply);
         void downloadFile(const QString &url, QNetworkReply *reply);
         bool abort(const QString &url);
+        void setWriteError(const QString &url, const QString &error);
 };
 
 DownloadManager::DownloadManager(QQmlApplicationEngine *engine, QObject *parent):
@@ -80,111 +87,95 @@ DownloadManager::~DownloadManager()
 
 QStringList DownloadManager::downloads() const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     QStringList downloads;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         downloads << info.url;
-
-    this->d->m_mutex.unlock();
 
     return downloads;
 }
 
 QString DownloadManager::downloadTitle(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     QString title;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             title = info.title;
-
-    this->d->m_mutex.unlock();
 
     return title;
 }
 
 QString DownloadManager::downloadFile(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     QString file;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
-            file = info.file.fileName();
-
-    this->d->m_mutex.unlock();
+            file = info.file->fileName();
 
     return file;
 }
 
 qint64 DownloadManager::downloadSize(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     qint64 size = 0;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             size = info.size;
-
-    this->d->m_mutex.unlock();
 
     return size;
 }
 
 qint64 DownloadManager::downloadedBytes(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     qint64 downloaded = 0;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             downloaded = info.downloaded;
-
-    this->d->m_mutex.unlock();
 
     return downloaded;
 }
 
 DownloadManager::DownloadStatus DownloadManager::downloadStatus(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     DownloadStatus status = DownloadStatusFinished;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             status = info.status;
-
-    this->d->m_mutex.unlock();
 
     return status;
 }
 
 quint64 DownloadManager::downloadTimeElapsed(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     quint64 elapsed = 0;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             elapsed = info.timeElapsed.elapsed();
-
-    this->d->m_mutex.unlock();
 
     return elapsed;
 }
 
 QString DownloadManager::downloadErrorString(const QString &url) const
 {
+    QMutexLocker locker(&this->d->m_mutex);
     QString errorString = 0;
-    this->d->m_mutex.lock();
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url)
             errorString = info.errorString;
-
-    this->d->m_mutex.unlock();
 
     return errorString;
 }
@@ -200,7 +191,6 @@ inline bool DownloadManager::enqueue(const QString &title,
 
     DownloadInfo info(title, fromUrl, toFile);
     info.status = DownloadManager::DownloadStatusStarted;
-    info.file.setFileName(toFile);
 
     auto reply = this->d->m_manager.get(QNetworkRequest(QUrl(fromUrl)));
     QObject::connect(reply,
@@ -225,11 +215,14 @@ inline bool DownloadManager::enqueue(const QString &title,
     qDebug() << "Downloading file from "
              << reply->url()
              << "to"
-             << info.file.fileName();
+             << info.file->fileName();
     info.timeElapsed.start();
-    this->d->m_mutex.lock();
-    this->d->m_downloads << info;
-    this->d->m_mutex.unlock();
+    
+    {
+        QMutexLocker locker(&this->d->m_mutex);
+        this->d->m_downloads << info;
+    }
+    
     emit this->downloadsChanged(this->downloads());
     emit this->downloadChanged(fromUrl);
 
@@ -238,20 +231,18 @@ inline bool DownloadManager::enqueue(const QString &title,
 
 void DownloadManager::cancel()
 {
-    this->d->m_mutex.lock();
+    QMutexLocker locker(&this->d->m_mutex);
 
     for (auto &info: this->d->m_downloads)
         if (info.status == DownloadManager::DownloadStatusStarted
             || info.status == DownloadManager::DownloadStatusInProgress) {
             info.abort = true;
         }
-
-    this->d->m_mutex.unlock();
 }
 
 void DownloadManager::cancel(const QString &url)
 {
-    this->d->m_mutex.lock();
+    QMutexLocker locker(&this->d->m_mutex);
 
     for (auto &info: this->d->m_downloads)
         if (info.url == url) {
@@ -262,30 +253,28 @@ void DownloadManager::cancel(const QString &url)
 
             break;
         }
-
-    this->d->m_mutex.unlock();
 }
 
 void DownloadManager::remove(const QString &url)
 {
-    this->d->m_mutex.lock();
-
-    auto it = std::find_if(this->d->m_downloads.begin(),
-                           this->d->m_downloads.end(),
-                           [url] (const DownloadInfo &info) {
-        return info.url == url
-                && info.status != DownloadStatusStarted
-                && info.status != DownloadStatusInProgress;
-    });
-
     bool changed = false;
 
-    if (it != this->d->m_downloads.end()) {
-        this->d->m_downloads.erase(it);
-        changed = true;
-    }
+    {
+        QMutexLocker locker(&this->d->m_mutex);
 
-    this->d->m_mutex.unlock();
+        auto it = std::find_if(this->d->m_downloads.begin(),
+                               this->d->m_downloads.end(),
+                               [url] (const DownloadInfo &info) {
+            return info.url == url
+                    && info.status != DownloadStatusStarted
+                    && info.status != DownloadStatusInProgress;
+        });
+
+        if (it != this->d->m_downloads.end()) {
+            this->d->m_downloads.erase(it);
+            changed = true;
+        }
+    }
 
     if (changed)
         emit this->downloadsChanged(this->downloads());
@@ -293,23 +282,23 @@ void DownloadManager::remove(const QString &url)
 
 void DownloadManager::clear()
 {
-    QVector<DownloadInfo> downloads;
-    this->d->m_mutex.lock();
-
-    for (auto &info: this->d->m_downloads)
-        if (info.status == DownloadStatusStarted
-            || info.status == DownloadStatusInProgress) {
-            downloads << info;
-        }
-
     bool changed = false;
 
-    if (this->d->m_downloads != downloads) {
-        this->d->m_downloads = downloads;
-        changed = true;
-    }
+    {
+        QMutexLocker locker(&this->d->m_mutex);
+        QVector<DownloadInfo> downloads;
 
-    this->d->m_mutex.unlock();
+        for (auto &info: this->d->m_downloads)
+            if (info.status == DownloadStatusStarted
+                || info.status == DownloadStatusInProgress) {
+                downloads << info;
+            }
+
+        if (this->d->m_downloads != downloads) {
+            this->d->m_downloads = downloads;
+            changed = true;
+        }
+    }
 
     if (changed)
         emit this->downloadsChanged(this->downloads());
@@ -338,18 +327,19 @@ void DownloadManagerPrivate::updateProgress(const QString &url,
                                             qint64 bytesTotal)
 {
     bool emitSignal = false;
-    this->m_mutex.lock();
 
-    for (auto &info: this->m_downloads)
-        if (info.url == url) {
-            info.downloaded = bytesReceived;
-            info.size = bytesTotal;
-            emitSignal = true;
+    {
+        QMutexLocker locker(&this->m_mutex);
 
-            break;
-        }
+        for (auto &info: this->m_downloads)
+            if (info.url == url) {
+                info.downloaded = bytesReceived;
+                info.size = bytesTotal;
+                emitSignal = true;
 
-    this->m_mutex.unlock();
+                break;
+            }
+    }
 
     if (emitSignal)
         emit self->downloadChanged(url);
@@ -359,27 +349,55 @@ void DownloadManagerPrivate::downloadFinished(const QString &url,
                                               QNetworkReply *reply)
 {
     bool emitSignals = false;
-    this->m_mutex.lock();
 
-    for (auto &info: this->m_downloads)
-        if (info.url == url) {
-            info.file.close();
+    {
+        QMutexLocker locker(&this->m_mutex);
 
-            if (info.abort)
-                info.status = DownloadManager::DownloadStatusCanceled;
-            else
-                info.status = reply->error() == QNetworkReply::NoError?
-                                  DownloadManager::DownloadStatusFinished:
-                                  DownloadManager::DownloadStatusFailed;
+        for (auto &info: this->m_downloads)
+            if (info.url == url) {
+                bool wasOpen = info.file->isOpen();
 
-            info.timeElapsed = {};
-            info.errorString = reply->errorString();
-            emitSignals = true;
+                // Data still buffered by QFile is written to disk here, so
+                // a full disk or an exhausted quota can show up only now.
+                if (wasOpen) {
+                    if (!info.file->flush() && !info.writeFailed) {
+                        info.writeFailed = true;
+                        info.errorString = info.file->errorString();
+                    }
 
-            break;
-        }
+                    info.file->close();
 
-    this->m_mutex.unlock();
+                    if (info.file->error() != QFileDevice::NoError
+                        && !info.writeFailed) {
+                        info.writeFailed = true;
+                        info.errorString = info.file->errorString();
+                    }
+                }
+
+                if (info.writeFailed) {
+                    // The saved file is incomplete: never report success.
+                    info.status = DownloadManager::DownloadStatusFailed;
+
+                    // Remove the partial file, but only if it was us who
+                    // created it (not when open() itself failed).
+                    if (wasOpen)
+                        info.file->remove();
+                } else if (info.abort) {
+                    info.status = DownloadManager::DownloadStatusCanceled;
+                    info.errorString = reply->errorString();
+                } else {
+                    info.status = reply->error() == QNetworkReply::NoError?
+                                      DownloadManager::DownloadStatusFinished:
+                                      DownloadManager::DownloadStatusFailed;
+                    info.errorString = reply->errorString();
+                }
+
+                info.timeElapsed = {};
+                emitSignals = true;
+
+                break;
+            }
+    }
 
     if (emitSignals) {
         emit self->downloadChanged(url);
@@ -393,21 +411,31 @@ void DownloadManagerPrivate::downloadFile(const QString &url,
                                           QNetworkReply *reply)
 {
     bool isOpen = false;
+    QString openError;
 
-    this->m_mutex.lock();
+    {
+        QMutexLocker locker(&this->m_mutex);
 
-    for (auto &info: this->m_downloads)
-        if (info.url == url) {
-            isOpen = info.file.isOpen();
+        for (auto &info: this->m_downloads)
+            if (info.url == url) {
+                isOpen = info.file->isOpen();
 
-            if (!isOpen)
-                isOpen = info.file.open(QIODevice::WriteOnly);
+                if (!isOpen) {
+                    isOpen = info.file->open(QIODevice::WriteOnly);
 
-            break;
-        }
+                    if (!isOpen)
+                        openError = info.file->errorString();
+                }
 
-    this->m_mutex.unlock();
+                break;
+            }
+    }
 
+    if (!isOpen)
+        this->setWriteError(url, openError);
+
+    // reply->abort() emits finished(), so it must be called without
+    // holding the mutex.
     if (!isOpen || this->abort(url)) {
         reply->abort();
 
@@ -415,18 +443,37 @@ void DownloadManagerPrivate::downloadFile(const QString &url,
     }
 
     bool emitSignal = false;
-    this->m_mutex.lock();
+    bool writeFailed = false;
 
-    for (auto &info: this->m_downloads)
-        if (info.url == url) {
-            info.file.write(reply->readAll());
-            info.status = DownloadManager::DownloadStatusInProgress;
-            emitSignal = true;
+    {
+        QMutexLocker locker(&this->m_mutex);
 
-            break;
-        }
+        for (auto &info: this->m_downloads)
+            if (info.url == url) {
+                auto data = reply->readAll();
+                auto written = info.file->write(data);
 
-    this->m_mutex.unlock();
+                // QFile is buffered, so flush to detect errors (no space
+                // left, quota exceeded, etc.) now instead of at the end.
+                if (written != data.size() || !info.file->flush()) {
+                    info.writeFailed = true;
+                    info.errorString = info.file->errorString();
+                    writeFailed = true;
+                } else {
+                    info.status = DownloadManager::DownloadStatusInProgress;
+                    emitSignal = true;
+                }
+
+                break;
+            }
+    }
+
+    if (writeFailed) {
+        // Stop downloading; downloadFinished() will mark it as failed.
+        reply->abort();
+
+        return;
+    }
 
     if (emitSignal)
         emit self->downloadChanged(url);
@@ -434,16 +481,28 @@ void DownloadManagerPrivate::downloadFile(const QString &url,
 
 bool DownloadManagerPrivate::abort(const QString &url)
 {
+    QMutexLocker locker(&this->m_mutex);
     bool abort = true;
-    this->m_mutex.lock();
 
     for (auto &info: this->m_downloads)
         if (info.url == url)
             abort = info.abort;
 
-    this->m_mutex.unlock();
-
     return abort;
+}
+
+void DownloadManagerPrivate::setWriteError(const QString &url,
+                                           const QString &error)
+{
+    QMutexLocker locker(&this->m_mutex);
+
+    for (auto &info: this->m_downloads)
+        if (info.url == url) {
+            info.writeFailed = true;
+            info.errorString = error;
+
+            break;
+        }
 }
 
 DownloadInfo::DownloadInfo()
@@ -456,7 +515,7 @@ DownloadInfo::DownloadInfo(const QString &title,
                            const QString &file):
     title(title),
     url(url),
-    file(file)
+    file(new QFile(file))
 {
 
 }
@@ -464,14 +523,15 @@ DownloadInfo::DownloadInfo(const QString &title,
 DownloadInfo::DownloadInfo(const DownloadInfo &other):
     title(other.title),
     url(other.url),
+    file(other.file),
     size(other.size),
     downloaded(other.downloaded),
     status(other.status),
     abort(other.abort),
+    writeFailed(other.writeFailed),
     timeElapsed(other.timeElapsed),
     errorString(other.errorString)
 {
-    this->file.setFileName(other.file.fileName());
 }
 
 DownloadInfo &DownloadInfo::operator =(const DownloadInfo &other)
@@ -483,10 +543,10 @@ DownloadInfo &DownloadInfo::operator =(const DownloadInfo &other)
         this->downloaded = other.downloaded;
         this->status = other.status;
         this->abort = other.abort;
+        this->writeFailed = other.writeFailed;
         this->timeElapsed = other.timeElapsed;
         this->errorString = other.errorString;
-        this->file.close();
-        this->file.setFileName(other.file.fileName());
+        this->file = other.file;
     }
 
     return *this;

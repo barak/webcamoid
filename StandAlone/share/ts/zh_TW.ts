@@ -113,44 +113,6 @@
     </message>
 </context>
 <context>
-    <name>AddVideoFormat</name>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="52"/>
-        <source>Add Video Format</source>
-        <translation>新增影片格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="53"/>
-        <source>Change Video Format</source>
-        <translation>更改影片格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="105"/>
-        <source>Remove format</source>
-        <translation>移除格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="116"/>
-        <source>Format</source>
-        <translation>格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="128"/>
-        <source>Width</source>
-        <translation>寬度</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="141"/>
-        <source>Height</source>
-        <translation>高度</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="154"/>
-        <source>Frame rate</source>
-        <translation>影格率</translation>
-    </message>
-</context>
-<context>
     <name>AkMediaGalleryModel</name>
     <message>
         <location filename="../../../libAvKys/Lib/src/qml/akmediagallerymodel.cpp" line="170"/>
@@ -187,28 +149,13 @@
     <name>AudioCodecOptions</name>
     <message>
         <location filename="../qml/AudioCodecOptions.qml" line="28"/>
-        <source>Audio Codec Options</source>
-        <translation>音訊編解碼器選項</translation>
+        <source>Audio Encoder Options</source>
+        <translation>音频编码器选项</translation>
     </message>
     <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="223"/>
-        <source>Audio codec</source>
-        <translation>音訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="240"/>
-        <source>Bitrate</source>
-        <translation>位元率</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="247"/>
-        <source>Bitrate (bits/secs)</source>
-        <translation>位元率（bits/秒）</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="256"/>
-        <source>Advanced options</source>
-        <translation>進階選項</translation>
+        <location filename="../qml/AudioCodecOptions.qml" line="205"/>
+        <source>Show advanced options</source>
+        <translation>显示高级选项</translation>
     </message>
 </context>
 <context>
@@ -258,7 +205,7 @@
 <context>
     <name>AudioInputSourceItem</name>
     <message>
-        <location filename="../qml/AudioInputSourceItem.qml" line="72"/>
+        <location filename="../qml/AudioInputSourceItem.qml" line="86"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -271,17 +218,7 @@
         <translation>新增音訊輸入</translation>
     </message>
     <message>
-        <location filename="../qml/AudioInputs.qml" line="74"/>
-        <source>Add device input</source>
-        <translation>新增裝置輸入</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioInputs.qml" line="80"/>
-        <source>Add video source</source>
-        <translation>新增視訊來源</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioInputs.qml" line="93"/>
+        <location filename="../qml/AudioInputs.qml" line="69"/>
         <source>Configure audio input settings</source>
         <translation>設定音訊輸入設定</translation>
     </message>
@@ -382,11 +319,13 @@
     </message>
     <message>
         <location filename="../qml/CaptureSettingsDialog.qml" line="77"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="94"/>
         <source>Now</source>
         <translation>立即</translation>
     </message>
     <message>
-        <location filename="../qml/CaptureSettingsDialog.qml" line="86"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="95"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="110"/>
         <source>%1 seconds</source>
         <translation>%1 秒</translation>
     </message>
@@ -394,226 +333,252 @@
 <context>
     <name>ColorSchemeAddEdit</name>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="66"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="69"/>
         <source>Edit color scheme</source>
         <translation>編輯色彩配置</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="67"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="70"/>
         <source>Create a new color scheme</source>
         <translation>建立新的色彩配置</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="71"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="74"/>
         <source>Color Palette %1</source>
         <translation>調色盤 %1</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="94"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="97"/>
         <source>Palette name</source>
         <translation>調色盤名稱</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="103"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="106"/>
         <source>Enabled</source>
         <translation>已啟用</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="106"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="109"/>
         <source>Disabled</source>
         <translation>已停用</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="110"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="113"/>
         <source>Preview</source>
         <translation>預覽</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="169"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="172"/>
         <source>Window text &lt;a href=&quot;#&quot;&gt;link&lt;/a&gt;</source>
         <translation>視窗文字 &lt;a href=&quot;#&quot;&gt;連結&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="215"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="697"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="218"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="729"/>
         <source>Button text</source>
         <translation>按鈕文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="260"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="837"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="263"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="869"/>
         <source>Tooltip text</source>
         <translation>工具提示文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="349"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="730"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="352"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="762"/>
         <source>Placeholder text</source>
         <translation>佔位符文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="350"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="722"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="353"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="754"/>
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="541"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="544"/>
         <source>Progress %1%</source>
         <translation>進度 %1%</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="649"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="639"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="919"/>
+        <source>Ok</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="647"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="927"/>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="655"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="935"/>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="680"/>
         <source>Color group</source>
         <translation>色彩群組</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="650"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="680"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="681"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="712"/>
         <source>Window</source>
         <translation>視窗</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="651"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="682"/>
         <source>Buttons</source>
         <translation>按鈕</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="652"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="683"/>
         <source>Input Controls</source>
         <translation>輸入控制項</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="653"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="684"/>
         <source>Control accents</source>
         <translation>控制項強調色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="654"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="820"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="685"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="852"/>
         <source>Highlight</source>
         <translation>反白標示</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="655"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="686"/>
         <source>Tooltips</source>
         <translation>工具提示</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="656"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="687"/>
         <source>Hyperlinks</source>
         <translation>超連結</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="672"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="688"/>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="704"/>
         <source>Window text</source>
         <translation>視窗文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="674"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="682"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="699"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="707"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="724"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="732"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="740"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="748"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="765"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="773"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="781"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="789"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="706"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="714"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="731"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="739"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="756"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="764"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="772"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="780"/>
         <location filename="../qml/ColorSchemeAddEdit.qml" line="797"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="814"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="822"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="839"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="847"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="864"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="872"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="805"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="813"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="821"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="829"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="846"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="854"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="871"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="879"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="896"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="904"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="921"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="929"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="937"/>
         <source>Choose the color for %1</source>
         <translation>選擇 %1 的顏色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="705"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="737"/>
         <source>Button</source>
         <translation>按鈕</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="738"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="770"/>
         <source>Base</source>
         <translation>基底色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="746"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="778"/>
         <source>Alternate base</source>
         <translation>替代基底色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="763"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="795"/>
         <source>Light</source>
         <translation>淺色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="771"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="803"/>
         <source>Mid light</source>
         <translation>中淺色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="779"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="811"/>
         <source>Mid</source>
         <translation>中間色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="787"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="819"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="795"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="827"/>
         <source>Shadow</source>
         <translation>陰影色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="812"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="844"/>
         <source>Highlighted text</source>
         <translation>反白標示文字</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="845"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="877"/>
         <source>ToolTip base</source>
         <translation>工具提示基底色</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="862"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="894"/>
         <source>Link</source>
         <translation>連結</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="870"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="902"/>
         <source>Visited link</source>
         <translation>已造訪連結</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="961"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1029"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="977"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1045"/>
         <source>Contrast</source>
         <translation>對比度</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="994"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1062"/>
         <source>Contrast color</source>
         <translation>對比色彩</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="996"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1064"/>
         <source>Choose the contrast color</source>
         <translation>選擇對比色彩</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="1001"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1069"/>
         <source>Saturation</source>
         <translation>飽和度</translation>
     </message>
@@ -761,6 +726,116 @@
     </message>
 </context>
 <context>
+    <name>CompositionConfig</name>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="28"/>
+        <source>Composition</source>
+        <translation>构图</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="29"/>
+        <source>Configure the canvas, the output resolution, and the frame rate.</source>
+        <translation>配置画布、输出分辨率和帧率。</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="130"/>
+        <source>Orientation</source>
+        <translation>方向</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="131"/>
+        <source>Landscape</source>
+        <translation>横向</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="131"/>
+        <source>Portrait</source>
+        <translation>纵向</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="158"/>
+        <location filename="../qml/CompositionConfig.qml" line="177"/>
+        <source>Canvas resolution</source>
+        <translation>画布分辨率</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="215"/>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="264"/>
+        <source>%1×%2 @ %3 FPS</source>
+        <translation>%1×%2 @ %3 FPS</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="231"/>
+        <location filename="../qml/CompositionConfig.qml" line="250"/>
+        <source>Output resolution</source>
+        <translation>输出分辨率</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="219"/>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="270"/>
+        <source>same as the canvas</source>
+        <translation>与画布相同</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="277"/>
+        <source>Canvas color</source>
+        <translation>画布颜色</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="279"/>
+        <source>Choose the canvas color</source>
+        <translation>选择画布颜色</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="293"/>
+        <source>Advanced settings</source>
+        <translation>高级设置</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="306"/>
+        <source>Canvas size</source>
+        <translation>画布大小</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="324"/>
+        <source>Width</source>
+        <translation>宽度</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="353"/>
+        <source>Height</source>
+        <translation>高度</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="382"/>
+        <source>Frame rate</source>
+        <translation>帧率</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="406"/>
+        <source>Canvas output buffers</source>
+        <translation>画布输出缓冲区</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="417"/>
+        <source>Enable asynchronous read</source>
+        <translation>启用异步读取</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="433"/>
+        <source>Output buffers</source>
+        <translation>输出缓冲区</translation>
+    </message>
+</context>
+<context>
     <name>Contributors</name>
     <message>
         <location filename="../qml/Contributors.qml" line="31"/>
@@ -777,6 +852,48 @@
         <location filename="../qml/Contributors.qml" line="49"/>
         <source>Thanks to all these cool people that helped contributing to Webcamoid all these years.</source>
         <translation>謝謝這些超酷的傢伙，在這幾年來幫忙以及為 Webcamoid 貢獻。</translation>
+    </message>
+</context>
+<context>
+    <name>DailyBuildInstallDialog</name>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="30"/>
+        <source>Install the new version?</source>
+        <translation>安装新版本？</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="31"/>
+        <source>Run the new version?</source>
+        <translation>运行新版本？</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="54"/>
+        <source>Android will ask you to confirm the installation, and Webcamoid will close when it starts. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to install the new version now?</source>
+        <translation>Android 将要求你确认安装，安装程序启动时 Webcamoid 将关闭。如果你正在直播、录制或进行重要操作，请先完成这些操作。&lt;br /&gt;&lt;br /&gt;现在要安装新版本吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="56"/>
+        <source>Webcamoid will close and the installer will start. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to install the new version now?</source>
+        <translation>Webcamoid 将关闭并启动安装程序。如果你正在直播、录制或进行重要操作，请先完成这些操作。&lt;br /&gt;&lt;br /&gt;现在要安装新版本吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="58"/>
+        <source>A Terminal window will open to compile and install the new version on your Mac. This can take a long time and may ask for your administrator password. You can keep using Webcamoid meanwhile: when the compilation ends, the installer will ask you to close it to finish the installation.&lt;br /&gt;&lt;br /&gt;Do you want to start now?</source>
+        <translation>系统将打开一个终端窗口，在 Mac 上编译并安装新版本。此过程可能需要较长时间，并可能要求输入管理员密码。期间你仍可使用 Webcamoid；编译完成后，安装程序会要求你关闭应用以完成安装。&lt;br /&gt;&lt;br /&gt;现在开始吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="60"/>
+        <source>Webcamoid will close and the new version will start. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to run the new version now?</source>
+        <translation>Webcamoid 将关闭并启动新版本。如果你正在直播、录制或进行重要操作，请先完成这些操作。&lt;br /&gt;&lt;br /&gt;现在要运行新版本吗？</translation>
+    </message>
+</context>
+<context>
+    <name>DailyBuilds</name>
+    <message>
+        <location filename="../../src/dailybuilds.cpp" line="374"/>
+        <location filename="../../src/dailybuilds.cpp" line="543"/>
+        <source>Your GitHub session expired, please sign in again</source>
+        <translation>你的 GitHub 会话已过期，请重新登录</translation>
     </message>
 </context>
 <context>
@@ -882,24 +999,127 @@
     </message>
 </context>
 <context>
+    <name>EncodingConfig</name>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="29"/>
+        <source>Encoding</source>
+        <translation>编码</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="30"/>
+        <source>Configure the video and audio encoding shared by recording and streaming.</source>
+        <translation>配置录制和直播共用的视频与音频编码。</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="49"/>
+        <source>%1 (hardware)</source>
+        <translation>%1（硬件）</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="106"/>
+        <source>Video</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="124"/>
+        <source>Video bitrate (kbps)</source>
+        <translation>视频比特率（kbps）</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="141"/>
+        <source>Keyframes interval (ms)</source>
+        <translation>关键帧间隔（ms）</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="159"/>
+        <source>Advanced video options</source>
+        <translation>高级视频选项</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="171"/>
+        <source>Video codec associations</source>
+        <translation>视频编解码器关联</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="221"/>
+        <location filename="../qml/EncodingConfig.qml" line="394"/>
+        <source>Configure the encoder</source>
+        <translation>配置编码器</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="229"/>
+        <location filename="../qml/EncodingConfig.qml" line="402"/>
+        <source>Configure the %1 encoder</source>
+        <translation>配置 %1 编码器</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="243"/>
+        <source>MJPEG quality: %1</source>
+        <translation>MJPEG 质量：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="265"/>
+        <source>MJPEG quality</source>
+        <translation>MJPEG 质量</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="279"/>
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="297"/>
+        <source>Audio bitrate (kbps)</source>
+        <translation>音频比特率（kbps）</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="314"/>
+        <source>Audio sampling rate (Hz)</source>
+        <translation>音频采样率（Hz）</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="332"/>
+        <source>Advanced audio options</source>
+        <translation>高级音频选项</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="344"/>
+        <source>Audio codec associations</source>
+        <translation>音频编解码器关联</translation>
+    </message>
+</context>
+<context>
+    <name>FirstRunFallbackDialog</name>
+    <message>
+        <location filename="../qml/FirstRunFallbackDialog.qml" line="31"/>
+        <source>Camera not found</source>
+        <translation>找不到攝影機</translation>
+    </message>
+    <message>
+        <location filename="../qml/FirstRunFallbackDialog.qml" line="41"/>
+        <source>It was not found any connected camera.&lt;br/&gt;Fallingback to the screen capture.</source>
+        <translation>找不到任何已连接的攝影機。&lt;br/&gt;将改用屏幕捕获。</translation>
+    </message>
+</context>
+<context>
     <name>GeneralConfig</name>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="121"/>
+        <location filename="../qml/GeneralConfig.qml" line="192"/>
         <source>Video capture</source>
         <translation>視訊抓取</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="175"/>
+        <location filename="../qml/GeneralConfig.qml" line="246"/>
         <source>Video convert</source>
         <translation>視訊轉換</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="211"/>
+        <location filename="../qml/GeneralConfig.qml" line="282"/>
         <source>Virtual camera driver</source>
         <translation>虛擬相機驅動程式</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="193"/>
+        <location filename="../qml/GeneralConfig.qml" line="264"/>
         <source>Video playback</source>
         <translation>視訊回放</translation>
     </message>
@@ -929,25 +1149,73 @@
         <translation>滑鼠離開時隱藏控制項</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="111"/>
+        <location filename="../qml/GeneralConfig.qml" line="110"/>
+        <source>Show current FPS in title bar</source>
+        <translation>在标题栏顯示当前 FPS</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="123"/>
+        <source>Language</source>
+        <translation>语言</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="140"/>
+        <source>System default</source>
+        <translation>系統預設</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="182"/>
         <source>Frameworks and libraries</source>
         <translation>框架與函式庫</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="139"/>
+        <location filename="../qml/GeneralConfig.qml" line="210"/>
         <source>Screen capture</source>
         <translation>畫面擷取</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="157"/>
+        <location filename="../qml/GeneralConfig.qml" line="228"/>
         <source>Audio capture/playback</source>
         <translation>音訊擷取/播放</translation>
     </message>
+</context>
+<context>
+    <name>GitHubAssetDownloader</name>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="234"/>
-        <source>Root method</source>
-        <extracomment>The preferred method for executing commands with elevated privileges in the system.</extracomment>
-        <translation>Root 方法</translation>
+        <location filename="../../src/githubassetdownloader.cpp" line="107"/>
+        <source>Cannot write %1: %2</source>
+        <translation>無法写入 %1：%2</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="137"/>
+        <source>Download canceled</source>
+        <translation>下载已取消</translation>
+    </message>
+</context>
+<context>
+    <name>GitHubAuth</name>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="188"/>
+        <source>Missing GitHub client ID</source>
+        <translation>缺少 GitHub 客户端 ID</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="220"/>
+        <source>No valid refresh token</source>
+        <translation>沒有有效的刷新令牌</translation>
+    </message>
+</context>
+<context>
+    <name>GitHubDailyBuilds</name>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="263"/>
+        <source>Daily builds are not available for this platform</source>
+        <translation>此平台沒有每日构建版本</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="273"/>
+        <source>You are not signed in</source>
+        <translation>你尚未登录</translation>
     </message>
 </context>
 <context>
@@ -1014,18 +1282,43 @@
     </message>
     <message>
         <location filename="../qml/ImageCapture.qml" line="176"/>
+        <location filename="../qml/ImageCapture.qml" line="193"/>
         <source>Now</source>
         <translation>立即</translation>
     </message>
     <message>
-        <location filename="../qml/ImageCapture.qml" line="219"/>
+        <location filename="../qml/ImageCapture.qml" line="194"/>
+        <location filename="../qml/ImageCapture.qml" line="243"/>
         <source>%1 seconds</source>
         <translation>%1 秒</translation>
     </message>
     <message>
-        <location filename="../qml/ImageCapture.qml" line="247"/>
+        <location filename="../qml/ImageCapture.qml" line="271"/>
         <source>Select the folder to save your photos</source>
         <translation>選擇儲存照片的資料夾</translation>
+    </message>
+</context>
+<context>
+    <name>LayoutEditorDialog</name>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="95"/>
+        <source>Source %1</source>
+        <translation>來源 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="235"/>
+        <source>Source</source>
+        <translation>來源</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="265"/>
+        <source>Reset</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="280"/>
+        <source>Close</source>
+        <translation>關閉</translation>
     </message>
 </context>
 <context>
@@ -1063,137 +1356,140 @@
 <context>
     <name>LocalStreamingAdvanced</name>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="31"/>
-        <source>Local streaming advanced options</source>
-        <translation>本機串流進階選項</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="32"/>
+        <source>Network camera advanced options</source>
+        <translation>網路攝影機進階选项</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="130"/>
-        <source>Local streaming quality</source>
-        <translation>本機串流品質</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="67"/>
+        <source>Placeholder</source>
+        <translation>占位图</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="155"/>
-        <source>Streaming quality</source>
-        <translation>串流品質</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="76"/>
+        <source>Image shown while there is no video. If it is empty, random noise is shown. The audio is silence.</source>
+        <translation>沒有視訊时顯示的影像。如果为空，则顯示随机噪声。音訊为静音。</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="208"/>
-        <source>Custom</source>
-        <translation>自訂</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="91"/>
+        <source>Image file</source>
+        <translation>影像檔案</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="211"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>視訊品質：%1×%2 %3 FPS</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="94"/>
+        <source>Placeholder image</source>
+        <translation>占位影像</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="212"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>視訊位元率：%1 Mbps</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="111"/>
+        <source>Browse</source>
+        <translation>瀏覽</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="213"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>音訊取樣率：%1 kHz</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="123"/>
+        <source>Search an image to be used as placeholder</source>
+        <translation>搜索要用作占位图的影像</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="214"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>音訊位元率：%1 kbps</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="128"/>
+        <source>Clear</source>
+        <translation>清除</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="223"/>
-        <source>Video quality</source>
-        <translation>視訊品質</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="140"/>
+        <source>Remove the placeholder image</source>
+        <translation>移除占位影像</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="241"/>
-        <source>Output width</source>
-        <translation>輸出寬度</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="150"/>
+        <source>Select the placeholder image</source>
+        <translation>選擇占位影像</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="264"/>
-        <source>Output height</source>
-        <translation>輸出高度</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="152"/>
+        <source>Image files (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
+        <translation>影像檔案（*.png *.jpg *.jpeg *.bmp *.gif *.webp）</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="287"/>
-        <source>Output frame rate</source>
-        <translation>輸出影格率</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="310"/>
-        <source>Video bitrate (kbps)</source>
-        <translation>視訊位元率 (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="330"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>關鍵影格間隔（毫秒）</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="349"/>
-        <source>Video codec</source>
-        <translation>視訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="432"/>
-        <source>Audio quality</source>
-        <translation>音訊品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="450"/>
-        <source>Sample rate</source>
-        <translation>取樣率</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="473"/>
-        <source>Audio bitrate (kbps)</source>
-        <translation>音訊位元率 (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="494"/>
-        <source>Audio codec</source>
-        <translation>音訊編解碼器</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="153"/>
+        <source>All files (*)</source>
+        <translation>所有檔案（*）</translation>
     </message>
 </context>
 <context>
     <name>LocalStreamingOptions</name>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="99"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="58"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="116"/>
-        <source>Port</source>
-        <translation>連接埠</translation>
+        <location filename="../qml/LocalStreamingOptions.qml" line="71"/>
+        <source>Use as virtual camera</source>
+        <translation>用作虚拟攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="135"/>
-        <source>Format</source>
-        <translation>格式</translation>
+        <location filename="../qml/LocalStreamingOptions.qml" line="78"/>
+        <source>Use the network camera as a virtual camera</source>
+        <translation>将網路攝影機用作虚拟攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="193"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="94"/>
+        <source>HTTP port</source>
+        <translation>HTTP 連接埠</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="121"/>
+        <source>RTSP port</source>
+        <translation>RTSP 連接埠</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="149"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="166"/>
         <source>Resource name</source>
-        <translation>資源名稱</translation>
+        <translation>资來源名称</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="216"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="189"/>
+        <source>Enable authentication</source>
+        <translation>啟用身份验证</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="206"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="219"/>
+        <source>User</source>
+        <translation>使用者</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="237"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="250"/>
+        <source>Password</source>
+        <translation>密碼</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="271"/>
         <source>Streaming URL</source>
-        <translation>串流網址</translation>
+        <translation>串流 URL</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="234"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="290"/>
         <source>Open URL in the webbrowser</source>
-        <translation>在網頁瀏覽器中開啟網址</translation>
+        <translation>在网页瀏覽器中打开 URL</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="244"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="297"/>
+        <source>Copy</source>
+        <translation>複製</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="309"/>
+        <source>Copy the URL to the clipboard</source>
+        <translation>将 URL 複製到剪贴板</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="317"/>
         <source>Advanced options</source>
-        <translation>進階選項</translation>
+        <translation>進階选项</translation>
     </message>
 </context>
 <context>
@@ -1222,32 +1518,37 @@
         <translation>視訊</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="31"/>
-        <source>Effects</source>
-        <translation>效果</translation>
+        <location filename="../qml/MainPanel.qml" line="32"/>
+        <source>Canvas effects</source>
+        <translation>畫布效果</translation>
     </message>
     <message>
         <location filename="../qml/MainPanel.qml" line="33"/>
+        <source>Source effects</source>
+        <translation>來源效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainPanel.qml" line="35"/>
         <source>Video Source Options</source>
         <translation>視訊來源選項</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="35"/>
+        <location filename="../qml/MainPanel.qml" line="37"/>
         <source>Virtual Camera Options</source>
         <translation>虛擬攝影機選項</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="37"/>
+        <location filename="../qml/MainPanel.qml" line="39"/>
         <source>Streaming Platform Options</source>
         <translation>串流平台選項</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="39"/>
-        <source>Local Streaming Options</source>
-        <translation>本機串流選項</translation>
+        <location filename="../qml/MainPanel.qml" line="41"/>
+        <source>Network Camera Options</source>
+        <translation>網路攝影機选项</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="40"/>
+        <location filename="../qml/MainPanel.qml" line="42"/>
         <source>%1 options</source>
         <translation>%1 選項</translation>
     </message>
@@ -1255,39 +1556,39 @@
 <context>
     <name>MediaGalleryDialog</name>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="84"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="100"/>
         <source>%1 selected</source>
         <translation>已選取 %1</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="128"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="145"/>
         <source>Select all</source>
         <translation>全選</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="135"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="152"/>
         <source>Deselect all</source>
         <translation>取消全選</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="286"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="299"/>
         <source>The directory is empty</source>
         <translation>此目錄為空</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="294"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="307"/>
         <source>Confirm delete</source>
         <translation>確認刪除</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="302"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="315"/>
         <source>Delete %n picture(s) permanently?</source>
         <translation>
             <numerusform>確定要永久刪除 %n 張圖片嗎？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="309"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="322"/>
         <source>This action can&apos;t be undone.</source>
         <translation>此動作無法復原。</translation>
     </message>
@@ -1295,7 +1596,7 @@
 <context>
     <name>MediaTools</name>
     <message>
-        <location filename="../../src/mediatools.cpp" line="1226"/>
+        <location filename="../../src/mediatools.cpp" line="1642"/>
         <source>%1/log %2.txt</source>
         <translation>%1/記錄檔 %2.txt</translation>
     </message>
@@ -1303,29 +1604,49 @@
 <context>
     <name>MediaViewerDialog</name>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="138"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="144"/>
         <source>Use as</source>
         <translation>用作</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="143"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="152"/>
         <source>Open with</source>
         <translation>開啟方式</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="148"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="153"/>
+        <source>Open externally</source>
+        <translation>在外部打开</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="158"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="156"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="163"/>
         <source>Move to</source>
         <translation>移動到</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="161"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="168"/>
         <source>Copy to</source>
         <translation>複製到</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="486"/>
+        <source>Confirm delete</source>
+        <translation>确认刪除</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="494"/>
+        <source>Delete this picture permanently?</source>
+        <translation>永久刪除此圖片？</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="501"/>
+        <source>This action can&apos;t be undone.</source>
+        <translation>此操作無法撤销。</translation>
     </message>
 </context>
 <context>
@@ -1389,6 +1710,723 @@
     </message>
 </context>
 <context>
+    <name>PluginDescription</name>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/src/aging.cpp" line="25"/>
+        <source>Aging</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Aging)</extracomment>
+        <translation>老化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AnalogTV/src/analogtv.cpp" line="25"/>
+        <source>Analog TV</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AnalogTV)</extracomment>
+        <translation>模拟电视</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/src/audiometer.cpp" line="25"/>
+        <source>Audio Level Meter</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AudioMeter)</extracomment>
+        <translation>音訊电平表</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/src/audiowarp.cpp" line="25"/>
+        <source>Audio Radial Warp</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AudioWarp)</extracomment>
+        <translation>音訊径向扭曲</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cartoon/src/cartoon.cpp" line="25"/>
+        <source>Cartoonify</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cartoon)</extracomment>
+        <translation>卡通化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Charify/src/charify.cpp" line="27"/>
+        <source>ASCII art</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Charify)</extracomment>
+        <translation>ASCII 艺术</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cinema/src/cinema.cpp" line="25"/>
+        <source>Cinema</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cinema)</extracomment>
+        <translation>电影</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/src/colorfilter.cpp" line="25"/>
+        <source>Color Filter</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorFilter)</extracomment>
+        <translation>色彩滤镜</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/src/colorkey.cpp" line="27"/>
+        <source>Color Key</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorKey)</extracomment>
+        <translation>色键</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/src/colorreplace.cpp" line="25"/>
+        <source>Replace Color</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorReplace)</extracomment>
+        <translation>替换色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/src/colortap.cpp" line="25"/>
+        <source>Color from Palette</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorTap)</extracomment>
+        <translation>调色板取色</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/src/colortransform.cpp" line="25"/>
+        <source>Color Matrix Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorTransform)</extracomment>
+        <translation>色彩矩阵变换</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/src/convolve.cpp" line="25"/>
+        <source>Convolve Matrix</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Convolve)</extracomment>
+        <translation>卷积矩阵</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/src/cube.cpp" line="25"/>
+        <source>Cube</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cube)</extracomment>
+        <translation>立方体</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/src/delaygrab.cpp" line="27"/>
+        <source>Delay Grab</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/DelayGrab)</extracomment>
+        <translation>延迟捕获</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/src/denoise.cpp" line="25"/>
+        <source>Denoise</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Denoise)</extracomment>
+        <translation>降噪</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Dice/src/dice.cpp" line="25"/>
+        <source>Dice</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Dice)</extracomment>
+        <translation>骰子</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/src/discoball.cpp" line="25"/>
+        <source>Disco Ball</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/DiscoBall)</extracomment>
+        <translation>迪斯科球</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/src/distort.cpp" line="25"/>
+        <source>Distort</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Distort)</extracomment>
+        <translation>扭曲</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/src/dizzy.cpp" line="25"/>
+        <source>Stoned</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Dizzy)</extracomment>
+        <translation>醉酒</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Equalize/src/equalize.cpp" line="25"/>
+        <source>Equalize</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Equalize)</extracomment>
+        <translation>等化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/src/facedetect.cpp" line="27"/>
+        <source>Face Detection</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FaceDetect)</extracomment>
+        <translation>人臉检测</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/src/facetrack.cpp" line="25"/>
+        <source>Face Tracking</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FaceTrack)</extracomment>
+        <translation>人臉跟踪</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/src/falsecolor.cpp" line="25"/>
+        <source>False Color</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FalseColor)</extracomment>
+        <translation>伪色</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/src/fire.cpp" line="27"/>
+        <source>Fire</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Fire)</extracomment>
+        <translation>火焰</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FrameOverlap/src/frameoverlap.cpp" line="25"/>
+        <source>Kung Fu Master</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FrameOverlap)</extracomment>
+        <translation>功夫大师</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/src/freezeframe.cpp" line="27"/>
+        <source>Freeze Frame</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FreezeFrame)</extracomment>
+        <translation>定格畫面</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/src/glitch.cpp" line="25"/>
+        <source>Glitch</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Glitch)</extracomment>
+        <translation>故障效果</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/src/halftone.cpp" line="25"/>
+        <source>Dithering</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Halftone)</extracomment>
+        <translation>抖动</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/src/hypnotic.cpp" line="27"/>
+        <source>Hypnotic</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Hypnotic)</extracomment>
+        <translation>催眠</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Implode/src/implode.cpp" line="25"/>
+        <source>Implode</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Implode)</extracomment>
+        <translation>内爆</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/src/kaleidoscope.cpp" line="25"/>
+        <source>Kaleidoscope</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Kaleidoscope)</extracomment>
+        <translation>万花筒</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/src/lensdistortion.cpp" line="25"/>
+        <source>Lens Distortion</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/LensDistortion)</extracomment>
+        <translation>镜头畸变</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/src/life.cpp" line="25"/>
+        <source>Life Game</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Life)</extracomment>
+        <translation>生命游戏</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LocalStreaming/ffmpeg/src/localstreamingffmpeg.cpp" line="25"/>
+        <source>Local video streaming using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (LocalStreaming/Framework/FFmpegLocal)</extracomment>
+        <translation>使用 FFmpeg 进行本地視訊流传输</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Matrix/src/matrix.cpp" line="25"/>
+        <source>Matrix</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Matrix)</extracomment>
+        <translation>矩阵</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/src/matrixtransform.cpp" line="25"/>
+        <source>Matrix Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/MatrixTransform)</extracomment>
+        <translation>矩阵变换</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/src/nervous.cpp" line="25"/>
+        <source>Nervous</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Nervous)</extracomment>
+        <translation>紧张</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/OilPaint/src/oilpaint.cpp" line="25"/>
+        <source>Oil Paint</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/OilPaint)</extracomment>
+        <translation>油画</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Otsu/src/otsu.cpp" line="25"/>
+        <source>Otsu threshold</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Otsu)</extracomment>
+        <translation>大津阈值</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/src/photocopy.cpp" line="25"/>
+        <source>PhotoCopy</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/PhotoCopy)</extracomment>
+        <translation>照片复印</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Quark/src/quark.cpp" line="25"/>
+        <source>Quark</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Quark)</extracomment>
+        <translation>夸克</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/src/radar.cpp" line="25"/>
+        <source>Radar</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Radar)</extracomment>
+        <translation>雷达</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radiactive/src/radiactive.cpp" line="27"/>
+        <source>Radiactivity</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Radiactive)</extracomment>
+        <translation>放射性</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/src/ripple.cpp" line="27"/>
+        <source>Water</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Ripple)</extracomment>
+        <translation>水</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Saturated/src/saturated.cpp" line="25"/>
+        <source>Saturated Colors</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Saturated)</extracomment>
+        <translation>饱和色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/src/scanlines.cpp" line="25"/>
+        <source>Scan Lines</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ScanLines)</extracomment>
+        <translation>扫描线</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/src/shagadelic.cpp" line="25"/>
+        <source>Psychedelic</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Shagadelic)</extracomment>
+        <translation>迷幻</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Streaming/ffmpeg/src/videostreamingffmpeg.cpp" line="25"/>
+        <source>FFmpeg video streaming</source>
+        <extracomment>Name of the plugin or video effect (VideoStreaming/Framework/FFmpeg)</extracomment>
+        <translation>FFmpeg 視訊流传输</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Swirl/src/swirl.cpp" line="25"/>
+        <source>Swirl</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Swirl)</extracomment>
+        <translation>漩涡</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/src/temple.cpp" line="25"/>
+        <source>Temple</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Temple)</extracomment>
+        <translation>Temple</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/src/tetromino.cpp" line="25"/>
+        <source>Tetromino</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Tetromino)</extracomment>
+        <translation>Tetromino</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Warhol/src/warhol.cpp" line="25"/>
+        <source>Warhol</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Warhol)</extracomment>
+        <translation>Warhol</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/src/warp.cpp" line="25"/>
+        <source>Warp</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Warp)</extracomment>
+        <translation>扭曲</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/src/wave.cpp" line="25"/>
+        <source>Wave</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Wave)</extracomment>
+        <translation>波浪</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AdjustHSL/src/adjusthsl.cpp" line="25"/>
+        <source>Adjust HSL</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AdjustHSL)</extracomment>
+        <translation>調整 HSL</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/src/aspectratio.cpp" line="25"/>
+        <source>Aspect ratio</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AspectRatio)</extracomment>
+        <translation>長寬比</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/alsa/src/plugin.cpp" line="25"/>
+        <source>Capture audio using ALSA</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/ALSA)</extracomment>
+        <translation>使用 ALSA 擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/androidaudio/src/plugin.cpp" line="25"/>
+        <source>Play and capture audio using Android JNI Audio API</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/AndroidJNI)</extracomment>
+        <translation>使用 Android JNI Audio API 播放和擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/audiodevice.cpp" line="25"/>
+        <source>Capture audio from system devices</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice)</extracomment>
+        <translation>从系统设备擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/ndkaudio/src/plugin.cpp" line="25"/>
+        <source>Play and capture audio using Android NDK Audio API</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/NDKAudio)</extracomment>
+        <translation>使用 Android NDK Audio API 播放和擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/pipewire/src/plugin.cpp" line="27"/>
+        <source>Capture audio using PipeWire</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PipeWire)</extracomment>
+        <translation>使用 PipeWire 擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/portaudio/src/plugin.cpp" line="25"/>
+        <source>Capture audio using PortAudio</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PortAudio)</extracomment>
+        <translation>使用 PortAudio 擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/pulseaudio/src/plugin.cpp" line="25"/>
+        <source>Capture audio using PulseAudio</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PulseAudio)</extracomment>
+        <translation>使用 PulseAudio 擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/wasapi/src/plugin.cpp" line="25"/>
+        <source>Capture audio using WASAPI</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/WASAPI)</extracomment>
+        <translation>使用 WASAPI 擷取音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Blur/src/blur.cpp" line="25"/>
+        <source>Blur</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Blur)</extracomment>
+        <translation>模糊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ChangeHSL/src/changehsl.cpp" line="25"/>
+        <source>HSL Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ChangeHSL)</extracomment>
+        <translation>HSL 变换</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Audio/Encoders/ffmpeg/src/audioencoderffmpeg.cpp" line="25"/>
+        <source>FFmpeg audio encoders</source>
+        <extracomment>Name of the plugin or video effect (AudioEncoder/Framework/FFmpeg)</extracomment>
+        <translation>FFmpeg 音訊编码器</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Format/Muxers/ffmpeg/src/videomuxerffmpeg.cpp" line="25"/>
+        <source>FFmpeg video muxer</source>
+        <extracomment>Name of the plugin or video effect (VideoMuxer/Framework/FFmpeg)</extracomment>
+        <translation>FFmpeg 視訊复用器</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Video/Encoders/ffmpeg/src/videoencoderffmpeg.cpp" line="25"/>
+        <source>FFmpeg video encoders</source>
+        <extracomment>Name of the plugin or video effect (VideoEncoder/Framework/FFmpeg)</extracomment>
+        <translation>FFmpeg 視訊编码器</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/src/colorsrc.cpp" line="25"/>
+        <source>Use a solid color as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/ColorSrc)</extracomment>
+        <translation>使用純色作为源</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Contrast/src/contrast.cpp" line="25"/>
+        <source>Contrast</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Contrast)</extracomment>
+        <translation>對比</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Crop/src/crop.cpp" line="25"/>
+        <source>Crop</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Crop)</extracomment>
+        <translation>裁切</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/desktopcapture.cpp" line="25"/>
+        <source>Capture video frames from the screen</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture)</extracomment>
+        <translation>从螢幕擷取視訊帧</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/ffmpeg/src/plugin.cpp" line="27"/>
+        <source>Capture screen using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/FFmpeg)</extracomment>
+        <translation>使用 FFmpeg 擷取螢幕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/pipewire/src/plugin.cpp" line="28"/>
+        <source>Capture screen using PipeWire framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/PipeWire)</extracomment>
+        <translation>使用 PipeWire 框架擷取螢幕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/qtscreen/src/plugin.cpp" line="25"/>
+        <source>Capture screen using Qt framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/QtScreen)</extracomment>
+        <translation>使用 Qt 框架擷取螢幕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/wlroots/src/plugin.cpp" line="29"/>
+        <source>Capture screen on wlroots-based Wayland compositors using wlr-screencopy protocol</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/wlroots)</extracomment>
+        <translation>在基于 wlroots 的 Wayland 合成器中使用 wlr-screencopy 协议擷取螢幕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/xlib/src/plugin.cpp" line="31"/>
+        <source>Capture screen using Xlib</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/Xlib)</extracomment>
+        <translation>使用 Xlib 擷取螢幕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Edge/src/edge.cpp" line="25"/>
+        <source>Edge Detection</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Edge)</extracomment>
+        <translation>邊緣检测</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Emboss/src/emboss.cpp" line="25"/>
+        <source>Emboss</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Emboss)</extracomment>
+        <translation>浮雕</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/FillAudioGaps/src/fillaudiogaps.cpp" line="25"/>
+        <source>Fill audio frames with the missing samples</source>
+        <extracomment>Name of the plugin or video effect (AudioFilter/FillAudioGaps)</extracomment>
+        <translation>用缺失的采样填滿音訊帧</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Flip/src/flip.cpp" line="25"/>
+        <source>Flip</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Flip)</extracomment>
+        <translation>翻轉</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Gamma/src/gamma.cpp" line="25"/>
+        <source>Gamma</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Gamma)</extracomment>
+        <translation>伽马</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/GrayScale/src/grayscale.cpp" line="25"/>
+        <source>Black &amp; White</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/GrayScale)</extracomment>
+        <translation>黑白</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ImageSrc/src/imagesrc.cpp" line="25"/>
+        <source>Use a static picture as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/ImageSrc)</extracomment>
+        <translation>使用静态圖片作为源</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Invert/src/invert.cpp" line="25"/>
+        <source>Invert</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Invert)</extracomment>
+        <translation>反相</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/MultiSrc/src/ffmpeg/src/plugin.cpp" line="25"/>
+        <source>Capture video and audio from a file using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (MultimediaSource/MultiSrc/Impl/FFmpeg)</extracomment>
+        <translation>使用 FFmpeg 从檔案擷取視訊和音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/MultiSrc/src/multisrc.cpp" line="25"/>
+        <source>Capture video and audio from a file</source>
+        <extracomment>Name of the plugin or video effect (MultimediaSource/MultiSrc)</extracomment>
+        <translation>从檔案擷取視訊和音訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Normalize/src/normalize.cpp" line="25"/>
+        <source>Normalize</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Normalize)</extracomment>
+        <translation>正規化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/PacketSync/src/packetsync.cpp" line="25"/>
+        <source>Sort audio and video packets in time</source>
+        <extracomment>Name of the plugin or video effect (Utils/PacketSync)</extracomment>
+        <translation>按时间对音視訊数据包排序</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Pixelate/src/pixelate.cpp" line="25"/>
+        <source>Pixelate</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Pixelate)</extracomment>
+        <translation>像素化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="25"/>
+        <source>AVX optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/AVX)</extracomment>
+        <translation>核心库的 AVX 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="27"/>
+        <source>AVX2 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/AVX2)</extracomment>
+        <translation>核心库的 AVX2 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="29"/>
+        <source>MMX optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/MMX)</extracomment>
+        <translation>核心库的 MMX 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="31"/>
+        <source>NEON optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/NEON)</extracomment>
+        <translation>核心库的 NEON 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="33"/>
+        <source>RISC-V Vector Extension optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/RVV)</extracomment>
+        <translation>核心库的 RISC-V Vector Extension 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="35"/>
+        <source>SSE optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE)</extracomment>
+        <translation>核心库的 SSE 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="37"/>
+        <source>SSE2 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE2)</extracomment>
+        <translation>核心库的 SSE2 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="39"/>
+        <source>SSE4.1 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE4.1)</extracomment>
+        <translation>核心库的 SSE4.1 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="41"/>
+        <source>SVE optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SVE)</extracomment>
+        <translation>核心库的 SVE 最佳化</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SwapRB/src/swaprb.cpp" line="25"/>
+        <source>Swap red and blue</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/SwapRB)</extracomment>
+        <translation>交換红色和蓝色通道</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Temperature/src/temperature.cpp" line="25"/>
+        <source>Temperature</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Temperature)</extracomment>
+        <translation>色溫</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/src/textsrc.cpp" line="27"/>
+        <source>Use styled text as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/TextSrc)</extracomment>
+        <translation>使用带样式的文字作为源</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/androidcamera/src/plugin.cpp" line="25"/>
+        <source>Capture video using Android JNI Camera API</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/AndroidJNI)</extracomment>
+        <translation>使用 Android JNI Camera API 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/dshow/src/plugin.cpp" line="25"/>
+        <source>Capture video using DirectShow</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/DirectShow)</extracomment>
+        <translation>使用 DirectShow 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/mediafoundation/src/plugin.cpp" line="25"/>
+        <source>Capture video using Microsoft Media Foundation</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/MicrosoftMediaFoundation)</extracomment>
+        <translation>使用 Microsoft Media Foundation 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/ndkcamera/src/plugin.cpp" line="25"/>
+        <source>Capture video using Android NDK Camera API</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/AndroidNDK)</extracomment>
+        <translation>使用 Android NDK Camera API 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/pipewire/src/plugin.cpp" line="27"/>
+        <source>Capture video using PipeWire</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/PipeWire)</extracomment>
+        <translation>使用 PipeWire 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/qtcamera/src/plugin.cpp" line="25"/>
+        <source>Capture camera using Qt framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/QtCamera)</extracomment>
+        <translation>使用 Qt 框架擷取摄像头画面</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/v4l2sys/src/plugin.cpp" line="25"/>
+        <source>Capture video using V4L2</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/V4L2)</extracomment>
+        <translation>使用 V4L2 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/v4l2sys/src/plugin.cpp" line="27"/>
+        <source>Capture video using V4L2 with wrapper library</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/libV4L2)</extracomment>
+        <translation>使用包装库通过 V4L2 擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/convert/ffmpeg/src/plugin.cpp" line="25"/>
+        <source>Convert video frames using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Convert/FFmpeg)</extracomment>
+        <translation>使用 FFmpeg 转换視訊帧</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/videocapture.cpp" line="25"/>
+        <source>Capture video from a camera</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture)</extracomment>
+        <translation>从摄像头擷取視訊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Vignette/src/vignette.cpp" line="25"/>
+        <source>Vignette</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Vignette)</extracomment>
+        <translation>暗角</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/akvcam/src/plugin.cpp" line="25"/>
+        <source>Create a virtual camera using akvcam driver</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera/Impl/AkVCam)</extracomment>
+        <translation>使用 akvcam 驱动建立虚拟摄像头</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/v4l2lb/src/plugin.cpp" line="25"/>
+        <source>Create a virtual camera using v4l2loopback driver</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera/Impl/v4l2loopback)</extracomment>
+        <translation>使用 v4l2loopback 驱动建立虚拟摄像头</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/virtualcamera.cpp" line="27"/>
+        <source>Create a virtual camera to share with other programs</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera)</extracomment>
+        <translation>建立可供其他程序共用的虚拟摄像头</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/src/zoom.cpp" line="25"/>
+        <source>Zoom</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Zoom)</extracomment>
+        <translation>缩放</translation>
+    </message>
+</context>
+<context>
     <name>PluginsPathItem</name>
     <message>
         <location filename="../qml/PluginsPathItem.qml" line="52"/>
@@ -1441,172 +2479,300 @@
         <translation>以分號（;）分割的路徑列表，用以避免被載入。（載入至 Webcamoid 時可能造成衝突的擴充功能黑名單）。</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="724"/>
+        <location filename="../../src/videolayer.cpp" line="1140"/>
         <source>3GP Video</source>
         <translation>3GP 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="725"/>
+        <location filename="../../src/videolayer.cpp" line="1141"/>
         <source>AVI Video</source>
         <translation>AVI 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="726"/>
+        <location filename="../../src/videolayer.cpp" line="1142"/>
         <source>Windows Bitmap</source>
         <translation>Windows 點陣圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="727"/>
+        <location filename="../../src/videolayer.cpp" line="1143"/>
         <source>Microsoft Windows Cursor</source>
         <translation>Microsoft Windows 游標</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="729"/>
+        <location filename="../../src/videolayer.cpp" line="1145"/>
         <source>Flash Video</source>
         <extracomment>Adobe FLV Flash video</extracomment>
         <translation>Flash 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="730"/>
+        <location filename="../../src/videolayer.cpp" line="1146"/>
         <source>Animated GIF</source>
         <translation>GIF 動畫</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="731"/>
+        <location filename="../../src/videolayer.cpp" line="1147"/>
         <source>Graphic Interchange Format</source>
         <translation>圖形交換格式</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="732"/>
+        <location filename="../../src/videolayer.cpp" line="1148"/>
         <source>Apple Icon Image</source>
         <translation>Apple 圖示影像</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="733"/>
+        <location filename="../../src/videolayer.cpp" line="1149"/>
         <source>Microsoft Windows Icon</source>
         <translation>Microsoft Windows 圖示</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="734"/>
+        <location filename="../../src/videolayer.cpp" line="1150"/>
         <source>Joint Photographic Experts Group</source>
         <translation>聯合影像專家群組 (JPEG)</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="735"/>
+        <location filename="../../src/videolayer.cpp" line="1151"/>
         <source>MKV Video</source>
         <translation>MKV 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="736"/>
+        <location filename="../../src/videolayer.cpp" line="1152"/>
         <source>Animated PNG</source>
         <translation>PNG 動畫</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="737"/>
+        <location filename="../../src/videolayer.cpp" line="1153"/>
         <source>Multiple-image Network Graphics</source>
         <translation>多重影像網路圖形</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="738"/>
+        <location filename="../../src/videolayer.cpp" line="1154"/>
         <source>QuickTime Video</source>
         <translation>QuickTime 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="739"/>
+        <location filename="../../src/videolayer.cpp" line="1155"/>
         <source>MP4 Video</source>
         <translation>MP4 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="740"/>
+        <location filename="../../src/videolayer.cpp" line="1156"/>
         <source>MPEG Video</source>
         <translation>MPEG 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="741"/>
+        <location filename="../../src/videolayer.cpp" line="1157"/>
         <source>Ogg Video</source>
         <translation>Ogg 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="742"/>
+        <location filename="../../src/videolayer.cpp" line="1158"/>
         <source>Portable Bitmap</source>
         <translation>可攜式點陣圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="743"/>
+        <location filename="../../src/videolayer.cpp" line="1159"/>
         <source>Portable Graymap</source>
         <translation>可攜式灰階圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="744"/>
+        <location filename="../../src/videolayer.cpp" line="1160"/>
         <source>Portable Network Graphics</source>
         <translation>可攜式網路圖形</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="745"/>
+        <location filename="../../src/videolayer.cpp" line="1161"/>
         <source>Portable Pixmap</source>
         <translation>可攜式像素圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="747"/>
+        <location filename="../../src/videolayer.cpp" line="1163"/>
         <source>RealMedia Video</source>
         <extracomment>Don&apos;t translate &quot;RealMedia&quot;, leave it as is.</extracomment>
         <translation>RealMedia 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="748"/>
+        <location filename="../../src/videolayer.cpp" line="1164"/>
         <source>Scalable Vector Graphics</source>
         <translation>可縮放向量圖形</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="749"/>
+        <location filename="../../src/videolayer.cpp" line="1165"/>
         <source>Truevision TGA</source>
         <translation>Truevision TGA</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="750"/>
+        <location filename="../../src/videolayer.cpp" line="1166"/>
         <source>Tagged Image File Format</source>
         <translation>標記影像檔案格式</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="751"/>
+        <location filename="../../src/videolayer.cpp" line="1167"/>
         <source>DVD Video</source>
         <translation>DVD 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="752"/>
+        <location filename="../../src/videolayer.cpp" line="1168"/>
         <source>Wireless Bitmap</source>
         <translation>無線點陣圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="753"/>
+        <location filename="../../src/videolayer.cpp" line="1169"/>
         <source>WebM Video</source>
         <translation>WebM 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="754"/>
+        <location filename="../../src/videolayer.cpp" line="1170"/>
         <source>WebP</source>
         <translation>WebP</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="756"/>
+        <location filename="../../src/videolayer.cpp" line="1172"/>
         <source>Windows Media Video</source>
         <extracomment>Also known as WMV, is a video file format.</extracomment>
         <translation>Windows Media 影片</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="757"/>
+        <location filename="../../src/videolayer.cpp" line="1173"/>
         <source>X11 Bitmap</source>
         <translation>X11 點陣圖</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="758"/>
+        <location filename="../../src/videolayer.cpp" line="1174"/>
         <source>X11 Pixmap</source>
         <translation>X11 像素圖</translation>
     </message>
     <message>
-        <location filename="../../src/recording.cpp" line="1512"/>
+        <location filename="../../src/videolayer.cpp" line="1409"/>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../../src/recording.cpp" line="1200"/>
         <source>%1/Video %2.%3</source>
         <translation>%1/視訊 %2.%3</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="184"/>
+        <source>Cannot create %1</source>
+        <translation>無法建立 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="200"/>
+        <source>Cannot make %1 executable</source>
+        <translation>無法将 %1 設為可执行檔案</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="213"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="259"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="276"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="293"/>
+        <source>Cannot start the installer %1</source>
+        <translation>無法啟動安裝程序 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="236"/>
+        <source>Cannot share %1 with the installer</source>
+        <translation>無法与安裝程序共用 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="303"/>
+        <source>Cannot find %1</source>
+        <translation>找不到 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="169"/>
+        <source>Invalid download address</source>
+        <translation>下载位址無效</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="176"/>
+        <source>You are not signed in</source>
+        <translation>你尚未登录</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="235"/>
+        <source>Cannot write the downloaded file: %1</source>
+        <translation>無法写入下载的檔案：%1</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="242"/>
+        <source>The file is too large</source>
+        <translation>檔案过大</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="268"/>
+        <source>Invalid redirection</source>
+        <translation>重定向無效</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="275"/>
+        <source>Refusing an insecure redirection</source>
+        <translation>拒绝不安全的重定向</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="288"/>
+        <source>Your account has no access to this build</source>
+        <translation>你的帳戶无权存取此組建版本</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="301"/>
+        <source>The downloaded file has an unexpected size</source>
+        <translation>下载檔案的大小与预期不符</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="311"/>
+        <source>The downloaded file is corrupt (checksum mismatch)</source>
+        <translation>下载的檔案已損毀（校验和不匹配）</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="323"/>
+        <source>Cannot save the file as %1</source>
+        <translation>無法将檔案保存为 %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="333"/>
+        <location filename="../../src/githubauth.cpp" line="389"/>
+        <source>The code expired, please try again</source>
+        <translation>代码已过期，请重试</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="369"/>
+        <location filename="../../src/githubauth.cpp" line="418"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="420"/>
+        <source>Invalid response from GitHub</source>
+        <translation>来自 GitHub 的响应無效</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="392"/>
+        <source>Authorization was denied</source>
+        <translation>授權被拒绝</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="427"/>
+        <source>The daily build for this platform is not available right now</source>
+        <translation>此平台的每日組建版本目前不可用</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="456"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="532"/>
+        <source>Your GitHub session expired, please sign in again</source>
+        <translation>你的 GitHub 会话已过期，请重新登录</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="465"/>
+        <source>GitHub rate limit reached, try again later</source>
+        <translation>已达到 GitHub 速率限制，请稍后重试</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="468"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="476"/>
+        <source>Your account has no access to the daily builds</source>
+        <translation>你的帳戶无权存取每日組建版本</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuilds.cpp" line="416"/>
+        <source>Allow Webcamoid to install apps in the Android settings that just opened, then try again.</source>
+        <translation>请在刚刚打开的 Android 設定中允許 Webcamoid 安裝应用，然后重试。</translation>
     </message>
 </context>
 <context>
@@ -1620,42 +2786,37 @@
 <context>
     <name>SettingsMenu</name>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="60"/>
+        <location filename="../qml/SettingsMenu.qml" line="64"/>
         <source>Video</source>
         <translation>視訊</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="66"/>
+        <location filename="../qml/SettingsMenu.qml" line="70"/>
         <source>Audio</source>
         <translation>音訊</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="72"/>
-        <source>Effects</source>
-        <translation>效果</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsMenu.qml" line="78"/>
+        <location filename="../qml/SettingsMenu.qml" line="76"/>
         <source>Preferences</source>
         <translation>偏好設定</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="84"/>
+        <location filename="../qml/SettingsMenu.qml" line="82"/>
         <source>Donate</source>
         <translation>捐款</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="90"/>
+        <location filename="../qml/SettingsMenu.qml" line="88"/>
         <source>Help</source>
         <translation>說明</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="96"/>
+        <location filename="../qml/SettingsMenu.qml" line="94"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="103"/>
+        <location filename="../qml/SettingsMenu.qml" line="101"/>
         <source>Play sources</source>
         <translation>播放來源</translation>
     </message>
@@ -1673,163 +2834,82 @@
         <translation>設定影片串流至多個平台。</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="122"/>
-        <location filename="../qml/Streaming.qml" line="147"/>
-        <source>Streaming quality</source>
-        <translation>串流品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="200"/>
-        <source>Custom</source>
-        <translation>自訂</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="203"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>視訊品質：%1×%2 %3 FPS</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="204"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>視訊位元率：%1 Mbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="205"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>音訊取樣率：%1 kHz</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="206"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>音訊位元率：%1 kbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="214"/>
-        <source>Advanced settings</source>
-        <translation>進階設定</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="229"/>
-        <source>Video quality</source>
-        <translation>視訊品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="247"/>
-        <source>Output width</source>
-        <translation>輸出寬度</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="270"/>
-        <source>Output height</source>
-        <translation>輸出高度</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="293"/>
-        <source>Output frame rate</source>
-        <translation>輸出影格率</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="316"/>
-        <source>Video bitrate (kbps)</source>
-        <translation>視訊位元率 (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="336"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>關鍵影格間隔（毫秒）</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="353"/>
+        <location filename="../qml/Streaming.qml" line="93"/>
         <source>Video codec</source>
         <translation>視訊編解碼器</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="436"/>
-        <source>Audio quality</source>
-        <translation>音訊品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="454"/>
-        <source>Sample rate</source>
-        <translation>取樣率</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="477"/>
-        <source>Audio bitrate (kbps)</source>
-        <translation>音訊位元率 (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="498"/>
+        <location filename="../qml/Streaming.qml" line="106"/>
         <source>Audio codec</source>
         <translation>音訊編解碼器</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="521"/>
+        <location filename="../qml/Streaming.qml" line="119"/>
         <source>Streaming platform settings</source>
         <translation>串流平台設定</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="532"/>
+        <location filename="../qml/Streaming.qml" line="130"/>
         <source>Platform</source>
         <translation>平台</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="540"/>
+        <location filename="../qml/Streaming.qml" line="138"/>
         <source>Add platform</source>
         <translation>新增平台</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="547"/>
+        <location filename="../qml/Streaming.qml" line="145"/>
         <source>Remove platform</source>
         <translation>移除平台</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="561"/>
+        <location filename="../qml/Streaming.qml" line="159"/>
         <source>Website</source>
         <translation>網站</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="581"/>
+        <location filename="../qml/Streaming.qml" line="179"/>
         <source>Visit website</source>
         <translation>前往網站</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="596"/>
+        <location filename="../qml/Streaming.qml" line="194"/>
         <source>Streaming URL</source>
         <translation>串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="627"/>
+        <location filename="../qml/Streaming.qml" line="225"/>
         <source>Hide streaming URL</source>
         <translation>隱藏串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="628"/>
+        <location filename="../qml/Streaming.qml" line="226"/>
         <source>Show streaming URL</source>
         <translation>顯示串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="647"/>
+        <location filename="../qml/Streaming.qml" line="245"/>
         <source>Streaming key</source>
         <translation>串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="680"/>
+        <location filename="../qml/Streaming.qml" line="278"/>
         <source>Hide streaming key</source>
         <translation>隱藏串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="681"/>
+        <location filename="../qml/Streaming.qml" line="279"/>
         <source>Show streaming key</source>
         <translation>顯示串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="700"/>
+        <location filename="../qml/Streaming.qml" line="298"/>
         <source>Streaming configuration help</source>
         <translation>串流設定說明</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="712"/>
+        <location filename="../qml/Streaming.qml" line="310"/>
         <source>Get streaming key</source>
         <translation>取得串流金鑰</translation>
     </message>
@@ -1845,57 +2925,57 @@
 <context>
     <name>StreamingPlatformOptions</name>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="60"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="72"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="72"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="84"/>
         <source>Website</source>
         <translation>網站</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="92"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="104"/>
         <source>Visit website</source>
         <translation>前往網站</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="107"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="119"/>
         <source>Streaming URL</source>
         <translation>串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="138"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="150"/>
         <source>Hide streaming URL</source>
         <translation>隱藏串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="139"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="151"/>
         <source>Show streaming URL</source>
         <translation>顯示串流網址</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="158"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="170"/>
         <source>Streaming key</source>
         <translation>串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="191"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="203"/>
         <source>Hide streaming key</source>
         <translation>隱藏串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="192"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="204"/>
         <source>Show streaming key</source>
         <translation>顯示串流金鑰</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="211"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="223"/>
         <source>Streaming configuration help</source>
         <translation>串流設定說明</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="223"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="235"/>
         <source>Get streaming key</source>
         <translation>取得串流金鑰</translation>
     </message>
@@ -1926,22 +3006,22 @@
 <context>
     <name>TableColor</name>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="40"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="40"/>
         <source>Select the new color</source>
         <translation>選擇新色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="42"/>
         <source>Color %1</source>
         <translation>色彩 %1</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="51"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="51"/>
         <source>Remove color</source>
         <translation>移除色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="52"/>
         <source>Remove color %1</source>
         <translation>移除色彩 %1</translation>
     </message>
@@ -2018,47 +3098,406 @@
         <translation>永不</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="153"/>
+        <location filename="../qml/UpdatesConfig.qml" line="160"/>
         <source>&lt;b&gt;Last updated&lt;/b&gt;: %1</source>
         <translation>&lt;b&gt;最後更新&lt;/b&gt;：%1</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="172"/>
+        <location filename="../qml/UpdatesConfig.qml" line="179"/>
         <source>Your version of %1 is outdated. Latest version is &lt;b&gt;%2&lt;/b&gt;.</source>
         <translation>你的版本 %1 過舊。最新版本是 &lt;b&gt;%2&lt;/b&gt;。</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="180"/>
+        <location filename="../qml/UpdatesConfig.qml" line="187"/>
         <source>Upgrade Now!</source>
         <translation>立即升級！</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="196"/>
+        <location filename="../qml/UpdatesConfig.qml" line="203"/>
         <source>Thanks for using a &lt;b&gt;development version&lt;/b&gt;!&lt;br /&gt;It will be very helpful if you can report any bug and suggestions you have.</source>
         <translation>感謝使用&lt;b&gt;開發板&lt;/b&gt;！&lt;br /&gt;如果你可以回報錯誤以及建議，那對我們非常有幫助。</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="203"/>
+        <location filename="../qml/UpdatesConfig.qml" line="210"/>
         <source>Report a Bug</source>
         <translation>回報錯誤</translation>
     </message>
 </context>
 <context>
+    <name>UpdatesDailyBuilds</name>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="118"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="123"/>
+        <source>Built on %1</source>
+        <translation>构建于 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="127"/>
+        <source>commit %1</source>
+        <translation>提交 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="144"/>
+        <source>Downloading...</source>
+        <translation>正在下载...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="148"/>
+        <source>Update ready to install</source>
+        <translation>更新已准备好安裝</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="149"/>
+        <source>Download ready</source>
+        <translation>下载已就绪</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="153"/>
+        <source>A newer daily build was skipped</source>
+        <translation>已跳过较新的每日組建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="154"/>
+        <source>New daily build available</source>
+        <translation>有新的每日組建版本可用</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="157"/>
+        <source>You have the latest daily build</source>
+        <translation>你已使用最新的每日組建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="160"/>
+        <source>You are using a build newer than the daily build</source>
+        <translation>你正在使用比每日构建版本更新的版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="162"/>
+        <source>Latest daily build</source>
+        <translation>最新每日构建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="169"/>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="213"/>
+        <source>Update channel</source>
+        <translation>更新通道</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="222"/>
+        <source>Stable releases</source>
+        <translation>稳定版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="230"/>
+        <source>Recommended for most people. Available to everyone.</source>
+        <translation>推荐大多数用户使用。所有人均可获取。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="247"/>
+        <source>Daily builds</source>
+        <translation>每日构建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="280"/>
+        <source>Sponsors</source>
+        <translation>贊助者</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="290"/>
+        <source>Latest development builds, updated every day. Not a sponsor yet? &lt;a href=&quot;sponsor&quot;&gt;Become a sponsor&lt;/a&gt; to unlock them.</source>
+        <translation>最新开发版本，每天更新。还不是贊助者？&lt;a href=&quot;sponsor&quot;&gt;成为贊助者&lt;/a&gt;即可解锁。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="304"/>
+        <source>GitHub account</source>
+        <translation>GitHub 帳戶</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="313"/>
+        <source>Sign in with the GitHub account you sponsor with to download the daily builds.</source>
+        <translation>使用你赞助项目时所用的 GitHub 帳戶登入，以下載每日构建版本。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="317"/>
+        <source>Sign in with GitHub</source>
+        <translation>使用 GitHub 登入</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="331"/>
+        <source>Contacting GitHub...</source>
+        <translation>正在聯絡 GitHub...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="332"/>
+        <source>Open GitHub and enter this code to sign in:</source>
+        <translation>開啟 GitHub 并输入此代碼以登入：</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="356"/>
+        <source>Copy code</source>
+        <translation>複製代碼</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="365"/>
+        <source>Open GitHub</source>
+        <translation>開啟 GitHub</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="384"/>
+        <source>Waiting for authorization... the code expires in %1</source>
+        <translation>正在等待授权...代碼将在 %1 后過期</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="390"/>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="504"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="404"/>
+        <source>Signed in with GitHub</source>
+        <translation>已使用 GitHub 登入</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="405"/>
+        <source>Signed in as &lt;b&gt;%1&lt;/b&gt;</source>
+        <translation>已登入为 &lt;b&gt;%1&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="412"/>
+        <source>Sign out</source>
+        <translation>退出登入</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="419"/>
+        <source>This system has no secure storage for credentials, so your session will not be saved. You will have to sign in again the next time you check for updates after restarting Webcamoid.</source>
+        <translation>此系統没有用于儲存憑證的安全存储，因此不会儲存你的会话。重新啟動 Webcamoid 后，下次檢查更新时你需要再次登入。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="437"/>
+        <source>Make sure you are sponsoring the project and that you accepted the invitation to the private repository. &lt;a href=&quot;sponsor&quot;&gt;Become a sponsor&lt;/a&gt;</source>
+        <translation>请确保你正在赞助此项目，并且已接受加入私有仓库的邀请。&lt;a href=&quot;sponsor&quot;&gt;成为贊助者&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="449"/>
+        <source>Daily build</source>
+        <translation>每日构建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="464"/>
+        <source>Checking for the latest daily build...</source>
+        <translation>正在檢查最新的每日构建版本...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="514"/>
+        <source>Download complete and verified. Android will ask you to confirm the installation.</source>
+        <translation>下載完成并已验证。Android 将要求你确认安裝。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="516"/>
+        <source>Download complete and verified. Webcamoid will close to run the installer.</source>
+        <translation>下載完成并已验证。Webcamoid 将關閉以執行安裝程序。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="518"/>
+        <source>Download complete and verified. The new version will be compiled and installed from a Terminal window, you can keep using Webcamoid meanwhile.</source>
+        <translation>下載完成并已验证。新版本将在終端機窗口中編譯并安裝；期间你仍可使用 Webcamoid。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="520"/>
+        <source>Download complete and verified. Webcamoid will close to run the new version.</source>
+        <translation>下載完成并已验证。Webcamoid 将關閉以執行新版本。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="528"/>
+        <source>The installer is running in Terminal. When the compilation ends, it will ask you to close Webcamoid to finish the installation.</source>
+        <translation>安裝程序正在終端機中執行。編譯完成后，它会要求你關閉 Webcamoid 以完成安裝。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="538"/>
+        <source>Run again</source>
+        <translation>再次執行</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="540"/>
+        <source>Install</source>
+        <translation>安裝</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="541"/>
+        <source>Run</source>
+        <translation>執行</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="551"/>
+        <source>Show in folder</source>
+        <translation>在檔案夹中显示</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="564"/>
+        <source>Download</source>
+        <translation>下載</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="573"/>
+        <source>Open downloads page</source>
+        <translation>開啟下載页面</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="580"/>
+        <source>Skip this build</source>
+        <translation>跳过此构建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="599"/>
+        <source>&lt;b&gt;Last checked&lt;/b&gt;: %1</source>
+        <translation>&lt;b&gt;上次檢查时间&lt;/b&gt;：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="605"/>
+        <source>Check now</source>
+        <translation>立即檢查</translation>
+    </message>
+</context>
+<context>
     <name>UpdatesDialog</name>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="30"/>
+        <location filename="../qml/UpdatesDialog.qml" line="42"/>
+        <source>New daily build available!</source>
+        <translation>有新的每日构建版本可用！</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="32"/>
         <source>New version available!</source>
         <translation>有新版本了！</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="74"/>
+        <location filename="../qml/UpdatesDialog.qml" line="36"/>
+        <source>Downloading the new daily build</source>
+        <translation>正在下載新的每日构建版本</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="38"/>
+        <source>New daily build ready</source>
+        <translation>新的每日构建版本已就绪</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="40"/>
+        <source>The download failed</source>
+        <translation>下載失败</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="116"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="121"/>
+        <source>%1% of %2</source>
+        <translation>%1%（共 %2）</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="178"/>
+        <source>A new daily build is available (commit %1). Download it now?</source>
+        <translation>有新的每日构建版本可用（提交 %1）。现在下載吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="180"/>
         <source>Download %1 %2 NOW!</source>
         <translation>現在下載 %1 %2！</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="81"/>
+        <location filename="../qml/UpdatesDialog.qml" line="188"/>
+        <source>Downloading and verifying the new build. You can keep using Webcamoid meanwhile.</source>
+        <translation>正在下載并验证新版本。期间你仍可使用 Webcamoid。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="209"/>
+        <source>Download complete and verified. Android will ask you to confirm the installation.</source>
+        <translation>下載完成并已验证。Android 将要求你确认安裝。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="211"/>
+        <source>Download complete and verified. Webcamoid will close to run the installer.</source>
+        <translation>下載完成并已验证。Webcamoid 将關閉以執行安裝程序。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="213"/>
+        <source>Download complete and verified. The new version will be compiled and installed from a Terminal window, you can keep using Webcamoid meanwhile.</source>
+        <translation>下載完成并已验证。新版本将在終端機窗口中編譯并安裝；期间你仍可使用 Webcamoid。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="215"/>
+        <source>Download complete and verified. Webcamoid will close to run the new version.</source>
+        <translation>下載完成并已验证。Webcamoid 将關閉以執行新版本。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="224"/>
+        <source>The installer is running in Terminal. When the compilation ends, it will ask you to close Webcamoid to finish the installation.</source>
+        <translation>安裝程序正在終端機中執行。編譯完成后，它会要求你關閉 Webcamoid 以完成安裝。</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="252"/>
         <source>Show this dialog next time</source>
         <translation>下次顯示這個對話框</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="276"/>
+        <source>Hide</source>
+        <translation>隱藏</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="279"/>
+        <source>Run again</source>
+        <translation>再次執行</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="284"/>
+        <source>Install</source>
+        <translation>安裝</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="285"/>
+        <source>Run</source>
+        <translation>執行</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="287"/>
+        <source>Try again</source>
+        <translation>重試</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="289"/>
+        <source>Yes</source>
+        <translation>是</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="325"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="327"/>
+        <source>Later</source>
+        <translation>稍后</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="329"/>
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="331"/>
+        <source>No</source>
+        <translation>否</translation>
     </message>
 </context>
 <context>
@@ -2099,51 +3538,54 @@
     <name>VideoCodecOptions</name>
     <message>
         <location filename="../qml/VideoCodecOptions.qml" line="28"/>
-        <source>Video Codec Options</source>
-        <translation>視訊編解碼器選項</translation>
+        <source>Video Encoder Options</source>
+        <translation>视频编码器选项</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="234"/>
-        <source>Video codec</source>
-        <translation>視訊編解碼器</translation>
+        <location filename="../qml/VideoCodecOptions.qml" line="216"/>
+        <source>Show advanced options</source>
+        <translation>显示高级选项</translation>
+    </message>
+</context>
+<context>
+    <name>VideoEffectAudioNotice</name>
+    <message>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="98"/>
+        <source>There is no active video source, this effect needs a video source playing to receive audio.</source>
+        <translation>当前没有活动的视频來源，此效果需要播放中的视频來源才能接收音频。</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="251"/>
-        <source>Bitrate</source>
-        <translation>位元率</translation>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="100"/>
+        <source>There are no audio inputs, please add an audio input for this effect to work.</source>
+        <translation>没有音频输入，请添加音频输入以使此效果正常工作。</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="258"/>
-        <source>Bitrate (bits/secs)</source>
-        <translation>位元率（bits/秒）</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="268"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>關鍵影格間隔（毫秒）</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="275"/>
-        <source>1000</source>
-        <translation>1000</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="284"/>
-        <source>Advanced options</source>
-        <translation>進階選項</translation>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="103"/>
+        <source>This video source is not associated to an audio input, please associate the &lt;a href=&quot;source&quot;&gt;source&lt;/a&gt; to an audio input for this effect to work.</source>
+        <translation>此视频來源未关联音频输入，请将&lt;a href=&quot;source&quot;&gt;來源&lt;/a&gt;关联到音频输入，以使此效果正常工作。</translation>
     </message>
 </context>
 <context>
     <name>VideoEffectOptions</name>
     <message>
-        <location filename="../qml/VideoEffectOptions.qml" line="56"/>
+        <location filename="../qml/VideoEffectOptions.qml" line="103"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectOptions.qml" line="61"/>
+        <location filename="../qml/VideoEffectOptions.qml" line="108"/>
         <source>Remove %1 video effect</source>
         <translation>移除 %1 視訊效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectOptions.qml" line="122"/>
+        <source>Reset</source>
+        <translation>重置</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectOptions.qml" line="127"/>
+        <source>Reset %1 to default values</source>
+        <translation>将 %1 重置为預設值</translation>
     </message>
 </context>
 <context>
@@ -2154,12 +3596,12 @@
         <translation>新增視訊效果</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsDialog.qml" line="69"/>
+        <location filename="../qml/VideoEffectsDialog.qml" line="117"/>
         <source>Effect</source>
         <translation>效果</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsDialog.qml" line="133"/>
+        <location filename="../qml/VideoEffectsDialog.qml" line="186"/>
         <source>Chain effect</source>
         <extracomment>Apply the effect over the other effects.</extracomment>
         <translation>效果鏈（效果應用的先後順序）</translation>
@@ -2168,92 +3610,139 @@
 <context>
     <name>VideoEffectsList</name>
     <message>
-        <location filename="../qml/VideoEffectsList.qml" line="50"/>
+        <location filename="../qml/VideoEffectsList.qml" line="262"/>
         <source>Add effect</source>
         <translation>新增效果</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsList.qml" line="57"/>
+        <location filename="../qml/VideoEffectsList.qml" line="269"/>
         <source>Remove all effects</source>
         <translation>移除所有效果</translation>
     </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="284"/>
+        <source>Rotate effects</source>
+        <extracomment>Change the applied effect periodically, one at a time.</extracomment>
+        <translation>循环旋转效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="306"/>
+        <source>Interval (seconds)</source>
+        <extracomment>Time between each effect change.</extracomment>
+        <translation>间隔（秒）</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="332"/>
+        <source>Mode</source>
+        <extracomment>How the next effect is chosen.</extracomment>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="339"/>
+        <source>Random</source>
+        <extracomment>The next effect is chosen at random.</extracomment>
+        <translation>随机</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="341"/>
+        <source>Sequential</source>
+        <extracomment>The effects are applied one after another, in order.</extracomment>
+        <translation>顺序</translation>
+    </message>
 </context>
 <context>
-    <name>VideoFormatOptions</name>
+    <name>VideoInputAddCamera</name>
     <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="28"/>
-        <source>Video Format Options</source>
-        <translation>視訊格式選項</translation>
+        <location filename="../qml/VideoInputAddCamera.qml" line="30"/>
+        <source>Select the camera to add</source>
+        <translation>選擇要添加的攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="208"/>
-        <source>File format</source>
-        <translation>檔案格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="223"/>
-        <source>Advanced options</source>
-        <translation>進階選項</translation>
+        <location filename="../qml/VideoInputAddCamera.qml" line="55"/>
+        <source>Camera</source>
+        <translation>攝影機</translation>
     </message>
 </context>
 <context>
     <name>VideoInputAddEdit</name>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="185"/>
-        <source>URL</source>
-        <translation>網址</translation>
+        <location filename="../qml/VideoInputAddEdit.qml" line="97"/>
+        <source>Rename text source</source>
+        <translation>重命名文本來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="124"/>
-        <location filename="../qml/VideoInputAddEdit.qml" line="169"/>
-        <source>Description</source>
-        <translation>說明</translation>
+        <location filename="../qml/VideoInputAddEdit.qml" line="103"/>
+        <source>Leave empty to use the color</source>
+        <translation>留空以使用色彩</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="82"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="104"/>
+        <source>Rename color source</source>
+        <translation>重命名色彩來源</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="108"/>
         <source>Edit media file source</source>
-        <translation>編輯媒體檔案來源</translation>
+        <translation>编辑媒体檔案來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="86"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="112"/>
         <source>Edit media URL source</source>
-        <translation>編輯媒體網址來源</translation>
+        <translation>编辑媒体 URL 來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="90"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="116"/>
         <source>Add media file source</source>
-        <translation>新增媒體檔案來源</translation>
+        <translation>添加媒体檔案來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="91"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="117"/>
         <source>Add media URL source</source>
-        <translation>新增媒體網址來源</translation>
+        <translation>添加媒体 URL 來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="130"/>
-        <location filename="../qml/VideoInputAddEdit.qml" line="175"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="151"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="198"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="243"/>
+        <source>Description</source>
+        <translation>描述</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="157"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="204"/>
         <source>Source title</source>
-        <translation>來源標題</translation>
+        <translation>來源标题</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="140"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="167"/>
         <source>Path</source>
-        <translation>路徑</translation>
+        <translation>路径</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="148"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="177"/>
         <source>File path</source>
-        <translation>檔案路徑</translation>
+        <translation>檔案路径</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="149"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="178"/>
         <source>Search file to use as source</source>
-        <translation>搜尋要作為來源的檔案</translation>
+        <translation>搜索要用作來源的檔案</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="234"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="214"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="96"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="249"/>
+        <source>Leave empty to use the text</source>
+        <translation>留空以使用文本</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="309"/>
         <source>Choose the file to add as source</source>
-        <translation>選擇要新增為來源的檔案</translation>
+        <translation>選擇要添加为來源的檔案</translation>
     </message>
 </context>
 <context>
@@ -2285,68 +3774,178 @@
 <context>
     <name>VideoInputOptions</name>
     <message>
-        <location filename="../qml/VideoInputOptions.qml" line="61"/>
+        <location filename="../qml/VideoInputOptions.qml" line="69"/>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="82"/>
+        <source>%1 (not available)</source>
+        <translation>%1（不可用）</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="136"/>
+        <source>Rename</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="137"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputOptions.qml" line="74"/>
+        <location filename="../qml/VideoInputOptions.qml" line="151"/>
         <source>Remove</source>
         <translation>移除</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="166"/>
+        <source>Manage source effects</source>
+        <translation>管理來源效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="178"/>
+        <source>Opacity</source>
+        <translation>不透明度</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="196"/>
+        <source>Source opacity</source>
+        <translation>來源不透明度</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="207"/>
+        <source>Aspect ratio mode</source>
+        <translation>長寬比模式</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="209"/>
+        <source>Ignore</source>
+        <translation>忽略</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="210"/>
+        <source>Keep</source>
+        <translation>保持</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="211"/>
+        <source>Keep by expanding</source>
+        <translation>通过扩展保持</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="255"/>
+        <source>Associated audio device</source>
+        <translation>关联的音频裝置</translation>
     </message>
 </context>
 <context>
     <name>VideoInputs</name>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="63"/>
+        <location filename="../qml/VideoInputs.qml" line="103"/>
+        <source>Camera</source>
+        <translation>攝影機</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="105"/>
+        <source>Screen</source>
+        <translation>螢幕</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="107"/>
+        <source>Image</source>
+        <translation>影像</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="109"/>
+        <source>Video</source>
+        <translation>視訊</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="111"/>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="113"/>
+        <source>Color</source>
+        <translation>色彩</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="115"/>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="134"/>
         <source>Add source</source>
         <translation>新增來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="76"/>
+        <location filename="../qml/VideoInputs.qml" line="146"/>
+        <source>Add camera</source>
+        <translation>新增攝影機</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="154"/>
         <source>Add screen</source>
         <translation>新增螢幕</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="77"/>
+        <location filename="../qml/VideoInputs.qml" line="155"/>
         <source>Add screen source</source>
         <translation>新增螢幕來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="83"/>
+        <location filename="../qml/VideoInputs.qml" line="162"/>
         <source>Add window</source>
         <translation>新增視窗</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="91"/>
+        <location filename="../qml/VideoInputs.qml" line="171"/>
         <source>Add media file</source>
         <translation>新增媒體檔案</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="97"/>
+        <location filename="../qml/VideoInputs.qml" line="177"/>
         <source>Add media URL</source>
         <translation>新增媒體網址</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="117"/>
-        <source>No cameras found</source>
-        <translation>未發現攝影機</translation>
+        <location filename="../qml/VideoInputs.qml" line="183"/>
+        <source>Add text</source>
+        <translation>新增文字</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="105"/>
-        <source>Configure source</source>
-        <translation>設定來源</translation>
+        <location filename="../qml/VideoInputs.qml" line="189"/>
+        <source>Add color</source>
+        <translation>新增色彩</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="205"/>
+        <source>Manage canvas effects</source>
+        <translation>管理畫布效果</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="197"/>
+        <source>Edit layout</source>
+        <translation>編輯布局</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="401"/>
+        <source>Source %1</source>
+        <translation>源 %1</translation>
     </message>
 </context>
 <context>
     <name>VideoLayer</name>
     <message>
-        <location filename="../../src/videolayer.cpp" line="131"/>
+        <location filename="../../src/videolayer.cpp" line="153"/>
         <source>All Image and Video Files</source>
         <translation>所有圖片與影片檔案</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="168"/>
+        <location filename="../../src/videolayer.cpp" line="190"/>
         <source>All Files</source>
         <translation>所有檔案</translation>
     </message>
@@ -2354,12 +3953,12 @@
 <context>
     <name>VideoOptions</name>
     <message>
-        <location filename="../qml/VideoOptions.qml" line="45"/>
+        <location filename="../qml/VideoOptions.qml" line="50"/>
         <source>Sources</source>
         <translation>來源</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOptions.qml" line="48"/>
+        <location filename="../qml/VideoOptions.qml" line="53"/>
         <source>Outputs</source>
         <translation>輸出</translation>
     </message>
@@ -2367,88 +3966,55 @@
 <context>
     <name>VideoOutputAddEdit</name>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="233"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="82"/>
         <source>Edit Virtual Camera</source>
         <translation>編輯虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="234"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="83"/>
         <source>Add Virtual Camera</source>
         <translation>新增虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="275"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="346"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="134"/>
         <source>Virtual camera name</source>
         <translation>虛擬攝影機名稱</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="296"/>
-        <source>Add format</source>
-        <translation>新增格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="306"/>
-        <source>Clear formats</source>
-        <translation>清除格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="368"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="157"/>
         <source>Format</source>
         <translation>格式</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="379"/>
-        <source>Width</source>
-        <translation>寬度</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="392"/>
-        <source>Height</source>
-        <translation>高度</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="405"/>
-        <source>Frame rate</source>
-        <translation>影格率</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="430"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="172"/>
         <source>Can&apos;t edit the virtual camera</source>
         <translation>無法編輯虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="431"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="173"/>
         <source>Can&apos;t add the virtual camera</source>
         <translation>無法新增虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="441"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="451"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="487"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="115"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="182"/>
         <source>Error editing the virtual camera</source>
         <translation>編輯虛擬攝影機時出錯</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="442"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="452"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="183"/>
         <source>Error adding the virtual camera</source>
         <translation>新增虛擬攝影機時出錯</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="443"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="184"/>
         <source>Camera description can&apos;t be empty.</source>
         <translation>攝影機描述不能留白。</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="497"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="106"/>
         <source>Error creating the virtual camera</source>
         <translation>建立虛擬攝影機時出錯</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="453"/>
-        <source>Camera description and formats can&apos;t be empty.</source>
-        <translation>攝影機描述與格式不能留白。</translation>
     </message>
 </context>
 <context>
@@ -2483,38 +4049,48 @@
         <source>Please choose an image file</source>
         <translation>請選擇圖像檔</translation>
     </message>
+    <message>
+        <location filename="../qml/VideoOutputPicture.qml" line="115"/>
+        <source>Image files (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
+        <translation>影像檔案（*.png *.jpg *.jpeg *.bmp *.gif *.webp）</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoOutputPicture.qml" line="116"/>
+        <source>All files (*)</source>
+        <translation>所有檔案（*）</translation>
+    </message>
 </context>
 <context>
     <name>VideoOutputs</name>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="90"/>
+        <location filename="../qml/VideoOutputs.qml" line="95"/>
         <source>Add output</source>
         <translation>新增輸出</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="102"/>
+        <location filename="../qml/VideoOutputs.qml" line="107"/>
         <source>Add virtual camera</source>
         <translation>新增虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="115"/>
+        <location filename="../qml/VideoOutputs.qml" line="122"/>
         <source>Error Creating Virtual Camera</source>
         <translation>建立虛擬攝影機時出錯</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="123"/>
+        <location filename="../qml/VideoOutputs.qml" line="130"/>
         <source>Add streaming platform</source>
         <translation>新增串流平台</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="131"/>
-        <source>Add local streaming</source>
-        <translation>新增本機串流</translation>
+        <location filename="../qml/VideoOutputs.qml" line="138"/>
+        <source>Add network camera</source>
+        <translation>新增網路攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="196"/>
-        <source>Local Streaming</source>
-        <translation>本機串流</translation>
+        <location filename="../qml/VideoOutputs.qml" line="197"/>
+        <source>Network camera</source>
+        <translation>網路攝影機</translation>
     </message>
 </context>
 <context>
@@ -2526,137 +4102,51 @@
     </message>
     <message>
         <location filename="../qml/VideoRecording.qml" line="32"/>
-        <source>Configure video recording format and codecs.</source>
-        <translation>設定視訊錄製格式與編解碼器。</translation>
+        <source>Configure the video recording format and codecs.</source>
+        <translation>設定視訊錄製格式和編解碼器。</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="114"/>
+        <location filename="../qml/VideoRecording.qml" line="100"/>
         <source>Videos directory</source>
         <translation>影片目錄</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="126"/>
+        <location filename="../qml/VideoRecording.qml" line="112"/>
         <source>Select the save directory</source>
         <translation>選擇儲存目錄</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="140"/>
+        <location filename="../qml/VideoRecording.qml" line="126"/>
         <source>Record audio</source>
         <translation>錄製音訊</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="151"/>
+        <location filename="../qml/VideoRecording.qml" line="137"/>
         <source>Use flash</source>
         <translation>使用閃光燈</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="154"/>
+        <location filename="../qml/VideoRecording.qml" line="140"/>
         <source>Use flash when recording a video</source>
         <translation>錄製影片時使用閃光燈</translation>
     </message>
     <message>
+        <location filename="../qml/VideoRecording.qml" line="153"/>
+        <source>File format</source>
+        <translation>檔案格式</translation>
+    </message>
+    <message>
         <location filename="../qml/VideoRecording.qml" line="165"/>
-        <location filename="../qml/VideoRecording.qml" line="190"/>
-        <source>Recording quality</source>
-        <translation>錄製品質</translation>
+        <source>Video codec</source>
+        <translation>視訊編解碼器</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="240"/>
-        <source>Custom</source>
-        <translation>自訂</translation>
+        <location filename="../qml/VideoRecording.qml" line="178"/>
+        <source>Audio codec</source>
+        <translation>音频編解碼器</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="244"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>視訊品質：%1×%2 %3 FPS</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="245"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>視訊位元率：%1 Mbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="246"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>音訊取樣率：%1 kHz</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="247"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>音訊位元率：%1 kbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="255"/>
-        <source>Advanced settings</source>
-        <translation>進階設定</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="268"/>
-        <source>Video quality</source>
-        <translation>視訊品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="286"/>
-        <source>Output width</source>
-        <translation>輸出寬度</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="309"/>
-        <source>Output height</source>
-        <translation>輸出高度</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="332"/>
-        <source>Output Frame rate</source>
-        <translation>輸出影格率</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="357"/>
-        <source>Audio quality</source>
-        <translation>音訊品質</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="375"/>
-        <source>Sample rate</source>
-        <translation>取樣率</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="400"/>
-        <source>File format and codecs</source>
-        <translation>檔案格式與編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="411"/>
-        <source>Configure the file format</source>
-        <translation>設定檔案格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="413"/>
-        <source>Configure the file format for recording</source>
-        <translation>設定錄製用的檔案格式</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="421"/>
-        <source>Configure the video codec</source>
-        <translation>設定視訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="423"/>
-        <source>Configure the video codec for recording</source>
-        <translation>設定錄製用的視訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="431"/>
-        <source>Configure the audio codec</source>
-        <translation>設定音訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="434"/>
-        <source>Configure the audio codec for recording</source>
-        <translation>設定錄製用的音訊編解碼器</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="468"/>
+        <location filename="../qml/VideoRecording.qml" line="193"/>
         <source>Select the folder to save your videos</source>
         <translation>選擇儲存影片的資料夾</translation>
     </message>
@@ -2670,26 +4160,11 @@
     </message>
     <message>
         <location filename="../qml/VirtualCameraInstallDialog.qml" line="52"/>
-        <source>The virtual camera in Windows may not work properly and may cause inestability in the system.&lt;br/&gt;</source>
-        <translation>Windows 上的虛擬攝影機可能無法正常運作，並可能導致系統不穩定。&lt;br/&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="53"/>
-        <source>If you want to share audio and video of your current seesion, consider using &lt;b&gt;local streaming&lt;/b&gt; which is more stable and powerful.&lt;br/&gt;&lt;br/&gt;</source>
-        <translation>如果你想分享目前會期的音訊與視訊，建議使用更穩定且更強大的&lt;b&gt;本機串流&lt;/b&gt;。&lt;br/&gt;&lt;br/&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="54"/>
-        <source>Are you sure that you want to continue?</source>
-        <translation>你確定要繼續嗎？</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="56"/>
         <source>The virtual camera is not installed, do you want to install it?</source>
         <translation>虛擬攝影機尚未安裝，是否安裝？</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="57"/>
+        <location filename="../qml/VirtualCameraInstallDialog.qml" line="53"/>
         <source>The virtual camera is not installed. Please, install &lt;b&gt;v4l2loopback&lt;/b&gt;.</source>
         <translation>虛擬攝影機尚未安裝。請安裝 &lt;b&gt;v4l2loopback&lt;/b&gt;。</translation>
     </message>
@@ -2697,32 +4172,32 @@
 <context>
     <name>VirtualCameraOptions</name>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="65"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="78"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="77"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="90"/>
         <source>Can&apos;t Edit The Virtual Camera</source>
         <translation>無法編輯虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="84"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="97"/>
         <source>Set output picture</source>
         <translation>設定輸出圖像</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="95"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="108"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="110"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="54"/>
         <source>Error removing the virtual camera</source>
         <translation>移除虛擬攝影機時出錯</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="114"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="120"/>
         <source>Can&apos;t Remove The Virtual Camera</source>
         <translation>無法移除虛擬攝影機</translation>
     </message>
@@ -2748,55 +4223,83 @@
 <context>
     <name>VirtualCameras</name>
     <message>
-        <location filename="../../src/virtualcameras.cpp" line="567"/>
+        <location filename="../../src/virtualcameras.cpp" line="452"/>
         <source>Virtual Camera</source>
         <translation>虛擬攝影機</translation>
     </message>
 </context>
 <context>
+    <name>WindowsVirtualCamera</name>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="32"/>
+        <source>Using as virtual camera</source>
+        <translation>用作虚拟攝影機</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="54"/>
+        <source>In Windows, you can use the network camera as any other system camera, for doing so, follow the next steps.</source>
+        <translation>在 Windows 中，你可以像使用其他系统攝影機一样使用網路攝影機，请按以下步骤操作。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="60"/>
+        <source>&lt;b&gt;Windows 11&lt;/b&gt;: Go to Settings &gt; Bluetooth &amp; devices &gt; Cameras. It will start searching for the local network cameras, select Search for cameras, then select Webcamoid&apos;s network camera.</source>
+        <translation>&lt;b&gt;Windows 11&lt;/b&gt;：转到“設定” &gt;“藍牙和裝置” &gt;“攝影機”。系统将开始搜尋本地網路攝影機，選擇“搜尋攝影機”，然后選擇 Webcamoid 的網路攝影機。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="66"/>
+        <source>&lt;b&gt;Windows 10&lt;/b&gt;: Go to Settings &gt; Devices &gt; Bluetooth &amp; other devices. Select Add Bluetooth or other device. In the Add a device popup, select Everything else. Wait for discovery to complete, then select Webcamoid&apos;s network camera.</source>
+        <translation>&lt;b&gt;Windows 10&lt;/b&gt;：转到“設定” &gt;“裝置” &gt;“藍牙和其他裝置”。選擇“新增藍牙或其他裝置”。在“新增裝置”弹出窗口中，選擇“其他所有裝置”。等待搜尋完成，然后選擇 Webcamoid 的網路攝影機。</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="73"/>
+        <source>For more information you can read &lt;a href=&quot;https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/network-cameras&quot;&gt;Microsoft&apos;s network cameras documentation&lt;/a&gt;</source>
+        <translation>如需了解更多信息，请阅读 &lt;a href=&quot;https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/network-cameras&quot;&gt;Microsoft 網路攝影機文件&lt;/a&gt;</translation>
+    </message>
+</context>
+<context>
     <name>main</name>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="29"/>
         <source>Number of scratches</source>
         <translation>刮痕數量</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="47"/>
         <source>Aging intensity</source>
         <translation>老化強度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="67"/>
         <source>Dust density</source>
         <translation>灰塵密度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="87"/>
         <source>Scratch density</source>
         <translation>刮痕密度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="107"/>
         <source>Scratch brightness</source>
         <translation>刮痕亮度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="127"/>
         <source>Pits density</source>
         <translation>凹坑密度</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="49"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="63"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/share/qml/main.qml" line="29"/>
+        <location filename="../../../libAvKys/ExtraPlugins/OilPaint/share/qml/main.qml" line="27"/>
         <location filename="../../../libAvKys/Plugins/Blur/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="29"/>
-        <location filename="../../../libAvKys/Plugins/OilPaint/share/qml/main.qml" line="27"/>
         <source>Radius</source>
         <translation>半徑</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="47"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="235"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="257"/>
         <source>Number of colors</source>
         <translation>色彩數量</translation>
     </message>
@@ -2818,10 +4321,10 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="124"/>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="130"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="201"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="207"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="167"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="173"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="206"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="212"/>
         <source>Scan block</source>
         <translation>掃描區塊</translation>
     </message>
@@ -2832,106 +4335,107 @@
         <translation>選擇色彩</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="42"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="43"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="42"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="42"/>
         <source>Transform matrix</source>
         <extracomment>https://en.wikipedia.org/wiki/Transformation_matrix</extracomment>
         <translation>變換矩陣</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="59"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="58"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="58"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="58"/>
         <source>Column 0, Row 0</source>
         <translation>第 0 欄，第 0 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="70"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="70"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="70"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="70"/>
         <source>Column 1, Row 0</source>
         <translation>第 1 欄，第 0 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="82"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="82"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="82"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="82"/>
         <source>Column 2, Row 0</source>
         <translation>第 2 欄，第 0 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="94"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="95"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="94"/>
         <source>Column 3, Row 0</source>
         <translation>第 3 欄，第 0 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="108"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="97"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="96"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="108"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="97"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="96"/>
         <source>Column 0, Row 1</source>
         <translation>第 0 欄，第 1 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="120"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="109"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="108"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="121"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="120"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="108"/>
         <source>Column 1, Row 1</source>
         <translation>第 1 欄，第 1 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="132"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="120"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="133"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="132"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="121"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="120"/>
         <source>Column 2, Row 1</source>
         <translation>第 2 欄，第 1 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="144"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="145"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="144"/>
         <source>Column 3, Row 1</source>
         <translation>第 3 欄，第 1 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="158"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="159"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="158"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="135"/>
         <source>Column 0, Row 2</source>
         <translation>第 0 欄，第 2 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="170"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="147"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="171"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="170"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="147"/>
         <source>Column 1, Row 2</source>
         <translation>第 1 欄，第 2 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="182"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="159"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="183"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="182"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="159"/>
         <source>Column 2, Row 2</source>
         <translation>第 2 欄，第 2 列</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="194"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="195"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="194"/>
         <source>Column 3, Row 2</source>
         <translation>第 3 欄，第 2 列</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="75"/>
         <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/share/qml/main.qml" line="43"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="43"/>
         <source>Mode</source>
         <translation>模式</translation>
     </message>
@@ -2958,6 +4462,7 @@
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="94"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="82"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="90"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="145"/>
         <source>Font</source>
         <translation>字體</translation>
     </message>
@@ -3001,6 +4506,7 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="134"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="131"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="430"/>
         <source>Style</source>
         <extracomment>Different font rendering strategies</extracomment>
         <translation>樣式</translation>
@@ -3020,6 +4526,7 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="154"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="151"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="475"/>
         <source>Outline</source>
         <translation>外框</translation>
     </message>
@@ -3085,9 +4592,14 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="208"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="87"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="137"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="33"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="214"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="137"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="69"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="87"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="308"/>
         <source>Background color</source>
         <translation>背景色彩</translation>
     </message>
@@ -3110,9 +4622,14 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="210"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="139"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="35"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="216"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="139"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="35"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="310"/>
         <source>Choose the background color</source>
         <translation>選擇背景色彩</translation>
     </message>
@@ -3124,11 +4641,12 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cinema/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="33"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="125"/>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="34"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="59"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="125"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="33"/>
         <source>Color</source>
         <translation>色彩</translation>
     </message>
@@ -3138,876 +4656,840 @@
         <translation>選擇條紋色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="67"/>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="81"/>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="67"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="81"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="56"/>
         <source>Soft</source>
         <translation>柔和</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="36"/>
         <source>Select the color to filter</source>
         <translation>選擇要濾除的色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="50"/>
         <source>Color table</source>
         <translation>色彩表</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="58"/>
         <source>Base</source>
         <extracomment>Base color, show the image without modifications</extracomment>
         <translation>基底色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="62"/>
         <source>Metal</source>
         <translation>金屬色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="67"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="67"/>
         <source>Heat</source>
         <extracomment>https://en.wikipedia.org/wiki/Heat_map</extracomment>
         <translation>熱圖色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="71"/>
         <source>Old Photo</source>
         <translation>老照片色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="75"/>
         <source>Red &amp; Green</source>
         <translation>紅綠色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="80"/>
         <source>Sepia</source>
         <extracomment>https://en.wikipedia.org/wiki/Sepia_(color)</extracomment>
         <translation>復古棕褐色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="84"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="84"/>
         <source>X-Pro</source>
         <translation>X-Pro 色調</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="88"/>
         <source>X-Ray</source>
         <translation>X 光色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="92"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="92"/>
         <source>Yellow &amp; Blue</source>
         <translation>黃藍色</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="96"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="463"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="527"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="96"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="421"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="104"/>
         <source>Custom</source>
         <translation>自訂</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="114"/>
         <source>Background type</source>
         <translation>背景類型</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="121"/>
         <source>No background</source>
         <translation>無背景</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="163"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="118"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="152"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="108"/>
         <source>Source palette</source>
         <translation>來源調色盤</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="164"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="119"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="153"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="109"/>
         <source>Search the image file to use as palette</source>
         <translation>搜尋作為調色盤的圖片檔</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="174"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="142"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="832"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="842"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="222"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="163"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="131"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="671"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="212"/>
         <source>Please choose an image file</source>
         <translation>請選擇圖片檔</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="43"/>
         <source>Convolve matrix</source>
         <extracomment>https://en.wikipedia.org/wiki/Kernel_(image_processing)</extracomment>
         <translation>卷積矩陣</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Emboss/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="167"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="173"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/Plugins/Saturated/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="167"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Saturated/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Emboss/share/qml/main.qml" line="28"/>
         <source>Factor</source>
         <translation>係數</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Emboss/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="185"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="185"/>
+        <location filename="../../../libAvKys/Plugins/Emboss/share/qml/main.qml" line="46"/>
         <source>Bias</source>
         <translation>偏移值</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="42"/>
         <source>Grab mode</source>
         <translation>擷取模式</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="50"/>
         <source>Random square</source>
         <translation>隨機方塊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="54"/>
         <source>Vertical increase</source>
         <translation>垂直遞增</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="58"/>
         <source>Horizontal increase</source>
         <translation>水平遞增</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="62"/>
         <source>Rings increase</source>
         <translation>環形遞增</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="72"/>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="78"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="44"/>
         <source>Block size</source>
         <translation>區塊大小</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="91"/>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="97"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="33"/>
-        <location filename="../../../libAvKys/Plugins/Quark/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Quark/share/qml/main.qml" line="33"/>
-        <source>Number of frames</source>
-        <translation>影格數量</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="69"/>
-        <source>Mu</source>
-        <extracomment>Mu factor (µ letter from greek), represents the average of a group of values. https://en.wikipedia.org/wiki/Arithmetic_mean</extracomment>
-        <translation>Mu 係數 (µ)</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="93"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/share/qml/main.qml" line="53"/>
         <source>Sigma</source>
-        <extracomment>Sigma factor (σ letter from greek), represents the standard deviation of a group of values. https://en.wikipedia.org/wiki/Standard_deviation</extracomment>
+        <extracomment>Sigma factor (σ letter from greek), represents the standard * deviation of the color range kernel: how different two colors * can be and still be considered similar enough to blend * together. * * https://en.wikipedia.org/wiki/Standard_deviation</extracomment>
         <translation>Sigma 係數 (σ)</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="111"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="79"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="119"/>
         <source>Frontal face alternative 1</source>
         <translation>正面臉部替代 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="115"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="123"/>
         <source>Frontal face alternative 2</source>
         <translation>正面臉部替代 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="119"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="87"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="127"/>
         <source>Frontal face alternative 3</source>
         <translation>正面臉部替代 3</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="123"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="91"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="131"/>
         <source>Frontal face default</source>
         <translation>正面臉部預設</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="127"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="95"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="135"/>
         <source>Full body</source>
         <translation>全身</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="131"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="99"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="139"/>
         <source>Left Eye 1</source>
         <translation>左眼 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="103"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="143"/>
         <source>Lower body</source>
         <translation>下半身</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="139"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="107"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="147"/>
         <source>Eye pair big</source>
         <translation>眼對（大）</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="143"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="111"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="151"/>
         <source>Eye pair small</source>
         <translation>眼對（小）</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="147"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="115"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="155"/>
         <source>Left ear</source>
         <translation>左耳</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="151"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="119"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="159"/>
         <source>Left eye 2</source>
         <translation>左眼 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="155"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="123"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="163"/>
         <source>Mouth</source>
         <translation>嘴巴</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="159"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="127"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="167"/>
         <source>Nose</source>
         <translation>鼻子</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="163"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="131"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="171"/>
         <source>Right ear</source>
         <translation>右耳</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="167"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="135"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="175"/>
         <source>Right Eye 1</source>
         <translation>右眼 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="171"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="139"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="179"/>
         <source>Upper body 1</source>
         <translation>上半身 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="175"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="143"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="183"/>
         <source>Profile face</source>
         <translation>側面臉部</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="179"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="147"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="187"/>
         <source>Right eye 2</source>
         <translation>右眼 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="183"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="151"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="191"/>
         <source>Smile</source>
         <translation>微笑</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="187"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="155"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="195"/>
         <source>Upper body</source>
         <translation>上半身</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="226"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="221"/>
         <source>Marker type</source>
         <translation>標記類型</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="234"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="229"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="329"/>
         <source>Rectangle</source>
         <translation>矩形</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="238"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="233"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="330"/>
         <source>Ellipse</source>
         <translation>橢圓形</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="129"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="242"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="129"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="237"/>
         <source>Image</source>
         <translation>圖像</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="246"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="241"/>
         <source>Pixelate</source>
         <translation>像素化</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="113"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="245"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="93"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="250"/>
         <source>Blur</source>
         <translation>模糊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="254"/>
-        <source>Blur Outer</source>
-        <translation>模糊外圍</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="258"/>
-        <source>Background Image</source>
-        <translation>背景圖片</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="269"/>
-        <source>Marker style</source>
-        <translation>標記樣式</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="277"/>
-        <source>Solid</source>
-        <translation>實線</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="281"/>
-        <source>Dash</source>
-        <translation>虛線</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="285"/>
-        <source>Dot</source>
-        <translation>點線</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="289"/>
-        <source>Dash dot</source>
-        <translation>虛線點</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="293"/>
-        <source>Dash dot dot</source>
-        <translation>虛線點點</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="303"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="255"/>
         <source>Marker color</source>
         <translation>標記色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="316"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="322"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="270"/>
         <source>Marker width</source>
         <translation>標記寬度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="336"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="292"/>
         <source>Masks</source>
         <translation>面具</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="343"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="301"/>
         <source>Angel</source>
         <translation>天使</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="347"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="305"/>
         <source>Bear</source>
         <translation>熊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="351"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="309"/>
         <source>Beaver</source>
         <translation>海狸</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="355"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="313"/>
         <source>Cat</source>
         <translation>貓</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="359"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="317"/>
         <source>Chicken</source>
         <translation>雞</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="363"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="321"/>
         <source>Cow</source>
         <translation>牛</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="367"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="325"/>
         <source>Devil</source>
         <translation>惡魔</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="371"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="329"/>
         <source>Dog</source>
         <translation>狗</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="375"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="333"/>
         <source>Dragon</source>
         <translation>龍</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="379"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="337"/>
         <source>Elephant</source>
         <translation>大象</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="383"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="341"/>
         <source>Elk</source>
         <translation>麋鹿</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="387"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="345"/>
         <source>Frog</source>
         <translation>青蛙</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="391"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="349"/>
         <source>Ghost</source>
         <translation>鬼魂</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="395"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="353"/>
         <source>Giraffe</source>
         <translation>長頸鹿</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="399"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="357"/>
         <source>Gnu</source>
         <translation>牛羚</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="403"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="361"/>
         <source>Goat</source>
         <translation>山羊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="407"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="365"/>
         <source>Hippo</source>
         <translation>河馬</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="411"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="369"/>
         <source>Horse</source>
         <translation>馬</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="415"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="373"/>
         <source>Koala</source>
         <translation>無尾熊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="419"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="377"/>
         <source>Monkey</source>
         <translation>猴子</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="423"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="381"/>
         <source>Mouse</source>
         <translation>老鼠</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="427"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="385"/>
         <source>Panda</source>
         <translation>熊貓</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="431"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="389"/>
         <source>Penguin</source>
         <translation>企鵝</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="435"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="393"/>
         <source>Pumpkin</source>
         <translation>南瓜</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="439"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="397"/>
         <source>Raccoon</source>
         <translation>浣熊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="443"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="401"/>
         <source>Rhino</source>
         <translation>犀牛</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="447"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="405"/>
         <source>Sheep</source>
         <translation>綿羊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="451"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="409"/>
         <source>Skull</source>
         <translation>骷髏</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="455"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="413"/>
         <source>Triceratops</source>
         <translation>三角龍</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="459"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="417"/>
         <source>Zebra</source>
         <translation>斑馬</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="473"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="434"/>
         <source>Marker picture</source>
         <translation>標記圖片</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="491"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="443"/>
         <source>Replace face with this picture</source>
         <translation>以此圖片替換臉部</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="492"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="444"/>
         <source>Search the image to put into the detected rectangle</source>
         <translation>搜尋要放入偵測矩形中的圖片</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="516"/>
-        <source>Background</source>
-        <translation>背景</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="473"/>
+        <source>Pixel grid width</source>
+        <translation>選擇色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="523"/>
-        <source>Black Square</source>
-        <translation>黑色方塊</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="490"/>
+        <source>Pixel grid height</source>
+        <translation>像素网格宽度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="537"/>
-        <source>Background picture</source>
-        <translation>背景圖片</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="533"/>
+        <source>Adjust the size and position of the face marker area.</source>
+        <translation>像素网格高度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="555"/>
-        <source>Replace background with this picture</source>
-        <translation>以此圖片替換背景</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="639"/>
+        <source>Detection Loss</source>
+        <translation>調整人脸标记区域的大小和位置。</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="556"/>
-        <source>Search the image to use as background</source>
-        <translation>搜尋作為背景的圖片</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="644"/>
+        <source>Keep the marker in its last position for some time after the face is lost, to avoid showing the face when the detector misses it. Set to 0 to disable.</source>
+        <translation>偵測遺失</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="580"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="586"/>
-        <source>Pixel grid size</source>
-        <translation>像素網格大小</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="652"/>
+        <source>Hold time (ms)</source>
+        <translation>人脸遺失后，将标记保留在最后的位置一段時間，以避免偵測器漏检时仍显示人脸。设为 0 可禁用此功能。</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="600"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="606"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="509"/>
         <source>Blur radius</source>
         <translation>模糊半徑</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="618"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="528"/>
         <source>Face Area Settings</source>
         <translation>臉部區域設定</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="623"/>
-        <source>Advanced face area settings for background blur or image below.</source>
-        <translation>背景模糊或下方圖片的進階臉部區域設定。</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="632"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="741"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="542"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="63"/>
         <source>Scale</source>
         <translation>縮放比例</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="652"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="562"/>
         <source>Horizontal Offset</source>
         <translation>水平偏移</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="671"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="581"/>
         <source>Vertical Offset</source>
         <translation>垂直偏移</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="691"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="761"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="601"/>
         <source>Width Adjust %</source>
         <translation>寬度調整 %</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="710"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="779"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="620"/>
         <source>Height Adjust %</source>
         <translation>高度調整 %</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="730"/>
-        <source>Round Area</source>
-        <translation>圓形區域</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="798"/>
-        <source>Horizontal Radius %</source>
-        <translation>水平半徑 %</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="815"/>
-        <source>Vertical Radius %</source>
-        <translation>垂直半徑 %</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="305"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="257"/>
         <source>Select marker color</source>
         <translation>選擇標記色彩</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="95"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="103"/>
         <source>Haar file</source>
         <extracomment>https://en.wikipedia.org/wiki/Haar-like_feature</extracomment>
         <translation>Haar 檔案</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="103"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="111"/>
         <source>Eye</source>
         <translation>眼睛</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="107"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="75"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="115"/>
         <source>Eye glasses</source>
         <translation>眼鏡</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="60"/>
         <source>Hard</source>
         <translation>硬邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="60"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="64"/>
         <source>Luminance soft</source>
         <translation>亮度柔和</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="68"/>
         <source>Luminance hard</source>
         <translation>亮度硬邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="79"/>
         <source>Cooling</source>
         <translation>冷卻</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="95"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="99"/>
         <source>Dissolve</source>
         <translation>溶解</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="132"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="117"/>
+        <source>Turbulence</source>
+        <translation>保持時間（ms）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="154"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="66"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="28"/>
         <source>Zoom</source>
         <translation>縮放</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="251"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="62"/>
+        <source>Camera distance</source>
+        <translation>湍流</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="80"/>
+        <source>Rotation X</source>
+        <translation>攝影機距离</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="98"/>
+        <source>Rotation Y</source>
+        <translation>X 轴旋轉</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="116"/>
+        <source>Rotation Z</source>
+        <translation>Y 轴旋轉</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="134"/>
+        <source>Speed X</source>
+        <translation>Z 轴旋轉</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="152"/>
+        <source>Speed Y</source>
+        <translation>X 轴速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="170"/>
+        <source>Speed Z</source>
+        <translation>Y 轴速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="188"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="148"/>
+        <source>Keep aspect ratio</source>
+        <translation>Z 轴速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="196"/>
+        <source>Shading</source>
+        <translation>保持宽高比</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="273"/>
         <source>Cold color</source>
         <translation>冷色調</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="253"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="275"/>
         <source>Choose the fire cold color</source>
         <translation>選擇火焰冷色調</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="260"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="282"/>
         <source>Hot color</source>
         <translation>暖色調</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="262"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="284"/>
         <source>Choose the fire hot color</source>
         <translation>選擇火焰暖色調</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="36"/>
         <source>Canny mode</source>
         <extracomment>https://en.wikipedia.org/wiki/Canny_edge_detector</extracomment>
         <translation>Canny 模式</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="47"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="47"/>
         <source>Equalize</source>
         <extracomment>https://en.wikipedia.org/wiki/Histogram_equalization</extracomment>
         <translation>等化</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="92"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="58"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="150"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="172"/>
         <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/share/qml/main.qml" line="91"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="46"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="125"/>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="58"/>
         <source>Threshold</source>
         <translation>閾值</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="77"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="77"/>
         <source>Linecolor</source>
         <translation>線條色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="79"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="79"/>
         <source>Choose the line color</source>
         <translation>選擇線條色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="195"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="146"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="135"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="135"/>
         <source>Luma threshold</source>
         <extracomment>Minimum luminance/light/white level/intensity in a gray or black and white picture. https://en.wikipedia.org/wiki/Luma_(video)</extracomment>
         <translation>亮度閾值</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="194"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="216"/>
         <source>Alpha diff</source>
         <extracomment>Alpha channel, also known as the transparency component of a pixel in an image.</extracomment>
         <translation>透明度差異</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="217"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="239"/>
         <source>Alpha variation</source>
         <extracomment>Alpha channel, also known as the transparency component of a pixel in an image.</extracomment>
         <translation>透明度變化</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="54"/>
-        <source>Stride</source>
-        <translation>步幅</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="57"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="57"/>
         <source>Pattern</source>
         <translation>圖案</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="64"/>
         <source>90° Halftone 6x6</source>
         <translation>90° 半色調 6x6</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="68"/>
         <source>Cluster 3</source>
         <translation>叢集 3</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="72"/>
         <source>Cluster 4</source>
         <translation>叢集 4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="76"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="76"/>
         <source>Cluster 8</source>
         <translation>叢集 8</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="80"/>
         <source>Lines 4x4</source>
         <translation>線條 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="84"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="84"/>
         <source>Magic 2x2</source>
         <translation>魔法 2x2</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="88"/>
         <source>Magic 4x4</source>
         <translation>魔法 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="92"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="92"/>
         <source>Ordered 4x4</source>
         <translation>有序 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="96"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="96"/>
         <source>Ordered 6x6</source>
         <translation>有序 6x6</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="100"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="100"/>
         <source>Ordered 8x8</source>
         <translation>有序 8x8</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="123"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="115"/>
         <source>Bitmap pattern</source>
         <translation>點陣圖圖案</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="124"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="116"/>
         <source>Search the image to use as pattern</source>
         <translation>搜尋作為圖案的圖片</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="148"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="154"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="138"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="144"/>
         <source>Pattern size</source>
         <translation>圖案大小</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="166"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="156"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="435"/>
         <source>Lightning</source>
         <translation>閃電</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="183"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="189"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="179"/>
         <source>Slope</source>
         <translation>斜率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="202"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="192"/>
         <source>Interception</source>
         <translation>交點</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="208"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="198"/>
         <source>Intercept</source>
         <translation>截距</translation>
     </message>
@@ -4038,18 +5520,18 @@
         <translation>速度增量</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Implode/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Implode/share/qml/main.qml" line="28"/>
         <source>Amount</source>
         <translation>數量</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="68"/>
         <source>Luma Threshold</source>
         <extracomment>Minimum luminance/light/white level/intensity in a gray or black and white picture. https://en.wikipedia.org/wiki/Luma_(video)</extracomment>
         <translation>亮度閾值</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="36"/>
         <source>Choose the automata color</source>
         <extracomment>https://en.wikipedia.org/wiki/Life-like_cellular_automaton</extracomment>
         <translation>選擇細胞自動機色彩</translation>
@@ -4116,8 +5598,13 @@
         <translation>最大速度</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="53"/>
+        <source>Choose the color</source>
+        <translation>陰影</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="63"/>
         <location filename="../../../libAvKys/Plugins/DesktopCapture/src/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/Plugins/FpsControl/share/qml/main.qml" line="44"/>
         <location filename="../../../libAvKys/Plugins/ImageSrc/share/qml/main.qml" line="56"/>
         <source>Frame rate</source>
         <translation>影格率</translation>
@@ -4154,23 +5641,13 @@
         <translation>字幕軌</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/MultiSrc/src/share/qml/main.qml" line="160"/>
-        <source>Synchronise</source>
-        <translation>同步</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="45"/>
-        <source>Simple</source>
-        <translation>簡易</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Photocopy/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/share/qml/main.qml" line="27"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/share/qml/main.qml" line="44"/>
         <location filename="../../../libAvKys/Plugins/Contrast/share/qml/main.qml" line="29"/>
-        <location filename="../../../libAvKys/Plugins/Photocopy/share/qml/main.qml" line="44"/>
         <source>Contrast</source>
         <translation>對比度</translation>
     </message>
@@ -4226,74 +5703,74 @@
         <translation>放射色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="51"/>
         <source>Motion detect</source>
         <translation>動作偵測</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="55"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="55"/>
         <source>Rain</source>
         <translation>雨滴</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="89"/>
         <source>Decay</source>
         <translation>衰減</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="63"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="63"/>
         <source>General parameters</source>
         <translation>一般參數</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="104"/>
         <source>Motion detection parameters</source>
         <translation>動作偵測參數</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="150"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="150"/>
         <source>Rain parameters</source>
         <translation>雨滴參數</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="160"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="160"/>
         <source>Minimum drop size</source>
         <translation>最小水滴大小</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="176"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="176"/>
         <source>Maximum drop size</source>
         <translation>最大水滴大小</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="192"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="192"/>
         <source>Drop thickness</source>
         <translation>水滴粗細</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="209"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="209"/>
         <source>Drop frequency</source>
         <translation>水滴頻率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="38"/>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="38"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="44"/>
         <source>Show lines</source>
         <translation>顯示線條</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="56"/>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="62"/>
         <source>Hide lines</source>
         <translation>隱藏線條</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="73"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="73"/>
         <source>Hide color</source>
         <translation>隱藏色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="75"/>
         <source>Choose the hide color</source>
         <translation>選擇隱藏色彩</translation>
     </message>
@@ -4324,14 +5801,9 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/AnalogTV/share/qml/main.qml" line="117"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="142"/>
         <source>Noise</source>
         <translation>雜訊</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Shagadelic/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Shagadelic/share/qml/main.qml" line="33"/>
-        <source>Mask</source>
-        <translation>遮罩</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/Plugins/Temperature/share/qml/main.qml" line="27"/>
@@ -4359,69 +5831,98 @@
         <translation>選擇裁切單位</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="50"/>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="184"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="186"/>
         <source>Reset</source>
         <translation>重設</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="52"/>
-        <source>Reset parameters</source>
-        <translation>重設參數</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="66"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="248"/>
         <source>Left</source>
         <translation>左邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="250"/>
         <source>Right</source>
         <translation>右邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="100"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="85"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="260"/>
         <source>Top</source>
         <translation>上邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="117"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="37"/>
+        <source>Position</source>
+        <translation>位置</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="262"/>
         <source>Bottom</source>
         <translation>下邊</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="133"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="67"/>
+        <source>Size (%)</source>
+        <translation>大小（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="86"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="146"/>
+        <source>Minimum level (dB)</source>
+        <translation>最小电平（dB）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="105"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="167"/>
+        <source>Fall time (ms)</source>
+        <translation>衰减時間（ms）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="124"/>
+        <source>Peak hold time (ms)</source>
+        <translation>峰值保持時間（ms）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="118"/>
         <source>Fill color</source>
         <translation>填充色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="135"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="120"/>
         <source>Choose the filling color</source>
         <translation>選擇填充色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="46"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="46"/>
         <source>Aspect</source>
         <extracomment>Aspect ratio</extracomment>
         <translation>長寬比</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="80"/>
         <source>Softness</source>
         <translation>柔和度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="35"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="35"/>
         <source>Choose the vignette color</source>
         <translation>選擇暗角色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Warp/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/share/qml/main.qml" line="27"/>
         <source>Ripples</source>
         <translation>漣漪</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Warp/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/share/qml/main.qml" line="43"/>
         <source>Duration (in seconds)</source>
         <translation>持續時間（秒）</translation>
     </message>
@@ -4526,22 +6027,22 @@
         <translation>垂直翻轉</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="34"/>
         <source>Width</source>
         <translation>寬度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="40"/>
         <source>Aspect ratio width</source>
         <translation>長寬比寬度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="52"/>
         <source>Height</source>
         <translation>高度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="58"/>
         <source>Aspect ratio height</source>
         <translation>長寬比高度</translation>
     </message>
@@ -4552,17 +6053,17 @@
         <translation>層級</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="81"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="81"/>
         <source>Add color</source>
         <translation>新增色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="88"/>
         <source>Clear all colors</source>
         <translation>清除所有色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="102"/>
         <source>Select the color to add</source>
         <extracomment>Select the color to add to the color table</extracomment>
         <translation>選擇要新增至色彩表的色彩</translation>
@@ -4595,35 +6096,24 @@
         <translation>強制影格率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="34"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="34"/>
         <source>Old color</source>
         <translation>舊色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="36"/>
         <source>Select the color to replace</source>
         <translation>選擇要替換的色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="48"/>
         <source>New color</source>
         <translation>新色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="50"/>
         <source>Select the new color</source>
         <translation>選擇新色彩</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="57"/>
-        <location filename="../../../libAvKys/Plugins/Rotate/share/qml/main.qml" line="46"/>
-        <source>Keep resolution</source>
-        <translation>保持解析度</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Opacity/share/qml/main.qml" line="28"/>
-        <source>Opacity</source>
-        <translation>不透明度</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="33"/>
@@ -4662,6 +6152,7 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="162"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="510"/>
         <source>Shadow</source>
         <translation>陰影</translation>
     </message>
@@ -4672,6 +6163,7 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="189"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="521"/>
         <source>Shadow color</source>
         <translation>陰影色彩</translation>
     </message>
@@ -4681,286 +6173,1015 @@
         <translation>選擇陰影色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="33"/>
         <source>X-Axis</source>
         <translation>X 軸</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="38"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="43"/>
         <source>Amplitude (X)</source>
         <translation>振幅 (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="59"/>
         <source>Frequency (X)</source>
         <translation>頻率 (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="70"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="75"/>
         <source>Phase (X)</source>
         <translation>相位 (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="85"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="90"/>
         <source>Y-Axis</source>
         <translation>Y 軸</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="95"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="100"/>
         <source>Amplitude (Y)</source>
         <translation>振幅 (Y)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="111"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="116"/>
         <source>Frequency (Y)</source>
         <translation>頻率 (Y)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="127"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="132"/>
         <source>Phase (Y)</source>
         <translation>相位 (Y)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="61"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="149"/>
+        <source>Backgroud color</source>
+        <translation>背景色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="151"/>
+        <source>Choose the backgroud color</source>
+        <translation>選擇背景色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="61"/>
         <source>Choose the color to filter</source>
         <translation>選擇要濾除的色彩</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="71"/>
         <source>Color Difference</source>
         <translation>色彩差異</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="88"/>
         <source>Smoothness</source>
         <translation>平滑度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="104"/>
         <source>Normalize</source>
         <translation>標準化</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="46"/>
+        <location filename="../qml/main.qml" line="70"/>
         <source>Daily Build</source>
         <translation>每日建置版</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="60"/>
+        <location filename="../qml/main.qml" line="84"/>
         <source>%1/Picture %2.%3</source>
         <translation>%1/圖片 %2.%3</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="258"/>
+        <location filename="../qml/main.qml" line="183"/>
+        <source>Creating &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>正在建立虚拟攝影機 &lt;b&gt;%1&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="193"/>
+        <source>Editing &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>正在編輯虚拟攝影機 &lt;b&gt;%1&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="203"/>
+        <source>Removing &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>正在移除虚拟攝影機 &lt;b&gt;%1&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="386"/>
         <source>Main menu</source>
         <translation>主選單</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="264"/>
+        <location filename="../qml/main.qml" line="392"/>
         <source>Open main menu</source>
         <translation>開啟主選單</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="295"/>
+        <location filename="../qml/main.qml" line="422"/>
         <source>Start streaming</source>
         <translation>開始串流</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="295"/>
+        <location filename="../qml/main.qml" line="422"/>
         <source>Stop streaming</source>
         <translation>停止串流</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="300"/>
+        <location filename="../qml/main.qml" line="427"/>
         <source>You must add at least one streaming platform to the video outputs</source>
         <translation>你必須至少新增一個串流平台至視訊輸出</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="302"/>
+        <location filename="../qml/main.qml" line="429"/>
         <source>The following platforms are not configured:&lt;br/&gt;&lt;br/&gt;%1</source>
         <translation>下列平台尚未設定：&lt;br/&gt;&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="336"/>
+        <location filename="../qml/main.qml" line="463"/>
         <source>Capture options</source>
         <translation>擷取選項</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="342"/>
+        <location filename="../qml/main.qml" line="469"/>
         <source>Open capture options menu</source>
         <translation>開啟擷取選項選單</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="373"/>
+        <location filename="../qml/main.qml" line="500"/>
         <source>Open last photo</source>
         <translation>開啟上一張照片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="384"/>
+        <location filename="../qml/main.qml" line="511"/>
         <source>Open last photo taken</source>
         <translation>開啟最後拍攝的照片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="415"/>
-        <location filename="../qml/main.qml" line="418"/>
+        <location filename="../qml/main.qml" line="536"/>
+        <location filename="../qml/main.qml" line="539"/>
         <source>Take a photo</source>
         <translation>拍攝照片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="419"/>
+        <location filename="../qml/main.qml" line="540"/>
         <source>Image capture mode</source>
         <translation>影像擷取模式</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="422"/>
+        <location filename="../qml/main.qml" line="543"/>
         <source>Make a capture and save it to an image file</source>
         <translation>進行擷取並儲存為影像檔</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="423"/>
+        <location filename="../qml/main.qml" line="544"/>
         <source>Put %1 in image capture mode</source>
         <translation>將 %1 切換至影像擷取模式</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="472"/>
-        <location filename="../qml/main.qml" line="478"/>
+        <location filename="../qml/main.qml" line="593"/>
+        <location filename="../qml/main.qml" line="599"/>
         <source>Record video</source>
         <translation>錄製影片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="473"/>
-        <location filename="../qml/main.qml" line="479"/>
+        <location filename="../qml/main.qml" line="594"/>
+        <location filename="../qml/main.qml" line="600"/>
         <source>Stop video recording</source>
         <translation>停止影片錄製</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="476"/>
+        <location filename="../qml/main.qml" line="597"/>
         <source>Video capture mode</source>
         <translation>視訊擷取模式</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="482"/>
+        <location filename="../qml/main.qml" line="603"/>
         <source>Put %1 in video recording mode</source>
         <translation>將 %1 切換至影片錄製模式</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="484"/>
+        <location filename="../qml/main.qml" line="605"/>
         <source>Start recording to a video file</source>
         <translation>開始錄製至影片檔案</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="485"/>
+        <location filename="../qml/main.qml" line="606"/>
         <source>Stop current video recording</source>
         <translation>停止目前的影片錄製</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="512"/>
+        <location filename="../qml/main.qml" line="653"/>
         <source>Open last video</source>
         <translation>開啟上一部影片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="524"/>
+        <location filename="../qml/main.qml" line="665"/>
         <source>Open last recorded video</source>
         <translation>開啟最後錄製的影片</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="760"/>
+        <location filename="../qml/main.qml" line="920"/>
         <source>Installing virtual camera</source>
         <translation>正在安裝虛擬攝影機</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="761"/>
+        <location filename="../qml/main.qml" line="921"/>
         <source>Running commands</source>
         <translation>正在執行指令</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FpsControl/share/qml/main.qml" line="74"/>
-        <source>Fill gaps</source>
-        <translation>填補間隔</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="129"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="143"/>
         <source>Video format</source>
         <translation>視訊格式</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="146"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="155"/>
         <source>Resolution</source>
         <translation>解析度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="164"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="170"/>
         <source>FPS</source>
         <translation>影格率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="188"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="190"/>
         <source>Reset to default values</source>
         <translation>重設為預設值</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="73"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="73"/>
         <source>Amplitude</source>
         <translation>振幅</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/share/qml/main.qml" line="45"/>
         <source>Frequency</source>
         <translation>頻率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="68"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="74"/>
-        <source>Grid size</source>
-        <translation>網格大小</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="27"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="45"/>
         <source>Zoom rate</source>
         <translation>縮放速率</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FrameOverlap/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Quark/share/qml/main.qml" line="27"/>
         <source>Strength</source>
         <translation>強度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Rotate/share/qml/main.qml" line="29"/>
-        <source>Angle %1°</source>
-        <translation>角度 %1°</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Pixelate/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Pixelate/share/qml/main.qml" line="36"/>
         <source>Block width</source>
         <translation>區塊寬度</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Pixelate/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/Plugins/Pixelate/share/qml/main.qml" line="51"/>
         <source>Block height</source>
         <translation>區塊高度</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="34"/>
+        <source>Segments</source>
+        <translation>分段</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="70"/>
+        <source>Rotation</source>
+        <translation>旋轉</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="88"/>
+        <source>Rotation speed</source>
+        <translation>旋轉速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="106"/>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="28"/>
         <source>Center X</source>
         <translation>中心 X</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="124"/>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="47"/>
         <source>Center Y</source>
         <translation>中心 Y</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="142"/>
+        <source>Mirror</source>
+        <translation>镜像</translation>
+    </message>
+    <message>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="66"/>
         <source>Degrees</source>
         <translation>度數</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/share/qml/main.qml" line="42"/>
+        <source>Smooth</source>
+        <translation>平滑</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="45"/>
+        <source>Horizontal pan</source>
+        <translation>水平平移</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="62"/>
+        <source>Vertical pan</source>
+        <translation>垂直平移</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="27"/>
+        <source>Red intensity</source>
+        <translation>红色強度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="45"/>
+        <source>Green intensity</source>
+        <translation>绿色強度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="63"/>
+        <source>Blue intensity</source>
+        <translation>蓝色強度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="102"/>
+        <source>Text</source>
+        <translation>文字</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="79"/>
+        <source>Text from</source>
+        <translation>文字来源</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="81"/>
+        <source>Text box</source>
+        <translation>文字框</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="81"/>
+        <source>File</source>
+        <translation>檔案</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="97"/>
+        <source>Type the text here</source>
+        <translation>在此輸入文字</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="114"/>
+        <source>Text file path</source>
+        <translation>文字檔案路径</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="115"/>
+        <source>Search the text file to use</source>
+        <translation>搜尋要使用的文字檔案</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="134"/>
+        <source>The text updates automatically when the file changes.</source>
+        <translation>檔案更改时文字会自动更新。</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="148"/>
+        <source>Family</source>
+        <translation>字型系列</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="157"/>
+        <source>Size (pixels)</source>
+        <translation>大小（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="165"/>
+        <source>Bold</source>
+        <translation>粗体</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="173"/>
+        <source>Italic</source>
+        <translation>斜体</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="181"/>
+        <source>Underline</source>
+        <translation>底線</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="189"/>
+        <source>Strikethrough</source>
+        <translation>刪除線</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="197"/>
+        <source>Letter spacing (pixels)</source>
+        <translation>字間距（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="205"/>
+        <source>Line spacing (%)</source>
+        <translation>行距（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="214"/>
+        <source>Antialiasing</source>
+        <translation>抗锯齿</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="225"/>
+        <source>Layout</source>
+        <translation>布局</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="228"/>
+        <source>Frame width</source>
+        <translation>帧宽度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="237"/>
+        <source>Frame height</source>
+        <translation>帧高度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="246"/>
+        <source>Horizontal alignment</source>
+        <translation>水平對齊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="249"/>
+        <source>Center</source>
+        <translation>置中</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="251"/>
+        <source>Justify</source>
+        <translation>两端對齊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="258"/>
+        <source>Vertical alignment</source>
+        <translation>垂直對齊</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="261"/>
+        <source>Middle</source>
+        <translation>垂直置中</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="269"/>
+        <source>Word wrap</source>
+        <translation>自动換行</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="277"/>
+        <source>Padding (pixels)</source>
+        <translation>內距（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="288"/>
+        <source>Colors</source>
+        <translation>色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="291"/>
+        <source>Text color</source>
+        <translation>文字色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="293"/>
+        <source>Choose the text color</source>
+        <translation>選擇文字色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="305"/>
+        <source>Background</source>
+        <translation>背景</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="319"/>
+        <source>Background fits the text</source>
+        <translation>背景适应文字</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="327"/>
+        <source>Shape</source>
+        <translation>形狀</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="331"/>
+        <source>Cloud (thought)</source>
+        <translation>云朵（思考）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="332"/>
+        <source>Burst (shout)</source>
+        <translation>爆發（喊叫）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="339"/>
+        <source>Corner radius</source>
+        <translation>圓角半径</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="348"/>
+        <source>Enable border</source>
+        <translation>啟用邊框</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="356"/>
+        <source>Border color</source>
+        <translation>邊框色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="358"/>
+        <source>Choose the border color</source>
+        <translation>選擇邊框色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="368"/>
+        <source>Border width (pixels)</source>
+        <translation>邊框寬度（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="377"/>
+        <source>Enable background shadow</source>
+        <translation>啟用背景陰影</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="385"/>
+        <source>Background shadow color</source>
+        <translation>背景陰影色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="387"/>
+        <source>Choose the background shadow color</source>
+        <translation>選擇背景陰影色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="397"/>
+        <source>Background shadow horizontal offset (pixels)</source>
+        <translation>背景陰影水平偏移（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="406"/>
+        <source>Background shadow vertical offset (pixels)</source>
+        <translation>背景陰影垂直偏移（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="415"/>
+        <source>Background shadow blur (pixels)</source>
+        <translation>背景陰影模糊（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="427"/>
+        <source>Balloon tail</source>
+        <translation>對話框尾部</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="432"/>
+        <source>None</source>
+        <translation>無</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="433"/>
+        <source>Pointer (speech)</source>
+        <translation>指標（对话）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="434"/>
+        <source>Circles (thought)</source>
+        <translation>圆圈（思考）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="442"/>
+        <source>Direction (degrees, 90 = down)</source>
+        <translation>方向（度，90 = 向下）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="452"/>
+        <source>Length (pixels)</source>
+        <translation>長度（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="462"/>
+        <source>Width (pixels)</source>
+        <translation>寬度（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="478"/>
+        <source>Enable outline</source>
+        <translation>啟用輪廓</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="486"/>
+        <source>Outline color</source>
+        <translation>輪廓色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="488"/>
+        <source>Choose the outline color</source>
+        <translation>選擇輪廓色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="498"/>
+        <source>Outline width (pixels)</source>
+        <translation>輪廓寬度（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="513"/>
+        <source>Enable shadow</source>
+        <translation>啟用陰影</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="523"/>
+        <source>Choose the shadow color</source>
+        <translation>選擇陰影色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="533"/>
+        <source>Horizontal offset (pixels)</source>
+        <translation>水平偏移（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="542"/>
+        <source>Vertical offset (pixels)</source>
+        <translation>垂直偏移（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="551"/>
+        <source>Blur (pixels)</source>
+        <translation>模糊（像素）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="562"/>
+        <source>Choose the text file</source>
+        <translation>選擇文字檔案</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="564"/>
+        <source>Text files</source>
+        <translation>文字檔案</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="565"/>
+        <source>All Files</source>
+        <translation>所有檔案</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="83"/>
+        <source>Still</source>
+        <translation>靜止</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="87"/>
+        <source>Loop</source>
+        <translation>循環</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="96"/>
+        <source>Loop: while Freeze is off, the last seconds of video are kept in memory. When Freeze is on, they are played back and forth.</source>
+        <translation>循環：关闭 Freeze 时，視訊最后几秒会保存在内存中。啟用 Freeze 时，这些畫面会来回播放。</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="97"/>
+        <source>Still: when Freeze is on, the current frame is kept on the output.</source>
+        <translation>靜止：啟用 Freeze 时，当前帧会保持在输出畫面中。</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="106"/>
+        <source>Freeze</source>
+        <translation>凍結</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="118"/>
+        <source>Duration: %1 s</source>
+        <translation>時間長度：%1 秒</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="138"/>
+        <source>Loop maximum height</source>
+        <translation>循環最大高度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="167"/>
+        <source>The loop is stored at this height or lower and scaled up when played. Estimated memory: %1 MiB (30 FPS, 16:9).</source>
+        <translation>循環内容以此高度或更低的高度存储，播放时再放大。預計内存：%1 MiB（30 FPS，16:9）。</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="30"/>
+        <source>Distortion</source>
+        <translation>失真</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="48"/>
+        <source>Edge distortion</source>
+        <translation>边缘失真</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="84"/>
+        <source>Horizontal center</source>
+        <translation>水平中心</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="102"/>
+        <source>Vertical center</source>
+        <translation>垂直中心</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="33"/>
+        <source>Radar color</source>
+        <translation>雷达色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="35"/>
+        <source>Choose the radar color</source>
+        <translation>選擇雷达色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="54"/>
+        <source>Glow intensity</source>
+        <translation>發光强度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="72"/>
+        <source>Sweep speed</source>
+        <translation>掃描速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="90"/>
+        <source>Sweep width</source>
+        <translation>掃描寬度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="108"/>
+        <source>Fade speed</source>
+        <translation>淡出速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="126"/>
+        <source>Keep color</source>
+        <translation>保持色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="134"/>
+        <source>Circular radar</source>
+        <translation>圓形雷达</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="142"/>
+        <source>Enable glow</source>
+        <translation>啟用發光</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="150"/>
+        <source>Enable grid</source>
+        <translation>啟用網格</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="158"/>
+        <source>Grid opacity</source>
+        <translation>網格不透明度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="34"/>
+        <source>Glitch rate</source>
+        <translation>故障頻率</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="70"/>
+        <source>Block displacement</source>
+        <translation>块位移</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="88"/>
+        <source>RGB split</source>
+        <translation>RGB 分離</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="106"/>
+        <source>Line jitter</source>
+        <translation>線條抖动</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="124"/>
+        <source>Corruption</source>
+        <translation>数据损坏</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="160"/>
+        <source>Datamosh</source>
+        <translation>Datamosh</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="178"/>
+        <source>Datamosh motion</source>
+        <translation>Datamosh 動態</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="196"/>
+        <source>Keyframe interval (s)</source>
+        <translation>关键帧間隔（秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="62"/>
+        <source>Fill time (s)</source>
+        <translation>填充時間（秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="80"/>
+        <source>Fall time (s)</source>
+        <translation>下降時間（秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="98"/>
+        <source>Hold time (s)</source>
+        <translation>保持時間（秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="116"/>
+        <source>Explosion time (s)</source>
+        <translation>爆炸時間（秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="134"/>
+        <source>Explosion power</source>
+        <translation>爆炸力度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="152"/>
+        <source>Piece color</source>
+        <translation>碎片色彩</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="170"/>
+        <source>Border</source>
+        <translation>邊框</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="188"/>
+        <source>Smart placement</source>
+        <translation>智慧放置</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="34"/>
+        <source>Window frame</source>
+        <translation>視窗邊框</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="42"/>
+        <source>Elephants in their own window</source>
+        <translation>大象在獨立視窗中顯示</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="50"/>
+        <source>Realistic elephant</source>
+        <translation>逼真的大象</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="58"/>
+        <source>Camera window size</source>
+        <translation>摄像头視窗大小</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="76"/>
+        <source>Elephants</source>
+        <translation>大象</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="94"/>
+        <source>Elephant speed</source>
+        <translation>大象速度</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="112"/>
+        <source>Elephant size</source>
+        <translation>大象大小</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="130"/>
+        <source>Dithering</source>
+        <translation>抖动</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="156"/>
+        <source>Stretch to the frame</source>
+        <translation>拉伸至帧大小</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="37"/>
+        <source>Graph</source>
+        <translation>圖表</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="44"/>
+        <source>Waveform</source>
+        <translation>波形</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="48"/>
+        <source>Spectrum</source>
+        <translation>頻譜</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="59"/>
+        <source>Radius (%)</source>
+        <translation>半径（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="78"/>
+        <source>Amplitude (%)</source>
+        <translation>振幅（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="97"/>
+        <source>Rotation (°)</source>
+        <translation>旋轉（°）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="116"/>
+        <source>Symmetric</source>
+        <translation>對稱</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="127"/>
+        <source>Gain (dB)</source>
+        <translation>增益（dB）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="29"/>
+        <source>Horizontal position (%)</source>
+        <translation>水平位置（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="48"/>
+        <source>Vertical position (%)</source>
+        <translation>垂直位置（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="67"/>
+        <source>Ball size (%)</source>
+        <translation>球体大小（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="86"/>
+        <source>Mirror rows</source>
+        <translation>镜像行</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="105"/>
+        <source>Spin speed (°/s)</source>
+        <translation>旋轉速度（°/秒）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="124"/>
+        <source>Lights</source>
+        <translation>燈光</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="143"/>
+        <source>Light intensity (%)</source>
+        <translation>燈光强度（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="162"/>
+        <source>Light spot size (%)</source>
+        <translation>光斑大小（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="181"/>
+        <source>Strobe (%)</source>
+        <translation>频闪（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="200"/>
+        <source>Room darkness (%)</source>
+        <translation>房间暗度（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="219"/>
+        <source>Video in the mirrors (%)</source>
+        <translation>镜中視訊（%）</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="238"/>
+        <source>Sensitivity (dB)</source>
+        <translation>靈敏度（dB）</translation>
     </message>
 </context>
 </TS>

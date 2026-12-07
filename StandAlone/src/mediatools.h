@@ -30,6 +30,9 @@ class CliOptions;
 class MediaTools: public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(bool firstRun
+               READ firstRun
+               CONSTANT)
     Q_PROPERTY(int windowWidth
                READ windowWidth
                WRITE setWindowWidth
@@ -106,6 +109,16 @@ class MediaTools: public QObject
                WRITE setHideControlsOnPointerOut
                RESET resetHideControlsOnPointerOut
                NOTIFY hideControlsOnPointerOutChanged)
+    Q_PROPERTY(bool showFps
+               READ showFps
+               WRITE setShowFps
+               RESET resetShowFps
+               NOTIFY showFpsChanged)
+    Q_PROPERTY(QString language
+               READ language
+               WRITE setLanguage
+               RESET resetLanguage
+               NOTIFY languageChanged)
 
     public:
         enum AdType {
@@ -121,6 +134,7 @@ class MediaTools: public QObject
         MediaTools(QObject *parent=nullptr);
         ~MediaTools();
 
+        Q_INVOKABLE bool firstRun() const;
         Q_INVOKABLE int windowWidth() const;
         Q_INVOKABLE int windowHeight() const;
         Q_INVOKABLE QString applicationName() const;
@@ -159,6 +173,9 @@ class MediaTools: public QObject
         Q_INVOKABLE bool singleInstanceAllowed() const;
         Q_INVOKABLE bool singleInstance() const;
         Q_INVOKABLE bool hideControlsOnPointerOut() const;
+        Q_INVOKABLE bool showFps() const;
+        Q_INVOKABLE QString language() const;
+        Q_INVOKABLE QVariantList availableLanguages() const;
 
     private:
         MediaToolsPrivate *d;
@@ -174,6 +191,8 @@ class MediaTools: public QObject
         void adBannerHeightChanged(int adBannerHeight);
         void singleInstanceChanged(bool singleInstance);
         void hideControlsOnPointerOutChanged(bool hideControlsOnPointerOut);
+        void showFpsChanged(bool showFps);
+        void languageChanged(const QString &language);
 
     public slots:
         bool init(const CliOptions &cliOptions);
@@ -182,11 +201,15 @@ class MediaTools: public QObject
         void setDocumentsDirectory(const QString &documentsDirectory);
         void setSingleInstance(bool singleInstance);
         void setHideControlsOnPointerOut(bool hideControlsOnPointerOut);
+        void setShowFps(bool showFps);
+        void setLanguage(const QString &language);
         void resetWindowWidth();
         void resetWindowHeight();
         void resetDocumentsDirectory();
         void resetSingleInstance();
         void resetHideControlsOnPointerOut();
+        void resetShowFps();
+        void resetLanguage();
         void loadConfigs();
         void saveConfigs();
         void show();

@@ -21,24 +21,48 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Shapes
 import Ak
 import AkControls as AK
 import Webcamoid
 
 ApplicationWindow {
     id: wdgMainWidget
-    title: mediaTools.applicationName
-           + " "
-           + version()
-           + " - "
-           + videoLayer.description(videoLayer.videoInput)
+    title: {
+        let appTitle = mediaTools.applicationName + " " + version()
+        let caps = AkVideoCaps.create(videoEffects.canvasCaps)
+        appTitle += " - " + caps.width + "x" + caps.height
+        let fps = Math.round(AkFrac.create(caps.fps).value)
+
+        if (videoDisplay.visible && videoDisplay.measureFps)
+            fps = renderingFPS
+
+        appTitle += " " + fps + " FPS"
+
+        return appTitle
+    }
     visible: true
     width: mediaTools.windowWidth
     height: mediaTools.windowHeight
 
+    property int renderingFPS: 0
+    property string pendingPhotoAction: ""
+    property string pendingPhotoPath: ""
+
     readonly property string filePrefix: Ak.platform() == "windows"?
                                              "file:///":
                                              "file://"
+    readonly property bool hasActiveCameraSource: {
+        let ids = videoLayer.sourceIds()
+
+        for (let i = 0; i < ids.length; i++) {
+            if (videoLayer.sourceEnabled(ids[i])
+                && videoLayer.sourceType(ids[i]) == VideoLayer.InputCamera)
+                return true
+        }
+
+        return false
+    }
 
     function version()
     {
@@ -54,25 +78,20 @@ ApplicationWindow {
         return mediaTools.applicationVersion
     }
 
-    function savePhoto()
+    function requestPhotoSave()
     {
+        pendingPhotoAction = "save"
+        pendingPhotoPath = qsTr("%1/Picture %2.%3")
+                           .arg(recording.imagesDirectory)
+                           .arg(mediaTools.currentTime())
+                           .arg(recording.imageFormat)
         recording.takePhoto()
-        recording.savePhoto(qsTr("%1/Picture %2.%3")
-                            .arg(recording.imagesDirectory)
-                            .arg(mediaTools.currentTime())
-                            .arg(recording.imageFormat))
-        photoPreviewSaveAnimation.start()
-        picturesGallery.model.reload()
     }
 
-    function snapshotToClipboard()
+    function requestPhotoClipboard()
     {
+        pendingPhotoAction = "clipboard"
         recording.takePhoto()
-
-        if (recording.copyToClipboard())
-            console.debug("Capture snapshot to Clipboard successful")
-        else
-            console.debug("Capture snapshot to Clipboard failed")
     }
 
     function pathToUrl(path)
@@ -110,6 +129,16 @@ ApplicationWindow {
         }
     }
 
+    // Heavy dialogs that don't have to exist at startup are created the
+    // first time they are needed. This returns the loaded dialog (or the
+    // wrapper item holding it), creating it if necessary.
+    function lazyItem(loader)
+    {
+        loader.active = true
+
+        return loader.item
+    }
+
     Connections {
         target: mediaTools
 
@@ -122,16 +151,6 @@ ApplicationWindow {
 
     Connections {
         target: videoLayer
-
-        function onVideoInputChanged(videoInput)
-        {
-            if (recording.state == AkElement.ElementStatePlaying
-                && recording.useFlash
-                && flash.isHardwareFlash
-                && videoLayer.deviceType(videoInput) == VideoLayer.InputCamera) {
-                videoLayer.torchMode = VideoLayer.Torch_On
-            }
-        }
 
         function onStateChanged(state)
         {
@@ -158,6 +177,60 @@ ApplicationWindow {
         {
             runCommandDialog.stop()
         }
+
+        function onCreatingOutput(output) {
+            updatingVirtualCamerasDialog.operation =
+                qsTr("Creating <b>%1</b> virtual camera").arg(output)
+            updatingVirtualCamerasDialog.open()
+        }
+
+        function onOutputCreated() {
+            updatingVirtualCamerasDialog.close()
+        }
+
+        function onEditingOutput(output) {
+            updatingVirtualCamerasDialog.operation =
+                qsTr("Editing <b>%1</b> virtual camera").arg(output)
+            updatingVirtualCamerasDialog.open()
+        }
+
+        function onOutputEdited() {
+            updatingVirtualCamerasDialog.close()
+        }
+
+        function onRemovingOutput(output) {
+            updatingVirtualCamerasDialog.operation =
+                qsTr("Removing <b>%1</b> virtual camera").arg(output)
+            updatingVirtualCamerasDialog.open()
+        }
+
+        function onOutputRemoved() {
+            updatingVirtualCamerasDialog.close()
+        }
+    }
+
+    Connections {
+        target: recording
+
+        function onPhotoReady()
+        {
+            if (pendingPhotoAction === "save") {
+                if (pendingPhotoPath.length > 0) {
+                    recording.savePhoto(pendingPhotoPath)
+                    pendingPhotoPath = ""
+                    photoPreviewSaveAnimation.start()
+                    if (picturesGalleryLoader.item)
+                        picturesGalleryLoader.item.reload()
+                }
+            } else if (pendingPhotoAction === "clipboard") {
+                if (recording.copyToClipboard())
+                    console.debug("Capture snapshot to Clipboard successful")
+                else
+                    console.debug("Capture snapshot to Clipboard failed")
+            }
+
+            pendingPhotoAction = ""
+        }
     }
 
     Connections {
@@ -165,7 +238,7 @@ ApplicationWindow {
 
         function onStreamingError(errorMsg)
         {
-            streamingFailedDialog.showError(errorMsg)
+            wdgMainWidget.lazyItem(streamingFailedDialogLoader).showError(errorMsg)
         }
 
         function onStateChanged(state)
@@ -189,7 +262,62 @@ ApplicationWindow {
         objectName: "videoDisplay"
         visible: videoLayer.state == AkElement.ElementStatePlaying
         smooth: true
+        measureFps: mediaTools.showFps
         anchors.fill: parent
+
+        onFpsUpdated: (fps) => wdgMainWidget.renderingFPS = fps
+    }
+    Item {
+        id: canvasFrame
+        anchors.fill: videoDisplay
+
+        readonly property real lineWidth: AkUnit.create(1 * AkTheme.controlScale, "dp").pixels
+        readonly property var canvasCaps: AkVideoCaps.create(videoEffects.canvasCaps)
+        readonly property real fitScale: canvasCaps.width > 0 && canvasCaps.height > 0?
+                                             Math.min(width / canvasCaps.width,
+                                                      height / canvasCaps.height):
+                                             0
+        readonly property real frameW: Math.round(canvasCaps.width * fitScale + lineWidth)
+        readonly property real frameH: Math.round(canvasCaps.height * fitScale + lineWidth)
+        readonly property real frameX: Math.round((width - frameW) / 2)
+        readonly property real frameY: Math.round((height - frameH) / 2)
+
+        readonly property color strokeColor: AkTheme.constShade(AkTheme.palette.active.windowText, 0, 0.5)
+        readonly property color fillColor: AkTheme.constShade(AkTheme.palette.active.window, 0, 0.5)
+
+        Shape {
+            anchors.fill: parent
+            layer.enabled: true
+            layer.samples: 4
+
+            ShapePath {
+                strokeColor: canvasFrame.fillColor
+                strokeWidth: canvasFrame.lineWidth
+                fillColor: "transparent"
+                startX: canvasFrame.frameX
+                startY: canvasFrame.frameY
+
+                PathLine { x: canvasFrame.frameX + canvasFrame.frameW; y: canvasFrame.frameY }
+                PathLine { x: canvasFrame.frameX + canvasFrame.frameW; y: canvasFrame.frameY + canvasFrame.frameH }
+                PathLine { x: canvasFrame.frameX; y: canvasFrame.frameY + canvasFrame.frameH }
+                PathLine { x: canvasFrame.frameX; y: canvasFrame.frameY }
+            }
+
+            ShapePath {
+                strokeColor: canvasFrame.strokeColor
+                strokeWidth: canvasFrame.lineWidth
+                strokeStyle: ShapePath.DashLine
+                dashPattern: [4, 4]
+                fillColor: "transparent"
+                startX: canvasFrame.frameX
+                startY: canvasFrame.frameY
+
+                PathLine { x: canvasFrame.frameX + canvasFrame.frameW; y: canvasFrame.frameY }
+                PathLine { x: canvasFrame.frameX + canvasFrame.frameW; y: canvasFrame.frameY + canvasFrame.frameH }
+                PathLine { x: canvasFrame.frameX; y: canvasFrame.frameY + canvasFrame.frameH }
+                PathLine { x: canvasFrame.frameX; y: canvasFrame.frameY }
+            }
+        }
     }
     Image {
         id: photoPreviewThumbnail
@@ -271,13 +399,12 @@ ApplicationWindow {
 
                     onOpenAudioSettings: mainPanel.openAudioSettings()
                     onOpenVideoSettings: mainPanel.openVideoSettings()
-                    onOpenVideoEffectsPanel: mainPanel.openVideoEffects()
                     onOpenSettings: {
                         mediaTools.showAd(MediaTools.AdType_Interstitial);
                         settingsDialog.open();
                     }
                     onOpenDonationsDialog: Qt.openUrlExternally(mediaTools.projectDonationsUrl)
-                    onOpenAboutDialog: aboutDialog.open()
+                    onOpenAboutDialog: wdgMainWidget.lazyItem(aboutDialogLoader).open()
                 }
             }
             Item {
@@ -350,10 +477,10 @@ ApplicationWindow {
 
                     onCopyToClipboard: {
                         mediaTools.showAd(MediaTools.AdType_Interstitial);
-                        snapshotToClipboard();
+                        requestPhotoClipboard();
                     }
-                    onOpenCaptureSettings: settingsDialog.openAtIndex(0)
-                    onOpenRecordingSettings: settingsDialog.openAtIndex(1)
+                    onOpenCaptureSettings: settingsDialog.openAtIndex(1)
+                    onOpenRecordingSettings: settingsDialog.openAtIndex(2)
                 }
             }
         }
@@ -386,20 +513,14 @@ ApplicationWindow {
                 onClicked: {
                     if (photoPreview.status == Image.Ready) {
                         if (recording.latestPhotoUri.length > 1) {
-                            if (Ak.platform() == "android")
-                                picturesGallery.openAtUrl(recording.latestPhotoUri)
-                            else
-                                Qt.openUrlExternally(recording.latestPhotoUri)
+                            wdgMainWidget.lazyItem(picturesGalleryLoader).openAtUrl(recording.latestPhotoUri)
                         } else {
                             let url = "" + photoPreview.icon.source
 
                             if (!url.startsWith(wdgMainWidget.filePrefix))
                                 url = wdgMainWidget.filePrefix + url
 
-                            if (Ak.platform() == "android")
-                                picturesGallery.openAtUrl(url)
-                            else
-                                Qt.openUrlExternally(url)
+                            wdgMainWidget.lazyItem(picturesGalleryLoader).openAtUrl(url)
                         }
                     }
                 }
@@ -433,8 +554,8 @@ ApplicationWindow {
                         mediaTools.showAd(MediaTools.AdType_Interstitial);
 
                         if (!recording.useFlash
-                            || videoLayer.deviceType(videoLayer.videoInput) != VideoLayer.InputCamera) {
-                            savePhoto()
+                            || !wdgMainWidget.hasActiveCameraSource) {
+                            requestPhotoSave()
 
                             return
                         }
@@ -443,7 +564,7 @@ ApplicationWindow {
                             if (recording.useFlash)
                                 flash.shot()
                             else
-                                savePhoto()
+                                requestPhotoSave()
 
                             return
                         }
@@ -494,15 +615,35 @@ ApplicationWindow {
 
                         if (recording.useVideoFlash
                             && flash.isHardwareFlash
-                            && videoLayer.deviceType(videoLayer.videoInput) == VideoLayer.InputCamera) {
-                            videoLayer.torchMode = VideoLayer.Torch_On
+                            && wdgMainWidget.hasActiveCameraSource) {
+                            let ids = videoLayer.sourceIds()
+
+                            for (let i = 0; i < ids.length; i++) {
+                                let id = ids[i]
+
+                                if (videoLayer.sourceType(id) == VideoLayer.InputCamera
+                                    && videoLayer.isTorchSupported(id))
+                                    videoLayer.setTorchMode(id, VideoLayer.Torch_On)
+                            }
                         }
 
                         recording.state = AkElement.ElementStatePlaying
                     } else {
+                        let ids = videoLayer.sourceIds()
+
+                        for (let i = 0; i < ids.length; i++) {
+                            let id = ids[i]
+
+                            if (videoLayer.sourceType(id) == VideoLayer.InputCamera
+                                && videoLayer.isTorchSupported(id))
+                                videoLayer.setTorchMode(id, VideoLayer.Torch_Off)
+                        }
+
                         recording.state = AkElement.ElementStateNull
-                        videoLayer.torchMode = VideoLayer.Torch_Off
-                        moviesGallery.model.reload()
+
+                        if (moviesGalleryLoader.item)
+                            moviesGalleryLoader.item.reload()
+
                         videoPreviewSaveAnimation.start()
                     }
                 }
@@ -526,20 +667,14 @@ ApplicationWindow {
                 onClicked: {
                     if (videoPreview.status == Image.Ready) {
                         if (recording.latestVideoUri.length > 1) {
-                            if (Ak.platform() == "android")
-                                moviesGallery.openAtUrl(recording.latestVideoUri)
-                            else
-                                Qt.openUrlExternally(recording.latestVideoUri)
+                            wdgMainWidget.lazyItem(moviesGalleryLoader).openAtUrl(recording.latestVideoUri)
                         } else {
                             let url = recording.lastVideo
 
                             if (!url.startsWith(wdgMainWidget.filePrefix))
                                 url = wdgMainWidget.filePrefix + url
 
-                            if (Ak.platform() == "android")
-                                moviesGallery.openAtUrl(url)
-                            else
-                                Qt.openUrlExternally(url)
+                            wdgMainWidget.lazyItem(moviesGalleryLoader).openAtUrl(url)
                         }
                     }
                 }
@@ -560,7 +695,7 @@ ApplicationWindow {
                     if (recording.useFlash)
                         flash.shot()
                     else
-                        savePhoto()
+                        requestPhotoSave()
                 }
             }
         }
@@ -634,12 +769,19 @@ ApplicationWindow {
                                 wdgMainWidget.width)
 
         onOpenErrorDialog: (title, message) =>
-            videoOutputError.openError(title, message)
-        onOpenVideoEffectsDialog: {
+            wdgMainWidget.lazyItem(videoOutputErrorLoader).openError(title, message)
+        onOpenVideoEffectsDialog: function (sourceId) {
             mediaTools.showAd(MediaTools.AdType_Interstitial);
-            videoEffectsDialog.open()
+            let dialog = wdgMainWidget.lazyItem(videoEffectsDialogLoader)
+            dialog.sourceId = sourceId
+            dialog.open()
         }
-        onOpenLocalStreamingAdvancedDialog: localStreamingAdvanced.open()
+        onOpenLocalStreamingAdvancedDialog:
+            wdgMainWidget.lazyItem(localStreamingAdvancedLoader).open()
+        onOpenWindowsVirtualCameraDialog:
+            wdgMainWidget.lazyItem(windowsVirtualCameraLoader).open()
+        onEnterEditLayoutMode:
+            wdgMainWidget.lazyItem(layoutEditorDialogLoader).open()
     }
     Rectangle {
         id: flashRectangle
@@ -742,17 +884,35 @@ ApplicationWindow {
         id: flash
 
         onShotStarted: {
-            if (isHardwareFlash)
-                videoLayer.torchMode = VideoLayer.Torch_On
-            else if (Ak.platform() == "android")
+            if (isHardwareFlash) {
+                let ids = videoLayer.sourceIds()
+
+                for (let i = 0; i < ids.length; i++) {
+                    let id = ids[i]
+
+                    if (videoLayer.sourceType(id) == VideoLayer.InputCamera
+                        && videoLayer.isTorchSupported(id))
+                        videoLayer.setTorchMode(id, VideoLayer.Torch_On)
+                }
+            } else if (Ak.platform() == "android") {
                 flashRectangle.visible = true
+            }
         }
-        onTriggered: savePhoto()
+        onTriggered: requestPhotoSave()
         onShotFinished: {
-            if (isHardwareFlash)
-                videoLayer.torchMode = VideoLayer.Torch_Off
-            else if (Ak.platform() == "android")
+            if (isHardwareFlash) {
+                let ids = videoLayer.sourceIds()
+
+                for (let i = 0; i < ids.length; i++) {
+                    let id = ids[i]
+
+                    if (videoLayer.sourceType(id) == VideoLayer.InputCamera
+                        && videoLayer.isTorchSupported(id))
+                        videoLayer.setTorchMode(id, VideoLayer.Torch_Off)
+                }
+            } else if (Ak.platform() == "android") {
                 flashRectangle.visible = false
+            }
         }
     }
     RunCommandDialog {
@@ -761,33 +921,74 @@ ApplicationWindow {
         message: qsTr("Running commands")
         anchors.centerIn: Overlay.overlay
     }
-    AK.MediaGalleryDialog {
-        id: picturesGallery
-        width: parent.width
-        height: parent.height
-        directory: recording.imagesDirectory
+    Loader {
+        id: picturesGalleryLoader
+        anchors.fill: parent
+        active: false
 
-        onOpenMedia: (url) => { picturesGalleryViewer.openAtUrl(url) }
-    }
-    AK.MediaViewerDialog {
-        id: picturesGalleryViewer
-        width: parent.width
-        height: parent.height
-        model: picturesGallery.model
-    }
-    AK.MediaGalleryDialog {
-        id: moviesGallery
-        width: parent.width
-        height: parent.height
-        directory: recording.videoDirectory
+        sourceComponent: Item {
+            function openAtUrl(url)
+            {
+                picturesGallery.openAtUrl(url)
+            }
 
-        onOpenMedia: (url) => { moviesGalleryViewer.openAtUrl(url) }
+            function reload()
+            {
+                picturesGallery.model.reload()
+            }
+
+            AK.MediaGalleryDialog {
+                id: picturesGallery
+                width: parent.width
+                height: parent.height
+                directory: recording.imagesDirectory
+
+                onOpenMedia: (url) => { picturesGalleryViewer.openAtUrl(url) }
+            }
+            AK.MediaViewerDialog {
+                id: picturesGalleryViewer
+                width: parent.width
+                height: parent.height
+                model: picturesGallery.model
+            }
+        }
     }
-    AK.MediaViewerDialog {
-        id: moviesGalleryViewer
-        width: parent.width
-        height: parent.height
-        model: moviesGallery.model
+    Loader {
+        id: moviesGalleryLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: Item {
+            function openAtUrl(url)
+            {
+                moviesGallery.openAtUrl(url)
+            }
+
+            function reload()
+            {
+                moviesGallery.model.reload()
+            }
+
+            AK.MediaGalleryDialog {
+                id: moviesGallery
+                width: parent.width
+                height: parent.height
+                directory: recording.videoDirectory
+
+                onOpenMedia: (url) => { moviesGalleryViewer.openAtUrl(url) }
+            }
+            AK.MediaViewerDialog {
+                id: moviesGalleryViewer
+                width: parent.width
+                height: parent.height
+                model: moviesGallery.model
+            }
+        }
+    }
+    FirstRunFallbackDialog {
+        id: firstRunFallbackDialog
+        anchors.centerIn: Overlay.overlay
+        visible: mediaTools.firstRun && videoLayer.cameras.length < 1
     }
     CaptureSettingsDialog {
         id: captureSettingsDialog
@@ -799,35 +1000,92 @@ ApplicationWindow {
 
         onRejected: btnStreaming.checked = !btnStreaming.checked
     }
-    VideoEffectsDialog {
-        id: videoEffectsDialog
-        width: parent.width
-        height: parent.height
+    Loader {
+        id: layoutEditorDialogLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: LayoutEditorDialog {
+            id: layoutEditorDialog
+            width: parent.width
+            height: parent.height
+        }
+    }
+    Loader {
+        id: videoEffectsDialogLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: VideoEffectsDialog {
+            id: videoEffectsDialog
+            width: parent.width
+            height: parent.height
+
+            onOpenSourceOptions: function (sourceId) {
+                mainPanel.openSourceOptions(sourceId)
+            }
+        }
     }
     SettingsDialog {
         id: settingsDialog
         width: parent.width
         height: parent.height
     }
-    VideoOutputError {
-        id: videoOutputError
-        anchors.centerIn: Overlay.overlay
+    Loader {
+        id: videoOutputErrorLoader
+        active: false
+
+        sourceComponent: VideoOutputError {
+            id: videoOutputError
+            anchors.centerIn: Overlay.overlay
+        }
     }
-    StreamingFailedDialog {
-        id: streamingFailedDialog
-        anchors.centerIn: Overlay.overlay
+    Loader {
+        id: streamingFailedDialogLoader
+        active: false
+
+        sourceComponent: StreamingFailedDialog {
+            id: streamingFailedDialog
+            anchors.centerIn: Overlay.overlay
+        }
     }
-    LocalStreamingAdvanced {
-        id: localStreamingAdvanced
-        width: parent.width
-        height: parent.height
+    Loader {
+        id: localStreamingAdvancedLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: LocalStreamingAdvanced {
+            id: localStreamingAdvanced
+            width: parent.width
+            height: parent.height
+        }
+    }
+    Loader {
+        id: windowsVirtualCameraLoader
+        anchors.fill: parent
+        active: false
+
+        sourceComponent: WindowsVirtualCamera {
+            id: windowsVirtualCamera
+            width: parent.width
+            height: parent.height
+        }
+    }
+    UpdatingVirtualCamerasDialog {
+        id: updatingVirtualCamerasDialog
+        anchors.centerIn: Overlay.overlay
     }
     UpdatesDialog {
         id: updatesDialog
         anchors.centerIn: Overlay.overlay
     }
-    AboutDialog {
-        id: aboutDialog
-        anchors.centerIn: Overlay.overlay
+    Loader {
+        id: aboutDialogLoader
+        active: false
+
+        sourceComponent: AboutDialog {
+            id: aboutDialog
+            anchors.centerIn: Overlay.overlay
+        }
     }
 }

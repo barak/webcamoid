@@ -20,11 +20,11 @@
 #ifndef ZOOMELEMENT_H
 #define ZOOMELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class ZoomElementPrivate;
 
-class ZoomElement: public AkElement
+class ZoomElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_DISABLE_COPY(ZoomElement)
@@ -34,11 +34,33 @@ class ZoomElement: public AkElement
                RESET resetZoom
                NOTIFY zoomChanged)
 
+    Q_PROPERTY(qreal horizontalPan
+               READ horizontalPan
+               WRITE setHorizontalPan
+               RESET resetHorizontalPan
+               NOTIFY horizontalPanChanged)
+
+    Q_PROPERTY(qreal verticalPan
+               READ verticalPan
+               WRITE setVerticalPan
+               RESET resetVerticalPan
+               NOTIFY verticalPanChanged)
+
     public:
         ZoomElement();
         ~ZoomElement();
 
         Q_INVOKABLE qreal zoom() const;
+        Q_INVOKABLE qreal horizontalPan() const;
+        Q_INVOKABLE qreal verticalPan() const;
+
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         ZoomElementPrivate *d;
@@ -47,14 +69,20 @@ class ZoomElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void zoomChanged(qreal zoom);
+        void horizontalPanChanged(qreal pan);
+        void verticalPanChanged(qreal pan);
 
     public slots:
         void setZoom(qreal zoom);
+        void setHorizontalPan(qreal pan);
+        void setVerticalPan(qreal pan);
         void resetZoom();
+        void resetHorizontalPan();
+        void resetVerticalPan();
+        void reset() override;
 };
 
 #endif // ZOOMELEMENT_H

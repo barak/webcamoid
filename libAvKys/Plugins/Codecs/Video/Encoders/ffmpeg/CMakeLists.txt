@@ -38,17 +38,38 @@ find_package(Qt${QT_VERSION_MAJOR} ${QT_MINIMUM_VERSION} COMPONENTS
              REQUIRED)
 find_package(PkgConfig)
 
+pkg_check_modules(FFMPEG
+                  libavformat
+                  libavcodec
+                  libavutil)
+
+if (ANDROID)
+    include(CheckCXXSourceCompiles)
+    set(CMAKE_REQUIRED_LIBRARIES Qt${QT_VERSION_MAJOR}::Core)
+    check_cxx_source_compiles("#include <QJniObject>
+                               int main() { return 0; }"
+                              QJNIOBJECT_FOUND)
+
+    if (QJNIOBJECT_FOUND)
+        add_definitions(-DUSE_JNI)
+    endif ()
+endif ()
+
+# Opcional libjpeg-turbo support if available
+pkg_check_modules(TURBOJPEG libturbojpeg)
+
+if (TURBOJPEG_FOUND)
+    add_definitions(-DHAVE_LIBJPEG_TURBO)
+endif ()
+
 set(SOURCES
     src/videoencoderffmpeg.cpp
     src/videoencoderffmpeg.h
     src/videoencoderffmpegelement.cpp
     src/videoencoderffmpegelement.h
+    src/videoprobecache.cpp
+    src/videoprobecache.h
     pspec.json)
-
-pkg_check_modules(FFMPEG
-                  libavformat
-                  libavcodec
-                  libavutil)
 
 if (NOT NOFFMPEG AND FFMPEG_FOUND)
     qt_add_plugin(VideoEncoder_ffmpeg
@@ -75,15 +96,26 @@ target_include_directories(VideoEncoder_ffmpeg
                            ${FFMPEG_INCLUDE_DIRS}
                            PRIVATE
                            ../../../../../Lib/src)
+
+if (TURBOJPEG_FOUND)
+    target_include_directories(VideoEncoder_ffmpeg PUBLIC ${TURBOJPEG_INCLUDE_DIRS})
+endif ()
+
 target_compile_definitions(VideoEncoder_ffmpeg PRIVATE AVKYS_PLUGIN_VIDEOENCODER_FFMPEG)
 list(TRANSFORM QT_COMPONENTS PREPEND Qt${QT_VERSION_MAJOR}:: OUTPUT_VARIABLE QT_LIBS)
 target_link_directories(VideoEncoder_ffmpeg
                         PUBLIC
                         ${FFMPEG_LIBRARY_DIRS})
 target_link_libraries(VideoEncoder_ffmpeg
+                      PRIVATE
                       ${QT_LIBS}
                       ${FFMPEG_LIBRARIES}
                       avkys)
+
+if (TURBOJPEG_FOUND)
+    target_link_directories(VideoEncoder_ffmpeg PRIVATE ${TURBOJPEG_LIBRARY_DIRS})
+    target_link_libraries(VideoEncoder_ffmpeg PRIVATE ${TURBOJPEG_LIBRARIES})
+endif ()
 
 if (NOT NOFFMPEG AND FFMPEG_FOUND)
     install(TARGETS VideoEncoder_ffmpeg

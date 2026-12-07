@@ -42,6 +42,7 @@
 #include "akcompressedvideocaps.h"
 #include "akcompressedvideopacket.h"
 #include "akfrac.h"
+#include "akglcompositor.h"
 #include "akglpipeline.h"
 #include "akmenuoption.h"
 #include "akpacket.h"
@@ -55,7 +56,6 @@
 #include "akvideocaps.h"
 #include "akvideoconverter.h"
 #include "akvideoformatspec.h"
-#include "akvideomixer.h"
 #include "akvideopacket.h"
 #include "iak/akelement.h"
 #include "qml/akcolorizedimage.h"
@@ -76,7 +76,7 @@ class AkPrivate
         virtual ~AkPrivate();
 #endif
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
         static void jniLog(JNIEnv *env,
                            jobject obj,
                            jobject type,
@@ -127,6 +127,7 @@ void Ak::registerTypes()
     AkElement::registerTypes();
     AkFontSettings::registerTypes();
     AkFrac::registerTypes();
+    AkGLCompositor::registerTypes();
     AkGLPipeline::registerTypes();
     AkMediaGalleryModel::registerTypes();
     AkMenuOption::registerTypes();
@@ -145,7 +146,6 @@ void Ak::registerTypes()
     AkVideoCaps::registerTypes();
     AkVideoConverter::registerTypes();
     AkVideoFormatSpec::registerTypes();
-    AkVideoMixer::registerTypes();
     AkVideoPacket::registerTypes();
 }
 
@@ -198,7 +198,7 @@ bool Ak::hasFlatpakVCam()
 #endif
 }
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
 void Ak::registerJniLogFunc(const QString &className)
 {
     static bool jniLogFuncReady = false;
@@ -240,7 +240,7 @@ AkPrivate::~AkPrivate()
 }
 #endif
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
 void AkPrivate::jniLog(JNIEnv *env,
                        jobject obj,
                        jobject type,

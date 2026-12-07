@@ -44,37 +44,37 @@
  *     OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <QMutex>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 #include <QQmlContext>
 #include <QtMath>
-#include <qrgb.h>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
 
 #include "temperatureelement.h"
-class TemperatureElementPrivate {
+
+class TemperatureElementPrivate
+{
     public:
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
         qreal m_temperature {6500.0};
-        quint8 m_tableR [256];
-        quint8 m_tableG [256];
-        quint8 m_tableB [256];
-        QMutex m_mutex;
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
+        qreal m_kr {1.0};
+        qreal m_kg {1.0};
+        qreal m_kb {1.0};
 
         inline void colorFromTemperature(qreal temperature,
                                          qreal *r,
                                          qreal *g,
                                          qreal *b) const;
-        inline void updateTemperatureTable(qreal temperature);
+        inline void updateCoefficients(qreal temperature);
 };
 
-TemperatureElement::TemperatureElement(): AkElement()
+TemperatureElement::TemperatureElement(): AkVideoEffect()
 {
     this->d = new TemperatureElementPrivate;
-    this->d->updateTemperatureTable(this->d->m_temperature);
+    this->d->updateCoefficients(this->d->m_temperature);
 }
 
 TemperatureElement::~TemperatureElement()
@@ -85,6 +85,116 @@ TemperatureElement::~TemperatureElement()
 qreal TemperatureElement::temperature() const
 {
     return this->d->m_temperature;
+}
+
+bool TemperatureElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/Temperature/share/shaders/temperature.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/Temperature/share/shaders/temperature.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void TemperatureElement::process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width  = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    // Reallocate the output FBO when the resolution changes.
+    if (!outputFbo
+        || outputFbo->width()  != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    // Render
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    // Texture unit 0: source frame
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    // Temperature coefficients
+    this->d->m_shader->setUniformValue("uKr", float(this->d->m_kr));
+    this->d->m_shader->setUniformValue("uKg", float(this->d->m_kg));
+    this->d->m_shader->setUniformValue("uKb", float(this->d->m_kb));
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void TemperatureElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
 }
 
 QString TemperatureElement::controlInterfaceProvide(const QString &controlId) const
@@ -103,56 +213,24 @@ void TemperatureElement::controlInterfaceConfigure(QQmlContext *context,
     context->setContextProperty("controlId", this->objectName());
 }
 
-AkPacket TemperatureElement::iVideoStream(const AkVideoPacket &packet)
-{
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src)
-        return {};
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-
-    this->d->m_mutex.lock();
-
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto destLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto &pixel = srcLine[x];
-            destLine[x] = qRgba(this->d->m_tableR[qRed(pixel)],
-                                this->d->m_tableG[qGreen(pixel)],
-                                this->d->m_tableB[qBlue(pixel)],
-                                qAlpha(pixel));
-        }
-    }
-
-    this->d->m_mutex.unlock();
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
-}
-
 void TemperatureElement::setTemperature(qreal temperature)
 {
     if (qFuzzyCompare(this->d->m_temperature, temperature))
         return;
 
     this->d->m_temperature = temperature;
-    this->d->m_mutex.lock();
-    this->d->updateTemperatureTable(temperature);
-    this->d->m_mutex.unlock();
+    this->d->updateCoefficients(temperature);
     emit this->temperatureChanged(temperature);
 }
 
 void TemperatureElement::resetTemperature()
 {
     this->setTemperature(6500);
+}
+
+void TemperatureElement::reset()
+{
+    this->resetTemperature();
 }
 
 void TemperatureElementPrivate::colorFromTemperature(qreal temperature,
@@ -187,18 +265,12 @@ void TemperatureElementPrivate::colorFromTemperature(qreal temperature,
         *b = 0.54320679 * qLn(temperature - 10) - 1.1962541;
 }
 
-void TemperatureElementPrivate::updateTemperatureTable(qreal temperature)
+void TemperatureElementPrivate::updateCoefficients(qreal temperature)
 {
-    qreal kr = 0.0;
-    qreal kg = 0.0;
-    qreal kb = 0.0;
-    this->colorFromTemperature(temperature, &kr, &kg, &kb);
-
-    for (int i = 0; i < 256; i++) {
-        this->m_tableR[i] = qBound(0, qRound(kr * i), 255);
-        this->m_tableG[i] = qBound(0, qRound(kg * i), 255);
-        this->m_tableB[i] = qBound(0, qRound(kb * i), 255);
-    }
+    this->colorFromTemperature(temperature,
+                               &this->m_kr,
+                               &this->m_kg,
+                               &this->m_kb);
 }
 
 #include "moc_temperatureelement.cpp"

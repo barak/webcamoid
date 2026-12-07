@@ -39,7 +39,7 @@ pacman-key --init
 pacman-key --populate archlinux
 pacman -Syu \
     --noconfirm \
-    --ignore linux,linux-api-headers,linux-docs,linux-firmware,linux-headers,pacman
+    --ignore linux,linux-api-headers,linux-docs,linux-firmware,linux-headers
 pacman --noconfirm --needed -S \
     curl \
     fontconfig \
@@ -57,29 +57,6 @@ pacman --noconfirm --needed -S \
     xcb-util-wm
 
 mkdir -p .local/bin
-
-# Install Qt Installer Framework
-
-qtIFW=QtInstallerFramework-linux-x64-${QTIFWVER}.run
-${DOWNLOAD_CMD} "http://download.qt.io/official_releases/qt-installer-framework/${QTIFWVER}/${qtIFW}" || true
-
-if [ -e "${qtIFW}" ]; then
-    chmod +x "${qtIFW}"
-    QT_QPA_PLATFORM=minimal \
-    ./"${qtIFW}" \
-        --verbose \
-        --root ~/QtIFW \
-        --accept-licenses \
-        --accept-messages \
-        --confirm-command \
-        install || true
-
-    if [ -d ~/QtIFW ]; then
-        cd .local
-        cp -rvf ~/QtIFW/* .
-        cd ..
-    fi
-fi
 
 # Install AppImageTool
 

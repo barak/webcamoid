@@ -17,11 +17,31 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
+#include <QMutex>
+#include <qrgb.h>
+#include <akpacket.h>
+#include <akvideoconverter.h>
+#include <akvideopacket.h>
+
 #include "screendev.h"
+
+#define VALUE_SHIFT 8
+
+class ScreenDevPrivate
+{
+    public:
+        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_rgba, 0, 0, {}}};
+};
 
 ScreenDev::ScreenDev(QObject *parent):
     QObject(parent)
 {
+    this->d = new ScreenDevPrivate;
+}
+
+ScreenDev::~ScreenDev()
+{
+    delete this->d;
 }
 
 #include "moc_screendev.cpp"

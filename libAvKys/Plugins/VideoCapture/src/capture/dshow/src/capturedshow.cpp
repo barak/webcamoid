@@ -57,6 +57,10 @@ AK_DEFINE_GUID(AK_MEDIASUBTYPE_H264, 0x34363248, 0x0000, 0x0010, 0x80, 0x00, 0x0
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_h264, 0x34363268, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_X264, 0x34363258, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 AK_DEFINE_GUID(AK_MEDIASUBTYPE_x264, 0x34363278, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_I420, 0x30323449, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_NV21, 0x3132564e, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_Y800, 0x30303859, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
+AK_DEFINE_GUID(AK_MEDIASUBTYPE_Y8  , 0x20203859, 0x0000, 0x0010, 0x80, 0x00, 0x00, 0xaa, 0x00, 0x38, 0x9b, 0x71);
 
 DEFINE_GUID(CLSID_SampleGrabber, 0xc1f400a0, 0x3f08, 0x11d3, 0x9f, 0x0b, 0x00, 0x60, 0x08, 0x03, 0x9e, 0x37);
 DEFINE_GUID(CLSID_NullRenderer, 0xc1f400a4, 0x3f08, 0x11d3, 0x9f, 0x0b, 0x00, 0x60, 0x08, 0x03, 0x9e, 0x37);
@@ -118,21 +122,23 @@ inline RawFmtToAkFmtMap initRawFmtToAkFmt()
         {MEDIASUBTYPE_ARGB32  , AkVideoCaps::Format_argbpack},
         {MEDIASUBTYPE_ARGB4444, AkVideoCaps::Format_argb4444},
         {MEDIASUBTYPE_AYUV    , AkVideoCaps::Format_ayuvpack},
-        {MEDIASUBTYPE_IF09    , AkVideoCaps::Format_yvu410p },
+        {AK_MEDIASUBTYPE_I420 , AkVideoCaps::Format_yuv420p },
         {MEDIASUBTYPE_IYUV    , AkVideoCaps::Format_yuv420p },
         {MEDIASUBTYPE_NV12    , AkVideoCaps::Format_nv12    },
+        {AK_MEDIASUBTYPE_NV21 , AkVideoCaps::Format_nv21    },
         {MEDIASUBTYPE_RGB24   , AkVideoCaps::Format_bgr24   },
         {MEDIASUBTYPE_RGB32   , AkVideoCaps::Format_xrgbpack},
         {MEDIASUBTYPE_RGB555  , AkVideoCaps::Format_rgb555  },
         {MEDIASUBTYPE_RGB565  , AkVideoCaps::Format_rgb565  },
         {MEDIASUBTYPE_UYVY    , AkVideoCaps::Format_uyvy422 },
         {MEDIASUBTYPE_Y211    , AkVideoCaps::Format_yuyv211 },
-        {MEDIASUBTYPE_Y41P    , AkVideoCaps::Format_uyvy411 },
         {MEDIASUBTYPE_YUY2    , AkVideoCaps::Format_yuyv422 },
         {MEDIASUBTYPE_YUYV    , AkVideoCaps::Format_yuyv422 },
         {MEDIASUBTYPE_YV12    , AkVideoCaps::Format_yvu420p },
         {MEDIASUBTYPE_YVU9    , AkVideoCaps::Format_yvu410p },
         {MEDIASUBTYPE_YVYU    , AkVideoCaps::Format_yvyu422 },
+        {AK_MEDIASUBTYPE_Y800 , AkVideoCaps::Format_y8      },
+        {AK_MEDIASUBTYPE_Y8   , AkVideoCaps::Format_y8      },
     };
 
     return rawFmtToAkFmt;
@@ -207,6 +213,7 @@ class CaptureDShowPrivate
         SampleGrabberPtr m_grabber;
         FrameGrabber m_frameGrabber;
         QByteArray m_curBuffer;
+        int m_curDataLength {-1};
         AM_MEDIA_TYPE *m_curMediaType {nullptr};
         QReadWriteLock m_mutex;
         QReadWriteLock m_controlsMutex;
@@ -215,6 +222,8 @@ class CaptureDShowPrivate
         QVariantList m_globalCameraControls;
         QVariantMap m_localImageControls;
         QVariantMap m_localCameraControls;
+        bool m_controlsSeeded {false};
+        bool m_filterOutSWCameras {false};
 
         explicit CaptureDShowPrivate(CaptureDShow *self);
         QString devicePath(IPropertyBag *propertyBag) const;
@@ -260,7 +269,8 @@ class CaptureDShowPrivate
         void frameReceived(qreal time, QByteArray buffer);
         void sampleReceived(qreal time, IMediaSample *sample);
         AkPacket processFrame(const AM_MEDIA_TYPE *mediaType,
-                              const QByteArray &buffer) const;
+                              const QByteArray &buffer,
+                              int dataLength=-1) const;
         void updateDevices();
 };
 
@@ -455,6 +465,19 @@ AkPacket CaptureDShow::readFrame()
     this->d->m_graph->FindFilterByName(SOURCE_FILTER_NAME, &source);
 
     if (source) {
+        if (!this->d->m_controlsSeeded) {
+            // Start from the real state of the device, so only the controls
+            // that differ from it (user changes or saved settings) are
+            // written. Writing every control at startup can make some
+            // cameras change their mode (eg. night/infrared mode).
+            this->d->m_localImageControls =
+                    this->d->controlStatus(this->d->imageControls(source));
+            this->d->m_localCameraControls =
+                    this->d->controlStatus(this->d->cameraControls(source)
+                                           + UvcExtendedControls::controls(source));
+            this->d->m_controlsSeeded = true;
+        }
+
         this->d->m_controlsMutex.lockForRead();
         auto imageControls = this->d->controlStatus(this->d->m_globalImageControls);
         this->d->m_controlsMutex.unlock();
@@ -492,19 +515,22 @@ AkPacket CaptureDShow::readFrame()
         if (!this->d->m_curBuffer.isEmpty()) {
             if (this->d->m_curMediaType) {
                 packet = this->d->processFrame(this->d->m_curMediaType,
-                                               this->d->m_curBuffer);
+                                               this->d->m_curBuffer,
+                                               this->d->m_curDataLength);
             } else {
                 AM_MEDIA_TYPE mediaType;
                 ZeroMemory(&mediaType, sizeof(AM_MEDIA_TYPE));
 
                 if (SUCCEEDED(this->d->m_grabber->GetConnectedMediaType(&mediaType))) {
                     packet = this->d->processFrame(&mediaType,
-                                                   this->d->m_curBuffer);
+                                                   this->d->m_curBuffer,
+                                                   this->d->m_curDataLength);
                     this->d->freeMediaType(mediaType);
                 }
             }
 
             this->d->m_curBuffer.clear();
+            this->d->m_curDataLength = -1;
         }
 
         this->d->m_mutex.unlock();
@@ -522,13 +548,17 @@ AkPacket CaptureDShow::readFrame()
                                        int(mediaSample->GetSize()));
 
                     if (sampleMediaType) {
-                        packet = this->d->processFrame(sampleMediaType, oBuffer);
+                        packet = this->d->processFrame(sampleMediaType,
+                                                       oBuffer,
+                                                       int(mediaSample->GetActualDataLength()));
                         CaptureDShowPrivate::deleteMediaType(sampleMediaType);
                     } else {
                         AM_MEDIA_TYPE mediaType;
                         ZeroMemory(&mediaType, sizeof(AM_MEDIA_TYPE));
                         this->d->m_grabber->GetConnectedMediaType(&mediaType);
-                        packet = this->d->processFrame(&mediaType, oBuffer);
+                        packet = this->d->processFrame(&mediaType,
+                                                       oBuffer,
+                                                       int(mediaSample->GetActualDataLength()));
                         this->d->freeMediaType(mediaType);
                     }
                 }
@@ -570,6 +600,438 @@ bool CaptureDShow::nativeEventFilter(const QByteArray &eventType,
     }
 
     return false;
+}
+
+bool CaptureDShow::init()
+{
+    this->d->m_localImageControls.clear();
+    this->d->m_localCameraControls.clear();
+    this->d->m_controlsSeeded = false;
+
+    qDebug() << "Creating FilterGraph";
+    auto hr = CoCreateInstance(CLSID_FilterGraph,
+                               nullptr,
+                               CLSCTX_INPROC_SERVER,
+                               IID_IGraphBuilder,
+                               reinterpret_cast<void **>(&this->d->m_graph));
+
+    if (FAILED(hr)) {
+        qCritical() << "Error creating FilterGraph instance:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Creating camera filter";
+    this->d->m_webcamFilter = this->d->findFilter(this->d->m_device);
+
+    if (!this->d->m_webcamFilter) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        qCritical() << "Error creating camera filter.";
+
+        return false;
+    }
+
+    qDebug() << "Adding camera filter to the graph";
+    hr = this->d->m_graph->AddFilter(this->d->m_webcamFilter.data(),
+                                     SOURCE_FILTER_NAME);
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error adding camera filter to the graph:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Creating SampleGrabber instance.";
+    IBaseFilter *grabberFilter = nullptr;
+    hr = CoCreateInstance(CLSID_SampleGrabber,
+                          nullptr,
+                          CLSCTX_INPROC_SERVER,
+                          IID_IBaseFilter,
+                          reinterpret_cast<void **>(&grabberFilter));
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error creating SampleGrabber instance:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Adding sample grabber to the graph.";
+    hr = this->d->m_graph->AddFilter(grabberFilter, L"Grabber");
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error adding sample grabber to the graph:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Querying SampleGrabber interface.";
+    ISampleGrabber *grabberPtr = nullptr;
+    hr = grabberFilter->QueryInterface(IID_ISampleGrabber,
+                                       reinterpret_cast<void **>(&grabberPtr));
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error querying SampleGrabber interface:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Setting sample grabber to one shot.";
+    hr = grabberPtr->SetOneShot(FALSE);
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error setting sample grabber to one shot:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Setting sample grabber to sampling mode.";
+    hr = grabberPtr->SetBufferSamples(TRUE);
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error setting sample grabber to sampling mode:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    if (this->d->m_ioMethod != IoMethodDirectRead) {
+        int type = this->d->m_ioMethod == IoMethodGrabSample? 0: 1;
+        hr = grabberPtr->SetCallback(&this->d->m_frameGrabber, type);
+    }
+
+    this->d->m_grabber =
+            SampleGrabberPtr(grabberPtr, [] (ISampleGrabber *sampleGrabber) {
+        sampleGrabber->Release();
+    });
+
+    qDebug() << "Connecting filters.";
+
+    if (!this->d->connectFilters(this->d->m_graph,
+                                 this->d->m_webcamFilter.data(),
+                                 grabberFilter)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error connecting filters.";
+
+        return false;
+    }
+
+    qDebug() << "Creating NullRenderer instance.";
+    IBaseFilter *nullFilter = nullptr;
+    hr = CoCreateInstance(CLSID_NullRenderer,
+                          nullptr,
+                          CLSCTX_INPROC_SERVER,
+                          IID_IBaseFilter,
+                          reinterpret_cast<void **>(&nullFilter));
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error creating NullRenderer instance:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Adding null filter to the graph.";
+    hr = this->d->m_graph->AddFilter(nullFilter, L"NullFilter");
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error adding null filter to the graph:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Connecting null filter.";
+
+    if (!this->d->connectFilters(this->d->m_graph,
+                                 grabberFilter,
+                                 nullFilter)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error connecting null filter.";
+
+        return false;
+    }
+
+    qDebug() << "Reading camera streams.";
+    auto streams = this->streams();
+
+    if (streams.isEmpty()) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Camera streams are empty.";
+
+        return false;
+    }
+
+    qDebug() << "Reading media types.";
+    auto mediaTypes = this->d->listMediaTypes(this->d->m_webcamFilter.data());
+
+    if (mediaTypes.isEmpty()) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Can't get camera media types.";
+
+        return false;
+    }
+
+    qDebug() << "Setting grabber media type.";
+    MediaTypePtr mediaType = streams[0] < mediaTypes.size()?
+                                mediaTypes[streams[0]]:
+                                mediaTypes.first();
+    hr = grabberPtr->SetMediaType(mediaType.data());
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error setting grabber media type:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    qDebug() << "Setting the media type for the camera filter pins.";
+    auto pins = this->d->enumPins(this->d->m_webcamFilter.data(),
+                                  PINDIR_OUTPUT);
+
+    for (const PinPtr &pin: pins) {
+        IAMStreamConfig *pStreamConfig = nullptr;
+        auto hr =
+                pin->QueryInterface(IID_IAMStreamConfig,
+                                    reinterpret_cast<void **>(&pStreamConfig));
+
+        if (SUCCEEDED(hr))
+            pStreamConfig->SetFormat(mediaType.data());
+
+        if (pStreamConfig)
+            pStreamConfig->Release();
+    }
+
+    qDebug() << "Querying MediaControl interface.";
+    IMediaControl *control = nullptr;
+    hr = this->d->m_graph->QueryInterface(IID_IMediaControl,
+                                          reinterpret_cast<void **>(&control));
+
+    if (FAILED(hr)) {
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Error querying MediaControl interface:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    this->d->m_id = Ak::id();
+    auto caps = this->d->capsFromMediaType(mediaType);
+
+    switch (caps.type()) {
+    case AkCaps::CapsVideo: {
+        AkVideoCaps videoCaps(caps);
+        this->d->m_timeBase = videoCaps.fps().invert();
+
+        break;
+    }
+    case AkCaps::CapsVideoCompressed: {
+        AkCompressedVideoCaps videoCaps(caps);
+        this->d->m_timeBase = videoCaps.rawCaps().fps().invert();
+
+        break;
+    }
+    default:
+        break;
+    }
+
+    if (this->d->m_curMediaType) {
+        this->d->freeMediaType(*this->d->m_curMediaType);
+        this->d->m_curMediaType = nullptr;
+    }
+
+    qDebug() << "Running the graph.";
+    hr = control->Run();
+
+    if (FAILED(hr)) {
+        control->Release();
+        this->d->m_graph->Release();
+        this->d->m_graph = nullptr;
+        this->d->m_webcamFilter.clear();
+        qCritical() << "Failed to run the graph:"
+                    << this->d->stringFromHResult(hr);
+
+        return false;
+    }
+
+    control->Release();
+
+    qDebug() << "Starting camera capture.";
+
+    return true;
+}
+
+void CaptureDShow::uninit()
+{
+    IMediaControl *control = nullptr;
+
+    if (SUCCEEDED(this->d->m_graph->QueryInterface(IID_IMediaControl,
+                                                   reinterpret_cast<void **>(&control)))) {
+        control->Stop();
+        control->Release();
+    }
+
+    this->d->m_grabber.clear();
+    this->d->m_graph->Release();
+    this->d->m_graph = nullptr;
+    this->d->m_webcamFilter.clear();
+}
+
+void CaptureDShow::setDevice(const QString &device)
+{
+    if (this->d->m_device == device)
+        return;
+
+    this->d->m_device = device;
+
+    if (device.isEmpty()) {
+        this->d->m_controlsMutex.lockForWrite();
+        this->d->m_globalImageControls.clear();
+        this->d->m_globalCameraControls.clear();
+        this->d->m_controlsMutex.unlock();
+    } else {
+        this->d->m_controlsMutex.lockForWrite();
+        auto camera = this->d->findFilterP(device);
+
+        if (camera) {
+            this->d->m_globalImageControls = this->d->imageControls(camera);
+            this->d->m_globalCameraControls =
+                    this->d->cameraControls(camera)
+                    + UvcExtendedControls::controls(camera);
+            camera->Release();
+        }
+
+        this->d->m_controlsMutex.unlock();
+    }
+
+    this->d->m_controlsMutex.lockForRead();
+    auto imageStatus = this->d->controlStatus(this->d->m_globalImageControls);
+    auto cameraStatus = this->d->controlStatus(this->d->m_globalCameraControls);
+    this->d->m_controlsMutex.unlock();
+
+    emit this->deviceChanged(device);
+    emit this->imageControlsChanged(imageStatus);
+    emit this->cameraControlsChanged(cameraStatus);
+}
+
+void CaptureDShow::setStreams(const QList<int> &streams)
+{
+    if (streams.isEmpty())
+        return;
+
+    auto stream = streams[0];
+
+    if (stream < 0)
+        return;
+
+    auto supportedCaps = this->caps(this->d->m_device);
+
+    if (stream >= supportedCaps.length())
+        return;
+
+    QList<int> inputStreams {stream};
+
+    if (this->streams() == inputStreams)
+        return;
+
+    this->d->m_streams = inputStreams;
+    emit this->streamsChanged(inputStreams);
+}
+
+void CaptureDShow::setIoMethod(const QString &ioMethod)
+{
+    IoMethod ioMethodEnum = ioMethodToStr->key(ioMethod, IoMethodGrabSample);
+
+    if (this->d->m_ioMethod == ioMethodEnum)
+        return;
+
+    this->d->m_ioMethod = ioMethodEnum;
+    emit this->ioMethodChanged(ioMethod);
+}
+
+void CaptureDShow::setNBuffers(int nBuffers)
+{
+    Q_UNUSED(nBuffers)
+}
+
+void CaptureDShow::resetDevice()
+{
+    this->setDevice("");
+}
+
+void CaptureDShow::resetStreams()
+{
+    auto supportedCaps = this->caps(this->d->m_device);
+    QList<int> streams;
+
+    if (!supportedCaps.isEmpty())
+        streams << 0;
+
+    this->setStreams(streams);
+}
+
+void CaptureDShow::resetIoMethod()
+{
+    this->setIoMethod("any");
+}
+
+void CaptureDShow::resetNBuffers()
+{
+}
+
+void CaptureDShow::reset()
+{
+    this->resetStreams();
+    this->resetImageControls();
+    this->resetCameraControls();
+}
+
+void CaptureDShow::updateDevices()
+{
+    this->d->updateDevices();
 }
 
 CaptureDShowPrivate::CaptureDShowPrivate(CaptureDShow *self):
@@ -1455,6 +1917,7 @@ void CaptureDShowPrivate::frameReceived(qreal time, QByteArray buffer)
 
     this->m_mutex.lockForWrite();
     this->m_curBuffer = buffer;
+    this->m_curDataLength = -1;
     this->m_waitCondition.wakeAll();
     this->m_mutex.unlock();
 }
@@ -1478,6 +1941,10 @@ void CaptureDShowPrivate::sampleReceived(qreal time, IMediaSample *sample)
         this->m_curBuffer = QByteArray(reinterpret_cast<char *>(data),
                                        int(sampleSize));
 
+        // GetSize() is the capacity of the buffer, not the size of the frame.
+        // Compressed frames (MJPEG) have a variable size.
+        this->m_curDataLength = int(sample->GetActualDataLength());
+
         if (this->m_curMediaType) {
             this->freeMediaType(*this->m_curMediaType);
             this->m_curMediaType = nullptr;
@@ -1496,7 +1963,8 @@ void CaptureDShowPrivate::sampleReceived(qreal time, IMediaSample *sample)
 }
 
 AkPacket CaptureDShowPrivate::processFrame(const AM_MEDIA_TYPE *mediaType,
-                                           const QByteArray &buffer) const
+                                           const QByteArray &buffer,
+                                           int dataLength) const
 {
     bool isRaw = false;
     size_t srcLineSize = 0;
@@ -1514,6 +1982,7 @@ AkPacket CaptureDShowPrivate::processFrame(const AM_MEDIA_TYPE *mediaType,
     if (isRaw) {
         AkVideoPacket packet(caps);
         auto iData = buffer.constData();
+        auto height = packet.caps().height();
 
         for (int plane = 0; plane < packet.planes(); ++plane) {
             auto iLineSize = packet.planes() > 1?
@@ -1524,22 +1993,26 @@ AkPacket CaptureDShowPrivate::processFrame(const AM_MEDIA_TYPE *mediaType,
             auto heightDiv = packet.heightDiv(plane);
 
             if (mirror) {
-                for (int y = 0; y < packet.caps().height(); ++y) {
+                for (int y = 0; y < height; ++y) {
                     int ys = y >> heightDiv;
-                    memcpy(packet.line(plane, packet.caps().height() - y - 1),
+                    memcpy(packet.line(plane, height - y - 1),
                            iData + ys * iLineSize,
                            lineSize);
                 }
             } else {
-                for (int y = 0; y < packet.caps().height(); ++y) {
-                    int ys = y >> heightDiv;
-                    memcpy(packet.line(plane, y),
-                           iData + ys * iLineSize,
-                           lineSize);
+                if (iLineSize == oLineSize && heightDiv == 0) {
+                    memcpy(packet.plane(plane), iData, oLineSize * height);
+                } else {
+                    for (int y = 0; y < height; ++y) {
+                        int ys = y >> heightDiv;
+                        memcpy(packet.line(plane, y),
+                               iData + ys * iLineSize,
+                               lineSize);
+                    }
                 }
             }
 
-            iData += (iLineSize * packet.caps().height()) >> heightDiv;
+            iData += (iLineSize * height) >> heightDiv;
         }
 
         packet.setPts(pts);
@@ -1551,8 +2024,13 @@ AkPacket CaptureDShowPrivate::processFrame(const AM_MEDIA_TYPE *mediaType,
         return packet;
     }
 
-    AkCompressedVideoPacket packet(caps, buffer.size());
-    memcpy(packet.data(), buffer.constData(), buffer.size());
+    // Use only the real data of the frame, not the whole sample buffer, or the
+    // decoder will receive the garbage left by previous (bigger) frames.
+    int dataSize = dataLength > 0 && dataLength <= buffer.size()?
+                       dataLength:
+                       int(buffer.size());
+    AkCompressedVideoPacket packet(caps, dataSize);
+    memcpy(packet.data(), buffer.constData(), dataSize);
     packet.setPts(pts);
     packet.setDuration(1);
     packet.setTimeBase(this->m_timeBase);
@@ -1602,7 +2080,8 @@ void CaptureDShowPrivate::updateDevices()
              * so prevent loading them to reduce the failure vector.
              */
 
-            if (devicePath.startsWith("@device:sw:" + videoInputDeviceCID + "\\")) {
+            if (this->m_filterOutSWCameras
+                && devicePath.startsWith("@device:sw:" + videoInputDeviceCID + "\\")) {
                 moniker->Release();
 
                 continue;
@@ -1667,432 +2146,6 @@ void CaptureDShowPrivate::updateDevices()
         this->m_devices = devices;
         emit self->webcamsChanged(this->m_devices);
     }
-}
-
-bool CaptureDShow::init()
-{
-    this->d->m_localImageControls.clear();
-    this->d->m_localCameraControls.clear();
-
-    qDebug() << "Creating FilterGraph";
-    auto hr = CoCreateInstance(CLSID_FilterGraph,
-                               nullptr,
-                               CLSCTX_INPROC_SERVER,
-                               IID_IGraphBuilder,
-                               reinterpret_cast<void **>(&this->d->m_graph));
-
-    if (FAILED(hr)) {
-        qCritical() << "Error creating FilterGraph instance:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Creating camera filter";
-    this->d->m_webcamFilter = this->d->findFilter(this->d->m_device);
-
-    if (!this->d->m_webcamFilter) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        qCritical() << "Error creating camera filter.";
-
-        return false;
-    }
-
-    qDebug() << "Adding camera filter to the graph";
-    hr = this->d->m_graph->AddFilter(this->d->m_webcamFilter.data(),
-                                     SOURCE_FILTER_NAME);
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error adding camera filter to the graph:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Creating SampleGrabber instance.";
-    IBaseFilter *grabberFilter = nullptr;
-    hr = CoCreateInstance(CLSID_SampleGrabber,
-                          nullptr,
-                          CLSCTX_INPROC_SERVER,
-                          IID_IBaseFilter,
-                          reinterpret_cast<void **>(&grabberFilter));
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error creating SampleGrabber instance:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Adding sample grabber to the graph.";
-    hr = this->d->m_graph->AddFilter(grabberFilter, L"Grabber");
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error adding sample grabber to the graph:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Querying SampleGrabber interface.";
-    ISampleGrabber *grabberPtr = nullptr;
-    hr = grabberFilter->QueryInterface(IID_ISampleGrabber,
-                                       reinterpret_cast<void **>(&grabberPtr));
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error querying SampleGrabber interface:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Setting sample grabber to one shot.";
-    hr = grabberPtr->SetOneShot(FALSE);
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error setting sample grabber to one shot:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Setting sample grabber to sampling mode.";
-    hr = grabberPtr->SetBufferSamples(TRUE);
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error setting sample grabber to sampling mode:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    if (this->d->m_ioMethod != IoMethodDirectRead) {
-        int type = this->d->m_ioMethod == IoMethodGrabSample? 0: 1;
-        hr = grabberPtr->SetCallback(&this->d->m_frameGrabber, type);
-    }
-
-    this->d->m_grabber =
-            SampleGrabberPtr(grabberPtr, [] (ISampleGrabber *sampleGrabber) {
-        sampleGrabber->Release();
-    });
-
-    qDebug() << "Connecting filters.";
-
-    if (!this->d->connectFilters(this->d->m_graph,
-                                 this->d->m_webcamFilter.data(),
-                                 grabberFilter)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error connecting filters.";
-
-        return false;
-    }
-
-    qDebug() << "Creating NullRenderer instance.";
-    IBaseFilter *nullFilter = nullptr;
-    hr = CoCreateInstance(CLSID_NullRenderer,
-                          nullptr,
-                          CLSCTX_INPROC_SERVER,
-                          IID_IBaseFilter,
-                          reinterpret_cast<void **>(&nullFilter));
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error creating NullRenderer instance:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Adding null filter to the graph.";
-    hr = this->d->m_graph->AddFilter(nullFilter, L"NullFilter");
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error adding null filter to the graph:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Connecting null filter.";
-
-    if (!this->d->connectFilters(this->d->m_graph,
-                                 grabberFilter,
-                                 nullFilter)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error connecting null filter.";
-
-        return false;
-    }
-
-    qDebug() << "Reading camera streams.";
-    auto streams = this->streams();
-
-    if (streams.isEmpty()) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Camera streams are empty.";
-
-        return false;
-    }
-
-    qDebug() << "Reading media types.";
-    auto mediaTypes = this->d->listMediaTypes(this->d->m_webcamFilter.data());
-
-    if (mediaTypes.isEmpty()) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Can't get camera media types.";
-
-        return false;
-    }
-
-    qDebug() << "Setting grabber media type.";
-    MediaTypePtr mediaType = streams[0] < mediaTypes.size()?
-                                mediaTypes[streams[0]]:
-                                mediaTypes.first();
-    hr = grabberPtr->SetMediaType(mediaType.data());
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error setting grabber media type:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    qDebug() << "Setting the media type for the camera filter pins.";
-    auto pins = this->d->enumPins(this->d->m_webcamFilter.data(),
-                                  PINDIR_OUTPUT);
-
-    for (const PinPtr &pin: pins) {
-        IAMStreamConfig *pStreamConfig = nullptr;
-        auto hr =
-                pin->QueryInterface(IID_IAMStreamConfig,
-                                    reinterpret_cast<void **>(&pStreamConfig));
-
-        if (SUCCEEDED(hr))
-            pStreamConfig->SetFormat(mediaType.data());
-
-        if (pStreamConfig)
-            pStreamConfig->Release();
-    }
-
-    qDebug() << "Querying MediaControl interface.";
-    IMediaControl *control = nullptr;
-    hr = this->d->m_graph->QueryInterface(IID_IMediaControl,
-                                          reinterpret_cast<void **>(&control));
-
-    if (FAILED(hr)) {
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Error querying MediaControl interface:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    this->d->m_id = Ak::id();
-    auto caps = this->d->capsFromMediaType(mediaType);
-
-    switch (caps.type()) {
-    case AkCaps::CapsVideo: {
-        AkVideoCaps videoCaps(caps);
-        this->d->m_timeBase = videoCaps.fps().invert();
-
-        break;
-    }
-    case AkCaps::CapsVideoCompressed: {
-        AkCompressedVideoCaps videoCaps(caps);
-        this->d->m_timeBase = videoCaps.rawCaps().fps().invert();
-
-        break;
-    }
-    default:
-        break;
-    }
-
-    if (this->d->m_curMediaType) {
-        this->d->freeMediaType(*this->d->m_curMediaType);
-        this->d->m_curMediaType = nullptr;
-    }
-
-    qDebug() << "Running the graph.";
-    hr = control->Run();
-
-    if (FAILED(hr)) {
-        control->Release();
-        this->d->m_graph->Release();
-        this->d->m_graph = nullptr;
-        this->d->m_webcamFilter.clear();
-        qCritical() << "Failed to run the graph:"
-                    << this->d->stringFromHResult(hr);
-
-        return false;
-    }
-
-    control->Release();
-
-    qDebug() << "Starting camera capture.";
-
-    return true;
-}
-
-void CaptureDShow::uninit()
-{
-    IMediaControl *control = nullptr;
-
-    if (SUCCEEDED(this->d->m_graph->QueryInterface(IID_IMediaControl,
-                                                   reinterpret_cast<void **>(&control)))) {
-        control->Stop();
-        control->Release();
-    }
-
-    this->d->m_grabber.clear();
-    this->d->m_graph->Release();
-    this->d->m_graph = nullptr;
-    this->d->m_webcamFilter.clear();
-}
-
-void CaptureDShow::setDevice(const QString &device)
-{
-    if (this->d->m_device == device)
-        return;
-
-    this->d->m_device = device;
-
-    if (device.isEmpty()) {
-        this->d->m_controlsMutex.lockForWrite();
-        this->d->m_globalImageControls.clear();
-        this->d->m_globalCameraControls.clear();
-        this->d->m_controlsMutex.unlock();
-    } else {
-        this->d->m_controlsMutex.lockForWrite();
-        auto camera = this->d->findFilterP(device);
-
-        if (camera) {
-            this->d->m_globalImageControls = this->d->imageControls(camera);
-            this->d->m_globalCameraControls =
-                    this->d->cameraControls(camera)
-                    + UvcExtendedControls::controls(camera);
-            camera->Release();
-        }
-
-        this->d->m_controlsMutex.unlock();
-    }
-
-    this->d->m_controlsMutex.lockForRead();
-    auto imageStatus = this->d->controlStatus(this->d->m_globalImageControls);
-    auto cameraStatus = this->d->controlStatus(this->d->m_globalCameraControls);
-    this->d->m_controlsMutex.unlock();
-
-    emit this->deviceChanged(device);
-    emit this->imageControlsChanged(imageStatus);
-    emit this->cameraControlsChanged(cameraStatus);
-}
-
-void CaptureDShow::setStreams(const QList<int> &streams)
-{
-    if (streams.isEmpty())
-        return;
-
-    auto stream = streams[0];
-
-    if (stream < 0)
-        return;
-
-    auto supportedCaps = this->caps(this->d->m_device);
-
-    if (stream >= supportedCaps.length())
-        return;
-
-    QList<int> inputStreams {stream};
-
-    if (this->streams() == inputStreams)
-        return;
-
-    this->d->m_streams = inputStreams;
-    emit this->streamsChanged(inputStreams);
-}
-
-void CaptureDShow::setIoMethod(const QString &ioMethod)
-{
-    IoMethod ioMethodEnum = ioMethodToStr->key(ioMethod, IoMethodGrabSample);
-
-    if (this->d->m_ioMethod == ioMethodEnum)
-        return;
-
-    this->d->m_ioMethod = ioMethodEnum;
-    emit this->ioMethodChanged(ioMethod);
-}
-
-void CaptureDShow::setNBuffers(int nBuffers)
-{
-    Q_UNUSED(nBuffers)
-}
-
-void CaptureDShow::resetDevice()
-{
-    this->setDevice("");
-}
-
-void CaptureDShow::resetStreams()
-{
-    auto supportedCaps = this->caps(this->d->m_device);
-    QList<int> streams;
-
-    if (!supportedCaps.isEmpty())
-        streams << 0;
-
-    this->setStreams(streams);
-}
-
-void CaptureDShow::resetIoMethod()
-{
-    this->setIoMethod("any");
-}
-
-void CaptureDShow::resetNBuffers()
-{
-}
-
-void CaptureDShow::reset()
-{
-    this->resetStreams();
-    this->resetImageControls();
-    this->resetCameraControls();
 }
 
 #include "moc_capturedshow.cpp"

@@ -4,8 +4,8 @@
         {
             "name": "Gamma",
             "description": "Gamma",
-            "id": "VideoFilter/Gamma",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Gamma",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

@@ -20,11 +20,12 @@
 #ifndef ASPECTRATIOELEMENT_H
 #define ASPECTRATIOELEMENT_H
 
-#include <iak/akelement.h>
+#include <qrgb.h>
+#include <iak/akvideoeffect.h>
 
 class AspectRatioElementPrivate;
 
-class AspectRatioElement: public AkElement
+class AspectRatioElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(int width
@@ -37,6 +38,11 @@ class AspectRatioElement: public AkElement
                WRITE setHeight
                RESET resetHeight
                NOTIFY heightChanged)
+    Q_PROPERTY(QRgb backgroundColor
+               READ backgroundColor
+               WRITE setBackgroundColor
+               RESET resetBackgroundColor
+               NOTIFY backgroundColorChanged)
 
     public:
         AspectRatioElement();
@@ -44,6 +50,15 @@ class AspectRatioElement: public AkElement
 
         Q_INVOKABLE int width() const;
         Q_INVOKABLE int height() const;
+        Q_INVOKABLE QRgb backgroundColor() const;
+
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         AspectRatioElementPrivate *d;
@@ -52,17 +67,20 @@ class AspectRatioElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void widthChanged(int width);
         void heightChanged(int height);
+        void backgroundColorChanged(QRgb color);
 
     public slots:
         void setWidth(int width);
         void setHeight(int height);
+        void setBackgroundColor(QRgb color);
         void resetWidth();
         void resetHeight();
+        void resetBackgroundColor();
+        void reset() override;
 };
 
 #endif // ASPECTRATIOELEMENT_H

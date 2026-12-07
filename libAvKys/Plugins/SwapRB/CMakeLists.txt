@@ -29,6 +29,7 @@ set(CMAKE_AUTORCC ON)
 
 set(QT_COMPONENTS
     Gui
+    OpenGL
     Qml)
 find_package(QT NAMES Qt${QT_VERSION_MAJOR} COMPONENTS
              ${QT_COMPONENTS}
@@ -44,6 +45,7 @@ target_sources(SwapRB PRIVATE
                src/swaprbelement.h
                src/swaprb.cpp
                src/swaprbelement.cpp
+               SwapRB.qrc
                pspec.json)
 
 set_target_properties(SwapRB PROPERTIES

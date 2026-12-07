@@ -20,6 +20,8 @@
 
 set -e
 
+export IGNORE_OSVERSION=yes
+
 pkg update -f
 pkg install -y \
     alsa-lib \
@@ -27,7 +29,6 @@ pkg install -y \
     cmake \
     ffmpeg \
     git \
-    libuvc \
     libXext \
     libXfixes \
     ninja \

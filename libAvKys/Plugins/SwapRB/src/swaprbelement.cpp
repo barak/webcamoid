@@ -17,22 +17,22 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <qrgb.h>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 
 #include "swaprbelement.h"
 
 class SwapRBElementPrivate
 {
     public:
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
 };
 
-SwapRBElement::SwapRBElement(): AkElement()
+SwapRBElement::SwapRBElement(): AkVideoEffect()
 {
     this->d = new SwapRBElementPrivate;
 }
@@ -42,36 +42,106 @@ SwapRBElement::~SwapRBElement()
     delete this->d;
 }
 
-AkPacket SwapRBElement::iVideoStream(const AkVideoPacket &packet)
+bool SwapRBElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
 {
-    if (!packet)
-        return {};
+    this->d->m_shader = new QOpenGLShaderProgram;
 
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/SwapRB/share/shaders/swaprb.vert"))
+        return false;
 
-    if (!src)
-        return {};
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/SwapRB/share/shaders/swaprb.frag"))
+        return false;
 
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
+    if (!this->d->m_shader->link())
+        return false;
 
-    for (int y = 0; y < src.caps().height(); ++y) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto dstLine = reinterpret_cast<QRgb *>(dst.line(0, y));
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
 
-        for (int x = 0; x < src.caps().width(); ++x)
-            dstLine[x] = qRgba(qBlue(srcLine[x]),
-                               qGreen(srcLine[x]),
-                               qRed(srcLine[x]),
-                               qAlpha(srcLine[x]));
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void SwapRBElement::process(QOpenGLFramebufferObject *inputFbo,
+                            QOpenGLFramebufferObject *&outputFbo,
+                            qint64 streamId,
+                            qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo
+        || outputFbo->width() != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
     }
 
-    if (dst)
-        emit this->oStream(dst);
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
 
-    return dst;
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void SwapRBElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
+void SwapRBElement::reset()
+{
+
 }
 
 #include "moc_swaprbelement.cpp"

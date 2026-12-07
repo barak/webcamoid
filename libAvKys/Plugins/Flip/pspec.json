@@ -4,8 +4,8 @@
         {
             "name": "Flip",
             "description": "Flip",
-            "id": "VideoFilter/Flip",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Flip",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

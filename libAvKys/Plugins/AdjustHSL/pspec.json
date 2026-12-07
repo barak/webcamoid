@@ -4,8 +4,8 @@
         {
             "name": "AdjustHSL",
             "description": "Adjust HSL",
-            "id": "VideoFilter/AdjustHSL",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/AdjustHSL",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

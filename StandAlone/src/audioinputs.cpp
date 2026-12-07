@@ -22,22 +22,40 @@
 #include <QSettings>
 #include <QQmlContext>
 #include <QQmlApplicationEngine>
+#include <QThread>
+#include <QThreadPool>
+#include <QFuture>
+#include <QElapsedTimer>
+#include <QtConcurrent>
+#include <atomic>
+#include <memory>
 #include <ak.h>
 #include <akaudiopacket.h>
 #include <akcaps.h>
+#include <akfrac.h>
 #include <akpacket.h>
 #include <akpluginmanager.h>
 #include <iak/akelement.h>
 
 #include "audioinputs.h"
 #include "akaudiomixer.h"
+#include "akclock.h"
 
-// Represents one active source slot in the mixer.
+// Represents one captured audio input. It can be an active input (mixed) or it
+// can be captured only for the effects of the video sources (monitored), or
+// both, using just one capture element.
 struct AudioSource
 {
     QString      device;
     qreal        volume {1.0};
+    bool         mixed {true};
+    bool         monitored {false};
     AkElementPtr element;
+
+    // The capture element works at full volume, the volume of the input is
+    // applied to the audio that goes to the mixer. It is read from the
+    // capture thread.
+    std::shared_ptr<std::atomic<qreal>> gain {std::make_shared<std::atomic<qreal>>(1.0)};
 };
 
 // Video sources registered via addInput().
@@ -47,6 +65,13 @@ struct VideoSource
     QString description;
     qreal   volume {1.0};
     qint64  streamId {-1};
+};
+
+// Per-device state used to throttle the VU-meter signal.
+struct VuState
+{
+    QElapsedTimer timer;
+    qreal peak {0.0};
 };
 
 class AudioInputsPrivate
@@ -59,6 +84,8 @@ class AudioInputsPrivate
         QVector<AudioSource> m_audioSources;
         QVector<VideoSource> m_videoSources;
 
+        QMap<qint64, int> m_streamToSlot;
+
         AkAudioMixer m_mixer;
         QMutex m_mutex;
         AkElement::ElementState m_inputState  {AkElement::ElementStateNull};
@@ -69,21 +96,35 @@ class AudioInputsPrivate
                                   AkAudioCaps::Layout_stereo,
                                   false,
                                   44100};
-        int m_latency {25};
+                                  int m_latency {25};
+
+        QMap<QString, VuState> m_vu;
+        QMutex m_vuMutex;
+
+        // Devices requested by setMonitoredInputs().
+        QStringList m_monitoredRequest;
+
+        QThreadPool m_pushThreadPool;
+        QFuture<void> m_pushLoopResult;
+        bool m_pushRun {false};
 
         explicit AudioInputsPrivate(AudioInputs *self);
 
+        void notifyLevel(const QString &device, qreal level);
         void rebuildMixer();
+        bool applyMonitored(const QStringList &available);
         void loadProperties();
         void saveProperties();
         AkAudioCaps closestCaps(const QString &device) const;
+        void startPushLoop();
+        void stopPushLoop();
+        void pushLoop();
 };
 
 AudioInputs::AudioInputs(QQmlApplicationEngine *engine, QObject *parent):
     QObject(parent)
 {
     this->d = new AudioInputsPrivate(this);
-
     this->setQmlEngine(engine);
 
     // Seed the available inputs list from the AudioDevice element.
@@ -92,13 +133,6 @@ AudioInputs::AudioInputs(QQmlApplicationEngine *engine, QObject *parent):
                          SIGNAL(inputsChanged(QStringList)),
                          this,
                          SLOT(privInputsChanged(QStringList)));
-
-    // Connect mixer output to our oStream.
-    QObject::connect(&this->d->m_mixer,
-                     &AkAudioMixer::oStream,
-                     this,
-                     &AudioInputs::sendPacket,
-                     Qt::DirectConnection);
 
     this->d->loadProperties();
 }
@@ -115,7 +149,8 @@ QStringList AudioInputs::activeInputs() const
     QStringList activeInputs;
 
     for (auto &src: this->d->m_audioSources)
-        activeInputs << src.device;
+        if (src.mixed)
+            activeInputs << src.device;
 
     for (auto &src: this->d->m_videoSources)
         activeInputs << src.media;
@@ -188,12 +223,10 @@ bool AudioInputs::setVolume(const QString &device, qreal volume)
     for (auto &src: this->d->m_audioSources) {
         if (src.device == device) {
             src.volume = volume;
+            *src.gain = volume;
 
-            if (src.element)
-                QMetaObject::invokeMethod(src.element.data(), "setVolume",
-                                          Q_ARG(qreal, volume));
-
-            this->d->saveProperties();
+            if (src.mixed)
+                this->d->saveProperties();
 
             return true;
         }
@@ -265,10 +298,20 @@ bool AudioInputs::addInput(const QString &device)
     if (device.isEmpty())
         return false;
 
-    // Prevent duplicates.
+    // Prevent duplicates. An input that is only captured for the effects of the
+    // video sources joins the mix using the same capture element.
     for (auto &src: this->d->m_audioSources)
-        if (src.device == device)
-            return false;
+        if (src.device == device) {
+            if (src.mixed)
+                return false;
+
+            src.mixed = true;
+            this->d->rebuildMixer();
+            this->d->saveProperties();
+            emit this->activeInputsChanged(this->activeInputs());
+
+            return true;
+        }
 
     // Only allow devices that are in the available inputs list.
     QStringList audioInputs;
@@ -298,7 +341,7 @@ qint64 AudioInputs::addInput(const QString &device, const QString &description)
         return -1;
 
     for (auto &src: this->d->m_audioSources)
-        if (src.device == device)
+        if (src.device == device && src.mixed)
             return -1;
 
     // Update caps/description if already registered.
@@ -324,8 +367,15 @@ qint64 AudioInputs::addInput(const QString &device, const QString &description)
 bool AudioInputs::removeInput(const QString &device)
 {
     for (int i = 0; i < this->d->m_audioSources.size(); ++i) {
-        if (this->d->m_audioSources[i].device == device) {
-            this->d->m_audioSources.removeAt(i);
+        if (this->d->m_audioSources[i].device == device
+            && this->d->m_audioSources[i].mixed) {
+            // If a video source still needs the audio of the input, it stays
+            // captured, but it leaves the mix.
+            if (this->d->m_audioSources[i].monitored)
+                this->d->m_audioSources[i].mixed = false;
+            else
+                this->d->m_audioSources.removeAt(i);
+
             this->d->rebuildMixer();
             this->d->saveProperties();
 
@@ -425,8 +475,10 @@ void AudioInputs::setOutputState(AkElement::ElementState state)
         // Start mixer output.
         if (this->d->m_mixer.inputs() > 0) {
             qDebug() << "Mixer output caps" << this->d->m_deviceCaps;
+            this->d->m_mixer.setLatency(4 * this->d->m_latency);
             this->d->m_mixer.setOutputCaps(this->d->m_deviceCaps);
-            this->d->m_mixer.setState(AkElement::ElementStatePlaying);
+            this->d->m_mixer.allocate();
+            this->d->startPushLoop();
         }
 
         this->d->m_outputState = AkElement::ElementStatePlaying;
@@ -446,7 +498,8 @@ void AudioInputs::setOutputState(AkElement::ElementState state)
             return;
 
         // Stop mixer output.
-        this->d->m_mixer.setState(AkElement::ElementStateNull);
+        this->d->stopPushLoop();
+        this->d->m_mixer.deallocate();
         this->d->m_outputState = AkElement::ElementStateNull;
         emit this->outputStateChanged(this->d->m_outputState);
 
@@ -460,16 +513,19 @@ void AudioInputs::setLatency(int latency)
         return;
 
     this->d->m_latency = latency;
+    this->d->saveProperties();
     emit this->latencyChanged(latency);
 }
 
 void AudioInputs::resetActiveInputs()
 {
-    for (int i = 0; i < this->d->m_audioSources.size(); ++i)
-        this->d->m_audioSources.removeAt(i);
+    for (int i = this->d->m_audioSources.size() - 1; i >= 0; --i)
+        if (this->d->m_audioSources[i].monitored)
+            this->d->m_audioSources[i].mixed = false;
+        else
+            this->d->m_audioSources.removeAt(i);
 
-    for (int i = 0; i < this->d->m_videoSources.size(); ++i)
-        this->d->m_videoSources.removeAt(i);
+    this->d->m_videoSources.clear();
 
     this->d->rebuildMixer();
     this->d->saveProperties();
@@ -492,6 +548,17 @@ void AudioInputs::resetLatency()
     this->setLatency(25);
 }
 
+void AudioInputs::setMonitoredInputs(const QStringList &devices)
+{
+    if (this->d->m_monitoredRequest == devices)
+        return;
+
+    this->d->m_monitoredRequest = devices;
+
+    if (this->d->applyMonitored(this->inputs()))
+        this->d->rebuildMixer();
+}
+
 void AudioInputs::updateDevices()
 {
     if (this->d->m_audioInput)
@@ -505,23 +572,34 @@ AkPacket AudioInputs::iStream(const AkPacket &packet)
     if (packet.caps().type() != AkCaps::CapsAudio)
         return {};
 
-    AkAudioPacket pkt;
+    qint64 streamId = packet.id();
+    int slotIndex = -1;
+    qreal volume = 1.0;
+    QString media;
 
     {
         QMutexLocker locker(&this->d->m_mutex);
 
-        if (this->d->m_videoSources.isEmpty())
+        slotIndex = this->d->m_streamToSlot.value(streamId, -1);
+
+        if (slotIndex < 0)
             return {};
 
-        auto volume = this->d->m_videoSources.first().volume;
-        pkt = AkAudioPacket(packet).adjustVolume(volume);
-        pkt.setId(this->d->m_audioSources.size());
+        // Find the VideoSource to get its volume and media name.
+        for (auto &vs: this->d->m_videoSources)
+            if (vs.streamId == streamId) {
+                volume = vs.volume;
+                media = vs.media;
+
+                break;
+            }
     }
 
-    this->d->m_mixer.iStream(pkt);
+    AkAudioPacket pkt = AkAudioPacket(packet).adjustVolume(volume);
+    pkt.setId(slotIndex);
+    this->d->m_mixer.write(pkt);
 
-    if (this->d->m_inputState == AkElement::ElementStatePlaying)
-        emit this->vumeter(this->d->m_videoSources.first().media, pkt.volume());
+    this->d->notifyLevel(media, pkt.volume());
 
     return {};
 }
@@ -537,30 +615,32 @@ void AudioInputs::setQmlEngine(QQmlApplicationEngine *engine)
         engine->rootContext()->setContextProperty("audioInputs", this);
 }
 
-void AudioInputs::sendPacket(const AkPacket &packet)
-{
-    auto pkt = packet;
-    pkt.setIndex(1);
-    emit this->oStream(pkt);
-}
-
 void AudioInputs::privInputsChanged(const QStringList &inputs)
 {
     emit this->inputsChanged(inputs);
 
-    // Remove any active source that is no longer available.
-    bool changed = false;
+    // Remove any source that is no longer available.
+    bool activeChanged = false;
+    bool rebuild = false;
 
     for (int i = this->d->m_audioSources.size() - 1; i >= 0; --i)
         if (!inputs.contains(this->d->m_audioSources[i].device)) {
+            if (this->d->m_audioSources[i].mixed)
+                activeChanged = true;
+
             this->d->m_audioSources.removeAt(i);
-            changed = true;
+            rebuild = true;
         }
 
-    if (changed) {
+    // Capture the requested inputs that became available.
+    if (this->d->applyMonitored(inputs))
+        rebuild = true;
+
+    if (rebuild)
         this->d->rebuildMixer();
+
+    if (activeChanged)
         emit this->activeInputsChanged(this->activeInputs());
-    }
 }
 
 AudioInputsPrivate::AudioInputsPrivate(AudioInputs *self):
@@ -568,8 +648,155 @@ AudioInputsPrivate::AudioInputsPrivate(AudioInputs *self):
 {
 }
 
-// Rebuild mixer slots from m_activeSources and restart according to the
-// current inputState / outputState.
+// Emits the VU-meter level at most ~30 times per second per device, keeping
+// the peak seen since the last emission.
+void AudioInputsPrivate::notifyLevel(const QString &device, qreal level)
+{
+    if (this->m_inputState != AkElement::ElementStatePlaying)
+        return;
+
+    qreal peak = 0.0;
+
+    {
+        QMutexLocker locker(&this->m_vuMutex);
+        auto &st = this->m_vu[device];
+
+        if (!st.timer.isValid())
+            st.timer.start();
+
+        if (level > st.peak)
+            st.peak = level;
+
+        if (st.timer.elapsed() < 33)
+            return;
+
+        peak = st.peak;
+        st.peak = 0.0;
+        st.timer.restart();
+    }
+
+    emit this->self->vumeter(device, peak);
+}
+
+void AudioInputsPrivate::startPushLoop()
+{
+    if (this->m_pushRun)
+        return;
+
+    this->m_pushRun = true;
+    this->m_pushLoopResult =
+            QtConcurrent::run(&this->m_pushThreadPool,
+                              &AudioInputsPrivate::pushLoop,
+                              this);
+}
+
+void AudioInputsPrivate::stopPushLoop()
+{
+    if (!this->m_pushRun)
+        return;
+
+    this->m_pushRun = false;
+    this->m_pushLoopResult.waitForFinished();
+}
+
+void AudioInputsPrivate::pushLoop()
+{
+    auto caps = this->m_deviceCaps;
+    int rate = caps.rate() > 0? caps.rate(): 44100;
+    int nSamples = this->m_latency * rate / 1000;
+
+    if (nSamples < 1)
+        nSamples = 1;
+
+    /* The loop is paced with the shared clock, the same used by the video
+     * compositor to timestamp its frames, so the blocks are produced at the
+     * same time that their pts say.
+     */
+    qint64 startNs = -1;
+    qint64 totalSamples = 0;
+
+    while (this->m_pushRun) {
+        if (startNs >= 0) {
+            auto targetNs = startNs + AkClock::unitsToNsecs(totalSamples, rate);
+            auto sleepUs = (targetNs - AkClock::nsecs()) / 1000;
+
+            if (sleepUs > 0)
+                QThread::usleep(ulong(sleepUs));
+        }
+
+        if (!this->m_pushRun)
+            break;
+
+        auto packet = this->m_mixer.read(size_t(nSamples));
+
+        if (startNs < 0) {
+            /* The mixer anchors its timeline to the shared clock in the
+             * first block, use the same origin for the pacing.
+             */
+            startNs = packet?
+                          AkClock::unitsToNsecs(packet.pts(),
+                                                packet.timeBase().den()):
+                          AkClock::nsecs();
+            totalSamples = 0;
+        }
+
+        totalSamples += nSamples;
+
+        if (packet) {
+            AkPacket pkt = packet;
+            pkt.setIndex(1);
+            emit this->self->oStream(pkt);
+        }
+    }
+}
+
+// Syncs the entries that capture audio only for the effects of the video
+// sources with the requested devices. Returns true if the capture elements must
+// be rebuilt, that is, if an entry was added or removed.
+bool AudioInputsPrivate::applyMonitored(const QStringList &available)
+{
+    bool rebuild = false;
+
+    for (int i = this->m_audioSources.size() - 1; i >= 0; --i) {
+        auto &src = this->m_audioSources[i];
+        src.monitored = this->m_monitoredRequest.contains(src.device);
+
+        if (!src.mixed && !src.monitored) {
+            this->m_audioSources.removeAt(i);
+            rebuild = true;
+        }
+    }
+
+    for (auto &device: this->m_monitoredRequest) {
+        if (!available.contains(device))
+            continue;
+
+        bool exists = false;
+
+        for (auto &src: this->m_audioSources)
+            if (src.device == device) {
+                exists = true;
+
+                break;
+            }
+
+        if (exists)
+            continue;
+
+        AudioSource src;
+        src.device = device;
+        src.mixed = false;
+        src.monitored = true;
+        this->m_audioSources << src;
+        rebuild = true;
+    }
+
+    return rebuild;
+}
+
+// Rebuild the capture elements and the mixer slots from m_audioSources and
+// m_videoSources, and restart according to the current inputState /
+// outputState.
 void AudioInputsPrivate::rebuildMixer()
 {
     QMutexLocker locker(&this->m_mutex);
@@ -579,9 +806,21 @@ void AudioInputsPrivate::rebuildMixer()
         if (src.element)
             src.element->setState(AkElement::ElementStateNull);
 
-    this->m_mixer.setState(AkElement::ElementStateNull);
-    this->m_mixer.setInputs(this->m_audioSources.size()
-                            + this->m_videoSources.size());
+    bool wasPushing = this->m_pushRun;
+    this->stopPushLoop();
+    this->m_mixer.deallocate();
+
+    // Only the mixed inputs take a slot in the mixer.
+    int mixedSources = 0;
+
+    for (auto &src: this->m_audioSources)
+        if (src.mixed)
+            mixedSources++;
+
+    this->m_mixer.setInputs(mixedSources + this->m_videoSources.size());
+
+    // Rebuild streamId -> slotIndex mapping for video sources.
+    this->m_streamToSlot.clear();
     int streamIndex = 0;
 
     // Reconnect each element to its mixer slot.
@@ -589,36 +828,54 @@ void AudioInputsPrivate::rebuildMixer()
         src.element =
                 akPluginManager->create<AkElement>("AudioSource/AudioDevice");
 
+        // Slot of the mixer, -1 if the input is only captured for the effects
+        // of the video sources.
+        int slot = src.mixed? streamIndex++: -1;
+
         if (src.element) {
             src.element->setProperty("device", src.device);
-            QMetaObject::invokeMethod(src.element.data(), "setVolume",
-                                      Q_ARG(qreal, src.volume));
 
             auto device = src.device;
+            auto gain = src.gain;
             QObject::connect(src.element.data(),
                              &AkElement::oStream,
                              this->self,
-                             [this, streamIndex, device](const AkPacket &pkt) {
-                                 auto p = pkt;
-                                 p.setId(streamIndex);
-                                 this->m_mixer.iStream(p);
+                             [this, slot, device, gain](const AkPacket &pkt) {
+                                 // The volume of the input only affects the
+                                 // audio that goes to the mixer.
+                                 if (slot >= 0) {
+                                     AkAudioPacket mixPacket(pkt);
+                                     auto volume = gain->load();
 
-                                 if (this->m_inputState == AkElement::ElementStatePlaying)
-                                     emit this->self->vumeter(device, AkAudioPacket(pkt).volume());
+                                     if (!qFuzzyCompare(volume, 1.0))
+                                         mixPacket = mixPacket.adjustVolume(volume);
+
+                                     mixPacket.setId(slot);
+                                     this->m_mixer.write(mixPacket);
+
+                                     this->notifyLevel(device, mixPacket.volume());
+                                 }
+
+                                 // The effects of the video sources receive the
+                                 // audio as it is captured.
+                                 emit this->self->inputStream(device, pkt);
                              },
                              Qt::DirectConnection);
         }
-
-        streamIndex++;
     }
 
-    if (this->m_mixer.inputs() < 1)
-        return;
+    // Map video sources to their slots (after audio sources).
+    for (auto &vs: this->m_videoSources)
+        this->m_streamToSlot[vs.streamId] = streamIndex++;
 
     // Restore mixer output if it was running.
-    if (this->m_outputState == AkElement::ElementStatePlaying) {
+    if (this->m_mixer.inputs() > 0
+        && (this->m_outputState == AkElement::ElementStatePlaying
+            || wasPushing)) {
+        this->m_mixer.setLatency(4 * this->m_latency);
         this->m_mixer.setOutputCaps(this->m_deviceCaps);
-        this->m_mixer.setState(AkElement::ElementStatePlaying);
+        this->m_mixer.allocate();
+        this->startPushLoop();
     }
 
     // Restore hardware element capture if inputs were running.
@@ -659,6 +916,7 @@ void AudioInputsPrivate::loadProperties()
             AudioSource src;
             src.device = device;
             src.volume = volume;
+            *src.gain = volume;
             this->m_audioSources << src;
         }
     }
@@ -680,12 +938,19 @@ void AudioInputsPrivate::saveProperties()
     config.setValue("rate",   this->m_deviceCaps.rate());
     config.setValue("latency", this->m_latency);
 
-    config.beginWriteArray("audioSources", this->m_audioSources.size());
+    // The inputs captured only for the video sources are not saved.
+    QVector<AudioSource> mixedSources;
 
-    for (int i = 0; i < this->m_audioSources.size(); ++i) {
+    for (auto &src: this->m_audioSources)
+        if (src.mixed)
+            mixedSources << src;
+
+    config.beginWriteArray("audioSources", mixedSources.size());
+
+    for (int i = 0; i < mixedSources.size(); ++i) {
         config.setArrayIndex(i);
-        config.setValue("device", this->m_audioSources[i].device);
-        config.setValue("volume", this->m_audioSources[i].volume);
+        config.setValue("device", mixedSources[i].device);
+        config.setValue("volume", mixedSources[i].volume);
     }
 
     config.endArray();

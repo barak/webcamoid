@@ -20,11 +20,11 @@
 #ifndef CONTRASTELEMENT_H
 #define CONTRASTELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class ContrastElementPrivate;
 
-class ContrastElement: public AkElement
+class ContrastElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(int contrast
@@ -38,6 +38,13 @@ class ContrastElement: public AkElement
         ~ContrastElement();
 
         Q_INVOKABLE int contrast() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         ContrastElementPrivate *d;
@@ -46,7 +53,6 @@ class ContrastElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void contrastChanged(int contrast);
@@ -54,6 +60,7 @@ class ContrastElement: public AkElement
     public slots:
         void setContrast(int contrast);
         void resetContrast();
+        void reset() override;
 };
 
 #endif // CONTRASTELEMENT_H

@@ -20,6 +20,8 @@
 #include <QAbstractEventDispatcher>
 #include <QEventLoop>
 #include <QFuture>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QQueue>
 #include <QThread>
 #include <QThreadPool>
@@ -39,6 +41,8 @@ inline void waitLoop(const QFuture<T> &loop)
 
         if (eventDispatcher)
             eventDispatcher->processEvents(QEventLoop::AllEvents);
+
+        QThread::msleep(1);
     }
 }
 
@@ -58,6 +62,8 @@ class AbstractStreamPrivate
         QThreadPool m_threadPool;
         QMutex m_packetMutex;
         QMutex m_dataMutex;
+        QMutex m_pauseMutex;
+        QWaitCondition m_pauseCond;
         QWaitCondition m_packetQueueNotEmpty;
         QWaitCondition m_dataQueueNotEmpty;
         QWaitCondition m_dataQueueNotFull;
@@ -82,6 +88,8 @@ class AbstractStreamPrivate
         void packetLoop();
         void readPacket();
         void dataLoop();
+        void waitWhilePaused();
+        void wakePausedLoops();
         void readData();
         static void deletePacket(AVPacket *packet);
         static void deleteFrame(AVFrame *frame);
@@ -251,8 +259,14 @@ bool AbstractStream::hasAudioRef() const
 
 void AbstractStream::packetEnqueue(AVPacket *packet)
 {
-    if (!this->d->m_runPacketLoop)
+    if (!this->d->m_runPacketLoop) {
+        if (packet) {
+            av_packet_unref(packet);
+            av_packet_free(&packet);
+        }
+
         return;
+    }
 
     this->d->m_packetMutex.lock();
 
@@ -337,14 +351,16 @@ void AbstractStream::processData(AVSubtitle *subtitle)
 
 void AbstractStream::flush()
 {
-    this->d->m_dataMutex.lock();
-    this->d->m_packets.clear();
-    this->d->m_dataMutex.unlock();
+    {
+        QMutexLocker packetLocker(&this->d->m_packetMutex);
+        this->d->m_packets.clear();
+    }
 
-    this->d->m_dataMutex.lock();
-    this->d->m_frames.clear();
-    this->d->m_subtitles.clear();
-    this->d->m_dataMutex.unlock();
+    {
+        QMutexLocker dataLocker(&this->d->m_dataMutex);
+        this->d->m_frames.clear();
+        this->d->m_subtitles.clear();
+    }
 }
 
 bool AbstractStream::setState(AkElement::ElementState state)
@@ -385,9 +401,24 @@ bool AbstractStream::setState(AkElement::ElementState state)
         switch (state) {
         case AkElement::ElementStateNull: {
             this->d->m_runPacketLoop = false;
+            this->d->wakePausedLoops();
+
+            {
+                QMutexLocker locker(&this->d->m_packetMutex);
+                this->d->m_packetQueueNotEmpty.wakeAll();
+            }
+
             waitLoop(this->d->m_packetLoopResult);
 
             this->d->m_run = false;
+            this->d->wakePausedLoops();
+
+            {
+                QMutexLocker locker(&this->d->m_dataMutex);
+                this->d->m_dataQueueNotEmpty.wakeAll();
+                this->d->m_dataQueueNotFull.wakeAll();
+            }
+
             waitLoop(this->d->m_dataLoopResult);
 
             if (this->d->m_codecOptions)
@@ -412,6 +443,7 @@ bool AbstractStream::setState(AkElement::ElementState state)
         }
         case AkElement::ElementStatePlaying: {
             this->d->m_paused = false;
+            this->d->wakePausedLoops();
             this->d->m_state = state;
             emit this->stateChanged(state);
 
@@ -427,9 +459,24 @@ bool AbstractStream::setState(AkElement::ElementState state)
         switch (state) {
         case AkElement::ElementStateNull: {
             this->d->m_runPacketLoop = false;
+            this->d->wakePausedLoops();
+
+            {
+                QMutexLocker locker(&this->d->m_packetMutex);
+                this->d->m_packetQueueNotEmpty.wakeAll();
+            }
+
             waitLoop(this->d->m_packetLoopResult);
 
             this->d->m_run = false;
+            this->d->wakePausedLoops();
+
+            {
+                QMutexLocker locker(&this->d->m_dataMutex);
+                this->d->m_dataQueueNotEmpty.wakeAll();
+                this->d->m_dataQueueNotFull.wakeAll();
+            }
+
             waitLoop(this->d->m_dataLoopResult);
 
             if (this->d->m_codecOptions)
@@ -485,11 +532,27 @@ AbstractStreamPrivate::AbstractStreamPrivate(AbstractStream *self):
 {
 }
 
+// While paused the loops sleep on a condition instead of a fixed msleep(500),
+// so stopping a paused stream does not have to wait for the sleep to end.
+void AbstractStreamPrivate::waitWhilePaused()
+{
+    QMutexLocker locker(&this->m_pauseMutex);
+
+    if (this->m_paused && (this->m_run || this->m_runPacketLoop))
+        this->m_pauseCond.wait(&this->m_pauseMutex, ulong(500));
+}
+
+void AbstractStreamPrivate::wakePausedLoops()
+{
+    QMutexLocker locker(&this->m_pauseMutex);
+    this->m_pauseCond.wakeAll();
+}
+
 void AbstractStreamPrivate::packetLoop()
 {
     while (this->m_runPacketLoop) {
         if (this->m_paused) {
-            QThread::msleep(500);
+            this->waitWhilePaused();
 
             continue;
         }
@@ -533,7 +596,7 @@ void AbstractStreamPrivate::dataLoop()
 {
     while (this->m_run) {
         if (this->m_paused) {
-            QThread::msleep(500);
+            this->waitWhilePaused();
 
             continue;
         }
@@ -556,7 +619,7 @@ void AbstractStreamPrivate::readData()
 
         FramePtr frame;
 
-        if (gotFrame) {
+        if (gotFrame && !this->m_frames.isEmpty()) {
             frame = this->m_frames.dequeue();
 
             if (this->m_frames.size() < self->m_maxData)
@@ -565,13 +628,11 @@ void AbstractStreamPrivate::readData()
 
         this->m_dataMutex.unlock();
 
-        if (gotFrame) {
-            if (frame) {
-                self->processData(frame.data());
-            } else {
-                emit self->eof();
-                this->m_run = false;
-            }
+        if (frame) {
+            self->processData(frame.data());
+        } else if (gotFrame && !frame) {
+            emit self->eof();
+            this->m_run = false;
         }
 
         break;
@@ -586,7 +647,7 @@ void AbstractStreamPrivate::readData()
 
         SubtitlePtr subtitle;
 
-        if (gotSubtitle) {
+        if (gotSubtitle && !this->m_subtitles.isEmpty()) {
             subtitle = this->m_subtitles.dequeue();
 
             if (this->m_subtitles.size() < self->m_maxData)
@@ -595,13 +656,11 @@ void AbstractStreamPrivate::readData()
 
         this->m_dataMutex.unlock();
 
-        if (gotSubtitle) {
-            if (subtitle)
-                self->processData(subtitle.data());
-            else {
-                emit self->eof();
-                this->m_run = false;
-            }
+        if (subtitle) {
+            self->processData(subtitle.data());
+        } else if (gotSubtitle && !subtitle) {
+            emit self->eof();
+            this->m_run = false;
         }
 
         break;
@@ -625,8 +684,6 @@ void AbstractStreamPrivate::deleteFrame(AVFrame *frame)
     if (!frame)
         return;
 
-    av_freep(&frame->data[0]);
-    frame->data[0] = nullptr;
     av_frame_unref(frame);
     av_frame_free(&frame);
 }

@@ -18,17 +18,29 @@
  */
 
 #include <QMutex>
+#include <QMutexLocker>
+#include <QQueue>
 #include <QThread>
 #include <QVariant>
+#include <QWaitCondition>
+
+#ifdef USE_JNI
+#include <QJniObject>
+#include <QJniEnvironment>
+#endif
+
 #include <akfrac.h>
 #include <akpacket.h>
 #include <akvideocaps.h>
 #include <akcompressedvideocaps.h>
-#include <akpluginmanager.h>
 #include <akvideoconverter.h>
 #include <akvideopacket.h>
 #include <akcompressedvideopacket.h>
 #include <iak/akelement.h>
+
+#ifdef HAVE_LIBJPEG_TURBO
+#include <turbojpeg.h>
+#endif
 
 extern "C" {
     #include <libavcodec/avcodec.h>
@@ -38,29 +50,39 @@ extern "C" {
 }
 
 #include "videoencoderffmpegelement.h"
+#include "videoprobecache.h"
 
+#if 0
+// Warning, on my tests, some codecs seems to crash when this mode is enabled
+#define ENABLE_MEDIACODEC_VBR
+#endif
+
+#define DEFAULT_FRAME_BUFFER_SIZE 5
 #define CODEC_COMPLIANCE FF_COMPLIANCE_VERY_STRICT
 
-#define VideoCodecID_ffvp8  AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'V', 'P', '8'))
-#define VideoCodecID_ffvp9  AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'V', 'P', '9'))
-#define VideoCodecID_ffav1  AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'A', 'V', '1'))
-#define VideoCodecID_ffh264 AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'A', 'V', 'C'))
-#define VideoCodecID_ffhevc AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'H', 'E', 'V'))
+#define VideoCodecID_ffvp8   AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'V', 'P', '8'))
+#define VideoCodecID_ffvp9   AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'V', 'P', '9'))
+#define VideoCodecID_ffav1   AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'A', 'V', '1'))
+#define VideoCodecID_ffh264  AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'A', 'V', 'C'))
+#define VideoCodecID_ffhevc  AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'H', 'E', 'V'))
+#define VideoCodecID_ffmjpeg AkCompressedVideoCaps::VideoCodecID(AK_MAKE_FOURCC(0xFF, 'M', 'J', 'P'))
 
 struct FFmpegCodecs
 {
     AkVideoEncoderCodecID codecID;
     AVCodecID ffCodecID;
+    const char *mimeType;
 
     static inline const FFmpegCodecs *table()
     {
         static const FFmpegCodecs ffmpegVideoEncCodecsTable[] = {
-            {VideoCodecID_ffvp8                         , AV_CODEC_ID_VP8 },
-            {VideoCodecID_ffvp9                         , AV_CODEC_ID_VP9 },
-            {VideoCodecID_ffav1                         , AV_CODEC_ID_AV1 },
-            {VideoCodecID_ffh264                        , AV_CODEC_ID_H264},
-            {VideoCodecID_ffhevc                        , AV_CODEC_ID_HEVC},
-            {AkCompressedVideoCaps::VideoCodecID_unknown, AV_CODEC_ID_NONE},
+            {VideoCodecID_ffmjpeg                       , AV_CODEC_ID_MJPEG, "multipart/x-mixed-replace;boundary=boundary_string"},
+            {VideoCodecID_ffvp8                         , AV_CODEC_ID_VP8  , "video/x-vnd.on2.vp8"                               },
+            {VideoCodecID_ffvp9                         , AV_CODEC_ID_VP9  , "video/x-vnd.on2.vp9"                               },
+            {VideoCodecID_ffav1                         , AV_CODEC_ID_AV1  , "video/av01"                                        },
+            {VideoCodecID_ffh264                        , AV_CODEC_ID_H264 , "video/avc"                                         },
+            {VideoCodecID_ffhevc                        , AV_CODEC_ID_HEVC , "video/hevc"                                        },
+            {AkCompressedVideoCaps::VideoCodecID_unknown, AV_CODEC_ID_NONE , ""},
         };
 
         return ffmpegVideoEncCodecsTable;
@@ -107,10 +129,25 @@ struct FFmpegCodecs
         return codec;
     }
 
+    static inline const FFmpegCodecs *byMimeType(const QString &mimeType)
+    {
+        auto codec = table();
+
+        for (;
+             codec->codecID != AkCompressedVideoCaps::VideoCodecID_unknown;
+             codec++) {
+            if (codec->mimeType == mimeType)
+                return codec;
+        }
+
+        return codec;
+    }
+
     static inline bool isCodecBanned(const QString &codecName)
     {
         static const char *ffmpegVideoEncBannedCodecsTable[] = {
             "libx264rgb",
+            "av1_mediacodec", // Very unstable
             nullptr
         };
 
@@ -132,6 +169,7 @@ struct CodecInfo
     QString description;
     AkVideoEncoderCodecID codecID;
     AkVideoCaps::PixelFormatList formats;
+    QVector<AkVideoEncoder::BitrateMode> bitrateModes;
     AkPropertyOptions options;
     bool isHardware {false};
 };
@@ -252,7 +290,19 @@ class VideoEncoderFFmpegElementPrivate
         bool m_initialized {false};
         bool m_paused {false};
         qint64 m_encodedTimePts {0};
-        AkElementPtr m_fpsControl {akPluginManager->create<AkElement>("VideoFilter/FpsControl")};
+
+        size_t m_frameBufferSize {DEFAULT_FRAME_BUFFER_SIZE};
+        QQueue<AkVideoPacket> m_frameQueue;
+        QMutex m_frameQueueMutex;
+        QWaitCondition m_frameQueueCondition;
+        QThread *m_frameProcessingThread {nullptr};
+        bool m_runFrameProcessingLoop {false};
+
+#ifdef HAVE_LIBJPEG_TURBO
+        bool m_useTurboJpeg {false};
+        tjhandle m_tjHandle {nullptr};
+        QByteArray m_tjBuffer;
+#endif
 
         explicit VideoEncoderFFmpegElementPrivate(VideoEncoderFFmpegElement *self);
         ~VideoEncoderFFmpegElementPrivate();
@@ -271,6 +321,25 @@ class VideoEncoderFFmpegElementPrivate
                                       int level,
                                       const char *fmt,
                                       va_list vl);
+        void startFrameProcessingThread();
+        void stopFrameProcessingThread();
+        void frameProcessingLoop();
+        void processFrame(const AkVideoPacket &packet);
+
+#ifdef USE_JNI
+        QVector<CodecInfo> listNDKCodecsForMime(const AVCodec *codec,
+                                                const QString &description,
+                                                const AkPropertyOptions &options,
+                                                const QVector<AkVideoCaps::PixelFormat> &formats);
+#endif
+
+#ifdef HAVE_LIBJPEG_TURBO
+        static int akFormatToTjPixelFormat(AkVideoCaps::PixelFormat format);
+        bool initTurboJpeg();
+        void uninitTurboJpeg();
+        bool compressWithTurbo(const AkVideoPacket &src,
+                               AVPacket *avPacket);
+#endif
 };
 
 VideoEncoderFFmpegElement::VideoEncoderFFmpegElement():
@@ -356,6 +425,11 @@ bool VideoEncoderFFmpegElement::globalHeaders() const
     return this->d->m_globalHeaders;
 }
 
+size_t VideoEncoderFFmpegElement::frameBufferSize() const
+{
+    return this->d->m_frameBufferSize;
+}
+
 AkPropertyOptions VideoEncoderFFmpegElement::options() const
 {
     auto it = std::find_if(this->d->m_codecs.constBegin(),
@@ -384,33 +458,37 @@ bool VideoEncoderFFmpegElement::hasHardwareSupport(const QString &codec) const
     return it->isHardware;
 }
 
+bool VideoEncoderFFmpegElement::checkDiscardFrame(const AkVideoPacket &packet) const
+{
+    return this->discardFrame(packet);
+}
+
+void VideoEncoderFFmpegElement::applyRegulateFps(const AkVideoPacket &packet)
+{
+    this->regulateFps(packet);
+}
+
 AkPacket VideoEncoderFFmpegElement::iVideoStream(const AkVideoPacket &packet)
 {
-    QMutexLocker mutexLocker(&this->d->m_mutex);
+    QMutexLocker mutexLocker(&this->d->m_frameQueueMutex);
 
-    if (this->d->m_paused || !this->d->m_initialized || !this->d->m_fpsControl)
+    if (!this->d->m_runFrameProcessingLoop)
         return {};
 
-    bool discard = false;
-    QMetaObject::invokeMethod(this->d->m_fpsControl.data(),
-                              "discard",
-                              Qt::DirectConnection,
-                              Q_RETURN_ARG(bool, discard),
-                              Q_ARG(AkVideoPacket, packet));
-
-    if (discard)
+    // If the buffer is full, discard the incoming frame instead of
+    // blocking the input thread.
+    if (size_t(this->d->m_frameQueue.size()) >= this->d->m_frameBufferSize)
         return {};
 
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src)
-        return {};
-
-    this->d->m_fpsControl->iStream(src);
+    this->d->m_frameQueue.enqueue(packet);
+    this->d->m_frameQueueCondition.wakeOne();
 
     return {};
+}
+
+void VideoEncoderFFmpegElement::encodeFrame(const AkVideoPacket &packet)
+{
+    this->d->encodeFrame(packet);
 }
 
 void VideoEncoderFFmpegElement::setGlobalHeaders(bool globalHeaders)
@@ -420,6 +498,20 @@ void VideoEncoderFFmpegElement::setGlobalHeaders(bool globalHeaders)
 
     this->d->m_globalHeaders = globalHeaders;
     emit this->globalHeadersChanged(globalHeaders);
+}
+
+void VideoEncoderFFmpegElement::setFrameBufferSize(size_t frameBufferSize)
+{
+    if (frameBufferSize == this->d->m_frameBufferSize)
+        return;
+
+    this->d->m_frameBufferSize = frameBufferSize;
+    emit this->frameBufferSizeChanged(frameBufferSize);
+}
+
+void VideoEncoderFFmpegElement::resetFrameBufferSize()
+{
+    this->setFrameBufferSize(DEFAULT_FRAME_BUFFER_SIZE);
 }
 
 void VideoEncoderFFmpegElement::resetGlobalHeaders()
@@ -490,6 +582,10 @@ bool VideoEncoderFFmpegElement::setState(ElementState state)
 VideoEncoderFFmpegElementPrivate::VideoEncoderFFmpegElementPrivate(VideoEncoderFFmpegElement *self):
     self(self)
 {
+#ifndef QT_DEBUG
+    av_log_set_level(AV_LOG_QUIET);
+#endif
+
 #ifdef Q_OS_ANDROID
     static std::once_flag videoEncoderFFmpegElementCallOnce;
     std::call_once(videoEncoderFFmpegElementCallOnce, [] {
@@ -506,13 +602,6 @@ VideoEncoderFFmpegElementPrivate::VideoEncoderFFmpegElementPrivate(VideoEncoderF
 
                         this->updateOutputCaps();
                      });
-
-    if (this->m_fpsControl)
-        QObject::connect(this->m_fpsControl.data(),
-                         &AkElement::oStream,
-                         [this] (const AkPacket &packet) {
-                             this->encodeFrame(packet);
-                         });
 }
 
 VideoEncoderFFmpegElementPrivate::~VideoEncoderFFmpegElementPrivate()
@@ -529,22 +618,40 @@ bool VideoEncoderFFmpegElementPrivate::isAvailable(const QString &codec) const
         const char *codec;
         bool isAvailable;
     } ffmpegVideoEncAvailableCodecs[32];
+
     static size_t ffmpegVideoEncAvailableCodecsSize = 0;
 
+    auto codecStd = codec.toStdString();
+
     for (size_t i = 0; i < ffmpegVideoEncAvailableCodecsSize; ++i)
-        if (ffmpegVideoEncAvailableCodecs[i].codec == codec) {
-            qDebug() << (ffmpegVideoEncAvailableCodecs[i].isAvailable? "Available": "Not available");
+        if (strcmp(ffmpegVideoEncAvailableCodecs[i].codec,
+                   codecStd.c_str()) == 0) {
+            qDebug() << (ffmpegVideoEncAvailableCodecs[i].isAvailable?
+                             "Available": "Not available");
 
             return ffmpegVideoEncAvailableCodecs[i].isAvailable;
         }
 
-    auto encoder =
-            avcodec_find_encoder_by_name(codec.toStdString().c_str());
+    auto encoder = avcodec_find_encoder_by_name(codecStd.c_str());
 
     if (!encoder) {
         qDebug() << "Not available";
 
         return false;
+    }
+
+    bool cachedAvailable = false;
+
+    if (VideoProbeCache::instance().lookup(codec, &cachedAvailable)) {
+        if (ffmpegVideoEncAvailableCodecsSize < 32) {
+            auto i = ffmpegVideoEncAvailableCodecsSize++;
+            ffmpegVideoEncAvailableCodecs[i].codec = encoder->name;
+            ffmpegVideoEncAvailableCodecs[i].isAvailable = cachedAvailable;
+        }
+
+        qDebug() << (cachedAvailable? "Available": "Not available") << "(cached)";
+
+        return cachedAvailable;
     }
 
     bool isAvailable = false;
@@ -568,7 +675,7 @@ bool VideoEncoderFFmpegElementPrivate::isAvailable(const QString &codec) const
             ++nFormats;
 #endif
 
-        AVPixelFormat preferredFormat = AV_PIX_FMT_YUV420P;
+        AVPixelFormat preferredFormat = AV_PIX_FMT_NONE;
 
         for (int i = 0; i < nFormats; i++)
             if (PixelFormatsTable::isFFPixelFormatSupported(avFormats[i])) {
@@ -577,6 +684,25 @@ bool VideoEncoderFFmpegElementPrivate::isAvailable(const QString &codec) const
                 break;
             }
 
+        if (preferredFormat == AV_PIX_FMT_NONE && nFormats > 0)
+            preferredFormat = avFormats[0];
+        else if (preferredFormat == AV_PIX_FMT_NONE)
+            preferredFormat = AV_PIX_FMT_YUV420P;
+
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+        const AVColorRange *avRanges = nullptr;
+        int nRanges = 0;
+        avcodec_get_supported_config(nullptr,
+                                     encoder,
+                                     AV_CODEC_CONFIG_COLOR_RANGE,
+                                     0,
+                                     reinterpret_cast<const void **>(&avRanges),
+                                     &nRanges);
+
+        if (avRanges && nRanges > 0)
+            context->color_range = avRanges[0];
+#endif
+
         context->pix_fmt = preferredFormat;
         context->width = 640;
         context->height = 480;
@@ -584,46 +710,92 @@ bool VideoEncoderFFmpegElementPrivate::isAvailable(const QString &codec) const
         context->time_base = {context->framerate.den, context->framerate.num};
         context->bit_rate = 1500000;
         context->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+
+        AVBufferRef *hw_device_ctx = nullptr;
+        auto codecLower = codec.toLower();
+
+        if (codecLower.contains("_mediacodec"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_MEDIACODEC, nullptr, nullptr, 0);
+        else if (codecLower.contains("_mf"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_D3D11VA, nullptr, nullptr, 0);
+        else if (codecLower.contains("_nvenc"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_CUDA, nullptr, nullptr, 0);
+        else if (codecLower.contains("_qsv"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_QSV, nullptr, nullptr, 0);
+        else if (codecLower.contains("_vaapi"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VAAPI, nullptr, nullptr, 0);
+        else if (codecLower.contains("_videotoolbox"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VIDEOTOOLBOX, nullptr, nullptr, 0);
+        else if (codecLower.contains("_vulkan"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VULKAN, nullptr, nullptr, 0);
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 56, 100)
+        else if (codecLower.contains("_amf"))
+            av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_AMF, nullptr, nullptr, 0);
+#endif
+
+        if (hw_device_ctx)
+            context->hw_device_ctx = av_buffer_ref(hw_device_ctx);
+
         isAvailable = avcodec_open2(context, encoder, nullptr) >= 0;
 
-        auto frame = av_frame_alloc();
-        av_image_alloc(frame->data,
-                       frame->linesize,
-                       context->width,
-                       context->height,
-                       preferredFormat,
-                       0);
-        frame->format = context->pix_fmt;
-        frame->width = context->width;
-        frame->height = context->height;
-        frame->pts = 0;
+        if (isAvailable) {
+            auto frame = av_frame_alloc();
 
-    #if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 30, 100)
-        frame->duration = 1;
-    #else
-        frame->pkt_duration = 1;
-    #endif
+            if (frame) {
+                int imgResult = av_image_alloc(frame->data,
+                                               frame->linesize,
+                                               context->width,
+                                               context->height,
+                                               preferredFormat,
+                                               0);
 
-        frame->time_base = {context->framerate.den, context->framerate.num};
-        avcodec_send_frame(context, frame);
-        av_freep(&frame->data[0]);
-        av_frame_free(&frame);
+                if (imgResult >= 0) {
+                    frame->format = context->pix_fmt;
+                    frame->width = context->width;
+                    frame->height = context->height;
+                    frame->pts = 0;
 
-        if (avcodec_send_frame(context, nullptr) >= 0) {
-            auto packet = av_packet_alloc();
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 30, 100)
+                    frame->duration = 1;
+#else
+                    frame->pkt_duration = 1;
+#endif
 
-            while (avcodec_receive_packet(context, packet) >= 0) {
+                    frame->time_base = {context->framerate.den,
+                                        context->framerate.num};
+
+                    avcodec_send_frame(context, frame);
+                    av_freep(&frame->data[0]);
+                }
+
+                av_frame_free(&frame);
             }
 
-            av_packet_free(&packet);
+            if (avcodec_send_frame(context, nullptr) >= 0) {
+                auto packet = av_packet_alloc();
+
+                if (packet) {
+                    while (avcodec_receive_packet(context, packet) >= 0) {
+                    }
+
+                    av_packet_free(&packet);
+                }
+            }
         }
 
         avcodec_free_context(&context);
+
+        if (hw_device_ctx)
+            av_buffer_unref(&hw_device_ctx);
     }
 
-    auto i = ffmpegVideoEncAvailableCodecsSize++;
-    ffmpegVideoEncAvailableCodecs[i].codec = encoder->name;
-    ffmpegVideoEncAvailableCodecs[i].isAvailable = isAvailable;
+    VideoProbeCache::instance().store(codec, isAvailable);
+
+    if (ffmpegVideoEncAvailableCodecsSize < 32) {
+        auto i = ffmpegVideoEncAvailableCodecsSize++;
+        ffmpegVideoEncAvailableCodecs[i].codec = encoder->name;
+        ffmpegVideoEncAvailableCodecs[i].isAvailable = isAvailable;
+    }
 
     qDebug() << (isAvailable? "Available": "Not available");
 
@@ -678,8 +850,11 @@ void VideoEncoderFFmpegElementPrivate::listCodecs()
             if (supportedFormats.contains(avFormats[i]))
                 formats << PixelFormatsTable::byFFFormat(avFormats[i])->format;
 
-        if (formats.isEmpty())
+        if (formats.isEmpty()) {
+            qWarning() << "Failed to list the supported pixel formats for" << codec->name;
+
             continue;
+        }
 
         AkPropertyOptions options;
         QMap<QString, AkMenu> menu;
@@ -811,15 +986,57 @@ void VideoEncoderFFmpegElementPrivate::listCodecs()
                           menu[units[option.name()]]};
             }
 
+#ifdef HAVE_LIBJPEG_TURBO
+        if (QString(codec->name) == "mjpeg") {
+            options << AkPropertyOption("quality",
+                                        "Quality",
+                                        "JPEG compression quality (1-100)",
+                                        AkPropertyOption::OptionType_Number,
+                                        1,   // min
+                                        100, // max
+                                        1,   // step
+                                        75,  // default
+                                        {}); // menu
+        }
+#endif
+
         QString description = QString(codec->long_name).isEmpty()?
                                 QString(codec->name):
                                 QString(codec->long_name);
+
+#ifdef USE_JNI
+        if (QString(codec->name).contains("mediacodec")) {
+            auto ndkCodecs = this->listNDKCodecsForMime(codec,
+                                                        description,
+                                                        options,
+                                                        formats);
+            if (ndkCodecs.isEmpty())
+                continue;
+
+            for (auto &ndkCodec :ndkCodecs)
+                if (ndkCodec.isHardware)
+                    hwCodecs << ndkCodec;
+                else
+                    swCodecs << ndkCodec;
+
+            continue;
+        }
+#endif
+
+        QVector<AkVideoEncoder::BitrateMode> bitrateModes;
+
+        if (QString(codec->name).contains("mediacodec"))
+            bitrateModes << AkVideoEncoder::BitrateMode_CBR;
+        else
+            bitrateModes << AkVideoEncoder::BitrateMode_VBR
+                         << AkVideoEncoder::BitrateMode_CBR;
 
         if (codec->capabilities & (AV_CODEC_CAP_HARDWARE | AV_CODEC_CAP_HYBRID)) {
             hwCodecs << CodecInfo {QString(codec->name),
                                    description,
                                    FFmpegCodecs::byFFCodecID(codec->id)->codecID,
                                    formats,
+                                   bitrateModes,
                                    options,
                                    true};
         } else {
@@ -827,6 +1044,7 @@ void VideoEncoderFFmpegElementPrivate::listCodecs()
                                    description,
                                    FFmpegCodecs::byFFCodecID(codec->id)->codecID,
                                    formats,
+                                   bitrateModes,
                                    options,
                                    false};
         }
@@ -837,7 +1055,7 @@ void VideoEncoderFFmpegElementPrivate::listCodecs()
     qInfo() << "Video codecs found:";
 
     for (auto &info: this->m_codecs)
-        qInfo() << "    " << info.name;
+        qInfo() << QString("    %1 (%2)").arg(info.name).arg(info.description).toStdString().c_str();
 }
 
 void VideoEncoderFFmpegElementPrivate::adjustDefaults()
@@ -882,7 +1100,13 @@ void VideoEncoderFFmpegElementPrivate::adjustDefaults()
     };
 
     for (auto &codec: this->m_codecs) {
-        if (codec.name == "libvpx" || codec.name == "libvpx-vp9") {
+        if (codec.name == "mjpeg") {
+            for (auto &option: codec.options)
+                if (option.name() == "huffman")
+                    setDefaultValue(option, menuOption(option.menu(), "default"));
+                else if (option.name() == "force_duplicated_matrix")
+                    setDefaultValue(option, true);
+        } else if (codec.name == "libvpx" || codec.name == "libvpx-vp9") {
             for (auto &option: codec.options) {
                 if (option.name() == "quality")
                     setDefaultValue(option, menuOption(option.menu(), "realtime"));
@@ -916,7 +1140,9 @@ void VideoEncoderFFmpegElementPrivate::adjustDefaults()
             for (auto &option: codec.options)
                 if (option.name() == "scenario")
                     setDefaultValue(option, menuOption(option.menu(), "live_streaming"));
-        } else if (codec.name == "libx264" || codec.name == "libx264rgb") {
+        } else if (codec.name == "libx264"
+                   || codec.name == "libx264rgb"
+                   || codec.name == "libx265") {
             for (auto &option: codec.options)
                 if (option.name() == "preset") {
                     setDefaultValue(option, "ultrafast");
@@ -1065,7 +1291,9 @@ bool VideoEncoderFFmpegElementPrivate::init()
 {
     this->uninit();
 
-    qInfo() << "Initilizing" << self->codec() << "codec";
+    auto codecName = self->codec();
+
+    qInfo() << "Initilizing" << codecName << "codec";
     auto inputCaps = self->inputCaps();
 
     if (!inputCaps) {
@@ -1075,7 +1303,7 @@ bool VideoEncoderFFmpegElementPrivate::init()
     }
 
     auto encoder =
-            avcodec_find_encoder_by_name(self->codec().toStdString().c_str());
+            avcodec_find_encoder_by_name(codecName.toStdString().c_str());
 
     if (!encoder) {
         qCritical() << "Encoder not found";
@@ -1092,7 +1320,7 @@ bool VideoEncoderFFmpegElementPrivate::init()
     }
 
     this->m_context->pix_fmt =
-            PixelFormatsTable::byFormat(this->m_videoConverter.outputCaps().format())->ffFormat;
+        PixelFormatsTable::byFormat(this->m_videoConverter.outputCaps().format())->ffFormat;
     this->m_context->width = this->m_videoConverter.outputCaps().width();
     this->m_context->height = this->m_videoConverter.outputCaps().height();
     this->m_context->framerate =
@@ -1101,62 +1329,177 @@ bool VideoEncoderFFmpegElementPrivate::init()
     this->m_context->time_base = {this->m_context->framerate.den,
                                   this->m_context->framerate.num};
 
-    switch (self->bitrateMode()) {
-    case AkVideoEncoder::BitrateMode_CBR:
-        this->m_context->bit_rate     = self->bitrate();
-        this->m_context->rc_min_rate  = self->bitrate();
-        this->m_context->rc_max_rate  = self->bitrate();
-        this->m_context->rc_buffer_size = 2 * self->bitrate(); // buffer = 2s
+    auto it = std::find_if(this->m_codecs.constBegin(),
+                           this->m_codecs.constEnd(),
+                           [&codecName] (const CodecInfo &codec) -> bool {
+                               return codec.name == codecName;
+                           });
+    QVector<AkVideoEncoder::BitrateMode> bitrateModes;
 
-        break;
+    if (it != this->m_codecs.constEnd())
+        bitrateModes = it->bitrateModes;
 
-    case AkVideoEncoder::BitrateMode_VBR:
-    default:
-        this->m_context->bit_rate     = self->bitrate();
-        this->m_context->rc_min_rate  = 0;
-        this->m_context->rc_max_rate  = 0;
-        this->m_context->rc_buffer_size = 0;
-
-        break;
-    }
-
-    this->m_context->gop_size =
-            qMax(self->gop() * this->m_videoConverter.outputCaps().fps().num()
-                 / (1000 * this->m_videoConverter.outputCaps().fps().den()), 1);
-
-    if (this->m_globalHeaders)
-        this->m_context->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
-
-    auto options = this->readCodecOptions();
-    auto result = avcodec_open2(this->m_context, encoder, &options);
-    av_dict_free(&options);
-
-    if (result < 0) {
-        char error[1024];
-        av_strerror(result, error, 1024);
-        qCritical() << "Failed to open" << self->codec() << "codec:" << error;
+    if (bitrateModes.isEmpty()) {
+        qCritical() << "Can't guess the bitrate modes supported by" << codecName;
+        avcodec_free_context(&this->m_context);
+        this->m_context = nullptr;
 
         return false;
     }
 
-    this->updateHeaders();
+    auto bitrateMode = self->bitrateMode();
 
-    if (this->m_fpsControl) {
-        this->m_fpsControl->setProperty("fps", QVariant::fromValue(this->m_videoConverter.outputCaps().fps()));
-        this->m_fpsControl->setProperty("fillGaps", self->fillGaps());
-        QMetaObject::invokeMethod(this->m_fpsControl.data(),
-                                  "restart",
-                                  Qt::DirectConnection);
+    if (!bitrateModes.contains(bitrateMode))
+        bitrateMode = bitrateModes.first();
+
+    switch (bitrateMode) {
+        case AkVideoEncoder::BitrateMode_CBR:
+            this->m_context->bit_rate     = self->bitrate();
+            this->m_context->rc_min_rate  = self->bitrate();
+            this->m_context->rc_max_rate  = self->bitrate();
+            this->m_context->rc_buffer_size = 2 * self->bitrate(); // buffer = 2s
+
+            break;
+
+        case AkVideoEncoder::BitrateMode_VBR:
+        default:
+            this->m_context->bit_rate     = self->bitrate();
+            this->m_context->rc_min_rate  = 0;
+            this->m_context->rc_max_rate  = 0;
+            this->m_context->rc_buffer_size = 0;
+
+            break;
     }
+
+    this->m_context->gop_size =
+        qMax(self->gop() * this->m_videoConverter.outputCaps().fps().num()
+        / (1000 * this->m_videoConverter.outputCaps().fps().den()), 1);
+
+    if (this->m_globalHeaders)
+        this->m_context->flags |= AV_CODEC_FLAG_GLOBAL_HEADER;
+
+#if LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(61, 13, 100)
+    const AVColorRange *avRanges = nullptr;
+    int nRanges = 0;
+    avcodec_get_supported_config(nullptr,
+                                 encoder,
+                                 AV_CODEC_CONFIG_COLOR_RANGE,
+                                 0,
+                                 reinterpret_cast<const void **>(&avRanges),
+                                 &nRanges);
+
+    if (avRanges && nRanges > 0)
+        this->m_context->color_range = avRanges[0];
+#endif
+
+    auto codecLower = codecName.toLower();
+    AVBufferRef *hw_device_ctx = nullptr;
+    AVBufferRef *hw_frames_ctx = nullptr;
+    bool isPureHardware = false;
+
+    if (codecLower.contains("_mediacodec"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_MEDIACODEC, nullptr, nullptr, 0);
+    else if (codecLower.contains("_mf"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_D3D11VA, nullptr, nullptr, 0);
+    else if (codecLower.contains("_nvenc"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_CUDA, nullptr, nullptr, 0);
+    else if (codecLower.contains("_qsv"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_QSV, nullptr, nullptr, 0);
+    else if (codecLower.contains("_vaapi")) {
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VAAPI, nullptr, nullptr, 0);
+        isPureHardware = true;
+    } else if (codecLower.contains("_videotoolbox"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VIDEOTOOLBOX, nullptr, nullptr, 0);
+    else if (codecLower.contains("_vulkan")) {
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_VULKAN, nullptr, nullptr, 0);
+        isPureHardware = true;
+    }
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(59, 56, 100)
+    else if (codecLower.contains("_amf"))
+        av_hwdevice_ctx_create(&hw_device_ctx, AV_HWDEVICE_TYPE_AMF, nullptr, nullptr, 0);
+#endif
+
+    if (hw_device_ctx) {
+        this->m_context->hw_device_ctx = av_buffer_ref(hw_device_ctx);
+
+        if (isPureHardware) {
+            hw_frames_ctx = av_hwframe_ctx_alloc(hw_device_ctx);
+            AVHWFramesContext *frames_ctx = (AVHWFramesContext *)hw_frames_ctx->data;
+            frames_ctx->format = codecName.contains("_vaapi")?
+                                        AV_PIX_FMT_VAAPI:
+                                        AV_PIX_FMT_VULKAN;
+            frames_ctx->sw_format = this->m_context->pix_fmt;
+            frames_ctx->width = this->m_context->width;
+            frames_ctx->height = this->m_context->height;
+            frames_ctx->initial_pool_size = 10;
+
+            if (av_hwframe_ctx_init(hw_frames_ctx) >= 0) {
+                this->m_context->hw_frames_ctx = av_buffer_ref(hw_frames_ctx);
+                this->m_context->pix_fmt = frames_ctx->format;
+            } else {
+                qCritical() << "Failed to init hardware frames context";
+                av_buffer_unref(&hw_frames_ctx);
+            }
+        }
+    }
+
+    auto options = this->readCodecOptions();
+
+    if (codecName.contains("mediacodec")) {
+        av_dict_set(&options, "ndk_codec", "1", 0);
+
+        if (this->m_context->codec->id == AV_CODEC_ID_H264
+            || this->m_context->codec->id == AV_CODEC_ID_HEVC)
+            av_dict_set(&options, "ndk_async", "1", 0);
+        else
+            av_dict_set(&options, "ndk_async", "0", 0);
+
+        if (bitrateMode == AkVideoEncoder::BitrateMode_CBR)
+            av_dict_set(&options, "bitrate_mode", "cbr", 0);
+        else
+            av_dict_set(&options, "bitrate_mode", "vbr", 0);
+    }
+
+    int result = avcodec_open2(this->m_context, encoder, &options);
+    av_dict_free(&options);
+
+    if (hw_device_ctx)
+        av_buffer_unref(&hw_device_ctx);
+
+    if (hw_frames_ctx)
+        av_buffer_unref(&hw_frames_ctx);
+
+    if (result < 0) {
+        char error[1024];
+        av_strerror(result, error, 1024);
+        qCritical() << "Failed to open" << codecName << "codec:" << error;
+        avcodec_free_context(&this->m_context);
+        this->m_context = nullptr;
+
+        return false;
+    }
+
+#ifdef HAVE_LIBJPEG_TURBO
+    if (self->codec() == "mjpeg") {
+        if (!this->initTurboJpeg())
+            qWarning() << "TurboJPEG not available, falling back to FFmpeg MJPEG encoder";
+    }
+#endif
+
+    this->updateHeaders();
+    self->restartFpsControl();
 
     this->m_encodedTimePts = 0;
     this->m_initialized = true;
+    this->startFrameProcessingThread();
 
     return true;
 }
 
 void VideoEncoderFFmpegElementPrivate::uninit()
 {
+    this->stopFrameProcessingThread();
+
     QMutexLocker mutexLocker(&this->m_mutex);
 
     if (!this->m_initialized)
@@ -1164,32 +1507,108 @@ void VideoEncoderFFmpegElementPrivate::uninit()
 
     this->m_initialized = false;
 
-    auto result = avcodec_send_frame(this->m_context, nullptr);
+    if (this->m_context) {
+        auto result = avcodec_send_frame(this->m_context, nullptr);
 
-    if (result >= 0) {
-        auto packet = av_packet_alloc();
+        if (result >= 0) {
+            auto packet = av_packet_alloc();
 
-        while (avcodec_receive_packet(this->m_context, packet) >= 0)
-            this->sendFrame(packet);
+            while (avcodec_receive_packet(this->m_context, packet) >= 0)
+                this->sendFrame(packet);
 
-        av_packet_free(&packet);
-    } else {
-        char error[1024];
-        av_strerror(result, error, 1024);
-        qCritical() << "Failed to encode the frame:" << error;
+            av_packet_free(&packet);
+        } else {
+            char error[1024];
+            av_strerror(result, error, 1024);
+            qCritical() << "Failed to encode the frame:" << error;
+        }
+
+        if (this->m_context->hw_device_ctx)
+            av_buffer_unref(&this->m_context->hw_device_ctx);
+
+        if (this->m_context->hw_frames_ctx)
+            av_buffer_unref(&this->m_context->hw_frames_ctx);
+
+        avcodec_free_context(&this->m_context);
+        this->m_context = nullptr;
     }
 
-    avcodec_free_context(&this->m_context);
-    this->m_context = nullptr;
-
     this->m_codecParameters.clear();
+    self->restartFpsControl();
 
-    if (this->m_fpsControl)
-        QMetaObject::invokeMethod(this->m_fpsControl.data(),
-                                  "restart",
-                                  Qt::DirectConnection);
+#ifdef HAVE_LIBJPEG_TURBO
+    this->uninitTurboJpeg();
+#endif
 
     this->m_paused = false;
+}
+
+void VideoEncoderFFmpegElementPrivate::startFrameProcessingThread()
+{
+    this->stopFrameProcessingThread();
+
+    this->m_runFrameProcessingLoop = true;
+    this->m_frameProcessingThread =
+            QThread::create([this] () { this->frameProcessingLoop(); });
+    this->m_frameProcessingThread->start();
+}
+
+void VideoEncoderFFmpegElementPrivate::stopFrameProcessingThread()
+{
+    if (!this->m_frameProcessingThread)
+        return;
+
+    {
+        QMutexLocker locker(&this->m_frameQueueMutex);
+        this->m_runFrameProcessingLoop = false;
+        this->m_frameQueue.clear();
+        this->m_frameQueueCondition.wakeAll();
+    }
+
+    this->m_frameProcessingThread->wait();
+    delete this->m_frameProcessingThread;
+    this->m_frameProcessingThread = nullptr;
+}
+
+void VideoEncoderFFmpegElementPrivate::frameProcessingLoop()
+{
+    forever {
+        AkVideoPacket packet;
+
+        {
+            QMutexLocker locker(&this->m_frameQueueMutex);
+
+            while (this->m_runFrameProcessingLoop && this->m_frameQueue.isEmpty())
+                this->m_frameQueueCondition.wait(&this->m_frameQueueMutex);
+
+            if (!this->m_runFrameProcessingLoop && this->m_frameQueue.isEmpty())
+                break;
+
+            packet = this->m_frameQueue.dequeue();
+        }
+
+        this->processFrame(packet);
+    }
+}
+
+void VideoEncoderFFmpegElementPrivate::processFrame(const AkVideoPacket &packet)
+{
+    QMutexLocker mutexLocker(&this->m_mutex);
+
+    if (this->m_paused || !this->m_initialized)
+        return;
+
+    if (self->checkDiscardFrame(packet))
+        return;
+
+    this->m_videoConverter.begin();
+    auto src = this->m_videoConverter.convert(packet);
+    this->m_videoConverter.end();
+
+    if (!src)
+        return;
+
+    self->applyRegulateFps(src);
 }
 
 void VideoEncoderFFmpegElementPrivate::updateHeaders()
@@ -1270,6 +1689,11 @@ void VideoEncoderFFmpegElementPrivate::updateOutputCaps()
                 inputCaps.format():
                 it->formats.first();
 
+#ifdef HAVE_LIBJPEG_TURBO
+    if (self->codec() == "mjpeg")
+        format = AkVideoCaps::Format_yuv420p;
+#endif
+
     auto fps = inputCaps.fps();
 
     if (!fps)
@@ -1295,40 +1719,116 @@ void VideoEncoderFFmpegElementPrivate::encodeFrame(const AkVideoPacket &src)
     this->m_id = src.id();
     this->m_index = src.index();
 
-    // Write the current frame.
-    auto frame = av_frame_alloc();
+#ifdef HAVE_LIBJPEG_TURBO
+    if (this->m_useTurboJpeg && self->codec() == "mjpeg") {
+        AVPacket avPacket = {};
+        avPacket.pts = AV_NOPTS_VALUE;
+        avPacket.dts = AV_NOPTS_VALUE;
+        avPacket.pos = -1;
+        avPacket.time_base = av_make_q(0, 1);
+        avPacket.data = nullptr;
+        avPacket.size = 0;
 
-    for (int plane = 0; plane < src.planes(); ++plane) {
-        frame->linesize[plane] = src.lineSize(plane);
-        frame->data[plane] = const_cast<quint8 *>(src.constPlane(plane));
+        if (this->compressWithTurbo(src, &avPacket)) {
+            this->sendFrame(&avPacket);
+            this->m_encodedTimePts = src.pts() + src.duration();
+            emit self->encodedTimePtsChanged(this->m_encodedTimePts);
+
+            return;
+        } else {
+            qWarning() << "TurboJPEG compression failed, falling back to FFmpeg";
+        }
     }
-
-    frame->format = this->m_context->pix_fmt;
-    frame->width = this->m_context->width;
-    frame->height = this->m_context->height;
-    frame->pts = src.pts();
-
-#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 30, 100)
-    frame->duration = src.duration();
-#else
-    frame->pkt_duration = src.duration();
 #endif
 
-    frame->time_base = {int(src.timeBase().num()), int(src.timeBase().den())};
+    AVPixelFormat sw_format = this->m_context->pix_fmt;
 
-    auto result = avcodec_send_frame(this->m_context, frame);
-    av_frame_free(&frame);
+    if (this->m_context->hw_frames_ctx)
+        sw_format = reinterpret_cast<AVHWFramesContext *>(this->m_context->hw_frames_ctx->data)->sw_format;
 
-    if (result >= 0) {
+    auto sw_frame = av_frame_alloc();
+
+    for (int plane = 0; plane < src.planes(); ++plane) {
+        sw_frame->linesize[plane] = src.lineSize(plane);
+        sw_frame->data[plane] = const_cast<quint8 *>(src.constPlane(plane));
+    }
+
+    sw_frame->format = sw_format;
+    sw_frame->width = this->m_context->width;
+    sw_frame->height = this->m_context->height;
+    sw_frame->pts = src.pts();
+
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 30, 100)
+    sw_frame->duration = src.duration();
+#else
+    sw_frame->pkt_duration = src.duration();
+#endif
+
+    sw_frame->time_base = this->m_context->time_base;
+
+    AVFrame *frame_to_encode = nullptr;
+
+    if (this->m_context->hw_frames_ctx) {
+        frame_to_encode = av_frame_alloc();
+        frame_to_encode->format = this->m_context->pix_fmt;
+        frame_to_encode->width = this->m_context->width;
+        frame_to_encode->height = this->m_context->height;
+        frame_to_encode->pts = src.pts();
+
+#if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 30, 100)
+        frame_to_encode->duration = src.duration();
+#else
+        frame_to_encode->pkt_duration = src.duration();
+#endif
+
+        frame_to_encode->time_base = this->m_context->time_base;
+
+        if (av_hwframe_get_buffer(this->m_context->hw_frames_ctx, frame_to_encode, 0) < 0) {
+            qCritical() << "Failed to allocate hardware frame buffer";
+            av_frame_free(&frame_to_encode);
+            av_frame_free(&sw_frame);
+
+            return;
+        }
+
+        if (av_hwframe_transfer_data(frame_to_encode, sw_frame, 0) < 0) {
+            qCritical() << "Failed to transfer data to hardware frame";
+            av_frame_free(&frame_to_encode);
+            av_frame_free(&sw_frame);
+
+            return;
+        }
+    } else {
+        frame_to_encode = sw_frame;
+    }
+
+    int send_result = avcodec_send_frame(this->m_context, frame_to_encode);
+
+    if (send_result == AVERROR(EAGAIN)) {
         auto packet = av_packet_alloc();
 
         while (avcodec_receive_packet(this->m_context, packet) >= 0)
             this->sendFrame(packet);
 
         av_packet_free(&packet);
-    } else {
+        send_result = avcodec_send_frame(this->m_context, frame_to_encode);
+    }
+
+    if (frame_to_encode && frame_to_encode != sw_frame)
+        av_frame_free(&frame_to_encode);
+
+    av_frame_free(&sw_frame);
+
+    auto packet = av_packet_alloc();
+
+    while (avcodec_receive_packet(this->m_context, packet) >= 0)
+        this->sendFrame(packet);
+
+    av_packet_free(&packet);
+
+    if (send_result < 0 && send_result != AVERROR(EAGAIN)) {
         char error[1024];
-        av_strerror(result, error, 1024);
+        av_strerror(send_result, error, 1024);
         qCritical() << "Failed to encode the frame:" << error;
     }
 
@@ -1339,7 +1839,10 @@ void VideoEncoderFFmpegElementPrivate::encodeFrame(const AkVideoPacket &src)
 void VideoEncoderFFmpegElementPrivate::sendFrame(const AVPacket *avPacket) const
 {
     AkCompressedVideoPacket packet(this->m_outputCaps, avPacket->size);
-    memcpy(packet.data(), avPacket->data, packet.size());
+
+    if (packet.size() > 0)
+        memcpy(packet.data(), avPacket->data, packet.size());
+
     packet.setFlags(avPacket->flags & AV_PKT_FLAG_KEY?
                         AkCompressedVideoPacket::VideoPacketTypeFlag_KeyFrame:
                         AkCompressedVideoPacket::VideoPacketTypeFlag_None);
@@ -1390,5 +1893,275 @@ void VideoEncoderFFmpegElementPrivate::ffmpegLogCallback(void *ptr,
             break;
     }
 }
+
+#ifdef USE_JNI
+QVector<CodecInfo> VideoEncoderFFmpegElementPrivate::listNDKCodecsForMime(const AVCodec *codec,
+                                                                          const QString &description,
+                                                                          const AkPropertyOptions &options,
+                                                                          const QVector<AkVideoCaps::PixelFormat> &formats)
+{
+    QVector<CodecInfo> result;
+    QJniEnvironment env;
+
+    auto codecInfo = FFmpegCodecs::byFFCodecID(codec->id);
+    qInfo() << "Getting default MediaCodec for" << codec->name << codecInfo->mimeType;
+
+    // 1. Create a minimum MediaFormat for the requested MIME type
+    auto jMimeStr = QJniObject::fromString(codecInfo->mimeType);
+    auto mediaFormat =
+        QJniObject::callStaticObjectMethod("android/media/MediaFormat",
+                                           "createVideoFormat",
+                                           "(Ljava/lang/String;II)Landroid/media/MediaFormat;",
+                                           jMimeStr.object<jstring>(),
+                                           640,
+                                           480);
+
+    if (!mediaFormat.isValid()) {
+        qWarning() << "Failed to create MediaFormat for" << codecInfo->mimeType;
+
+        return result;
+    }
+
+    // 2. Instantiate MediaCodecList with REGULAR_CODECS
+    // (filters out invalid internal components)
+    auto regularCodecsConst =
+        QJniObject::getStaticField<jint>("android/media/MediaCodecList",
+                                         "REGULAR_CODECS");
+    QJniObject mediaCodecList("android/media/MediaCodecList",
+                              "(I)V",
+                              regularCodecsConst);
+
+    if (!mediaCodecList.isValid()) {
+        qWarning() << "Failed to initialize MediaCodecList";
+
+        return result;
+    }
+
+    // 3. Obtain the name of the system's default encoder
+    auto jDefaultCodecName =
+        mediaCodecList.callObjectMethod("findEncoderForFormat",
+                                        "(Landroid/media/MediaFormat;)Ljava/lang/String;",
+                                        mediaFormat.object());
+
+    if (!jDefaultCodecName.isValid() || jDefaultCodecName.object() == nullptr) {
+        qWarning() << "No default encoder found for mime type:" << codecInfo->mimeType;
+
+        return result;
+    }
+
+    auto ndkName = jDefaultCodecName.toString();
+
+    // 4. Obtain the MediaCodecInfo for that default codec to evaluate if it is
+    // hardware.
+    QJniObject targetCodecInfo;
+    auto codecInfos =
+        mediaCodecList.callObjectMethod("getCodecInfos",
+                                        "()[Landroid/media/MediaCodecInfo;");
+
+    if (codecInfos.isValid()) {
+        auto codecArray = static_cast<jobjectArray>(codecInfos.object());
+        auto numCodecs = env->GetArrayLength(codecArray);
+
+        for (jsize i = 0; i < numCodecs; ++i) {
+            QJniObject codecInfo(env->GetObjectArrayElement(codecArray, i));
+
+            if (codecInfo.isValid()
+                && codecInfo.callObjectMethod("getName",
+                                              "()Ljava/lang/String;").toString() == ndkName) {
+                targetCodecInfo = codecInfo;
+
+                break;
+            }
+        }
+    }
+
+    // 5. Determine if it is hardware accelerated
+    bool isHardware = false;
+    jint sdkInt = QJniObject::getStaticField<jint>("android/os/Build$VERSION",
+                                                   "SDK_INT");
+
+    if (sdkInt >= 29 && targetCodecInfo.isValid()) {
+        isHardware =
+            targetCodecInfo.callMethod<jboolean>("isHardwareAccelerated",
+                                                 "()Z");
+    } else {
+        isHardware = !ndkName.startsWith("OMX.google.", Qt::CaseInsensitive)
+        && !ndkName.startsWith("c2.android.", Qt::CaseInsensitive)
+        && !ndkName.startsWith("OMX.SEC.", Qt::CaseInsensitive);
+    }
+
+    // 6. Query supported bitrate modes dynamically
+    QVector<AkVideoEncoder::BitrateMode> bitrateModes;
+
+    if (targetCodecInfo.isValid()) {
+        auto codecCaps = targetCodecInfo.callObjectMethod("getCapabilitiesForType",
+                                                          "(Ljava/lang/String;)Landroid/media/MediaCodecInfo$CodecCapabilities;",
+                                                          jMimeStr.object<jstring>());
+
+        if (codecCaps.isValid()) {
+            auto encoderCaps =
+                codecCaps.callObjectMethod("getEncoderCapabilities",
+                                           "()Landroid/media/MediaCodecInfo$EncoderCapabilities;");
+
+            if (encoderCaps.isValid()) {
+                jint vbrMode = QJniObject::getStaticField<jint>(
+                    "android/media/MediaCodecInfo$EncoderCapabilities",
+                    "BITRATE_MODE_VBR");
+                jint cbrMode = QJniObject::getStaticField<jint>(
+                    "android/media/MediaCodecInfo$EncoderCapabilities",
+                    "BITRATE_MODE_CBR");
+
+                if (encoderCaps.callMethod<jboolean>("isBitrateModeSupported", "(I)Z", vbrMode))
+                    bitrateModes << AkVideoEncoder::BitrateMode_VBR;
+
+                if (encoderCaps.callMethod<jboolean>("isBitrateModeSupported", "(I)Z", cbrMode))
+                    bitrateModes << AkVideoEncoder::BitrateMode_CBR;
+            }
+        }
+    }
+
+    if (bitrateModes.isEmpty())
+        bitrateModes << AkVideoEncoder::BitrateMode_CBR;
+
+    result << CodecInfo {QString(codec->name),
+                         description,
+                         FFmpegCodecs::byFFCodecID(codec->id)->codecID,
+                         formats,
+                         bitrateModes,
+                         options,
+                         isHardware};
+
+    return result;
+}
+#endif // USE_JNI
+
+#ifdef HAVE_LIBJPEG_TURBO
+int VideoEncoderFFmpegElementPrivate::akFormatToTjPixelFormat(AkVideoCaps::PixelFormat format)
+{
+    switch (format) {
+    case AkVideoCaps::Format_rgb24: return TJPF_RGB;
+    case AkVideoCaps::Format_bgr24: return TJPF_BGR;
+    case AkVideoCaps::Format_rgba:  return TJPF_RGBA;
+    case AkVideoCaps::Format_bgra:  return TJPF_BGRA;
+    case AkVideoCaps::Format_rgbx:  return TJPF_RGBX;
+    case AkVideoCaps::Format_bgrx:  return TJPF_BGRX;
+    case AkVideoCaps::Format_xrgb:  return TJPF_XRGB;
+    case AkVideoCaps::Format_xbgr:  return TJPF_XBGR;
+    case AkVideoCaps::Format_argb:  return TJPF_ARGB;
+    case AkVideoCaps::Format_abgr:  return TJPF_ABGR;
+    default:                        return TJPF_RGB;
+    }
+}
+
+bool VideoEncoderFFmpegElementPrivate::initTurboJpeg()
+{
+    if (this->m_tjHandle)
+        return true;
+
+    this->m_tjHandle = tjInitCompress();
+
+    if (!this->m_tjHandle) {
+        qWarning() << "Failed to initialize TurboJPEG compressor";
+
+        return false;
+    }
+
+    int width = self->inputCaps().width();
+    int height = self->inputCaps().height();
+    this->m_tjBuffer.resize(int(tjBufSize(width, height, TJSAMP_420)));
+
+    this->m_useTurboJpeg = true;
+    qInfo() << "TurboJPEG initialized for fast MJPEG encoding";
+
+    return true;
+}
+
+void VideoEncoderFFmpegElementPrivate::uninitTurboJpeg()
+{
+    if (this->m_tjHandle) {
+        tjDestroy(this->m_tjHandle);
+        this->m_tjHandle = nullptr;
+    }
+
+    this->m_tjBuffer.clear();
+    this->m_useTurboJpeg = false;
+}
+
+bool VideoEncoderFFmpegElementPrivate::compressWithTurbo(const AkVideoPacket &src,
+                                                          AVPacket *avPacket)
+{
+    if (!this->m_tjHandle || !src)
+        return false;
+
+    auto format = src.caps().format();
+    int width = src.caps().width();
+    int height = src.caps().height();
+    unsigned long jpegSize = 0;
+    int rc = -1;
+    int quality = qBound(1, self->optionValue("quality").toInt(), 100);
+
+    // Case 1: YUV420P format (the most common)
+    if (format == AkVideoCaps::Format_yuv420p && src.planes() >= 3) {
+        const unsigned char *yuvPlanes[3] = {
+            reinterpret_cast<const unsigned char *>(src.constPlane(0)),
+            reinterpret_cast<const unsigned char *>(src.constPlane(1)),
+            reinterpret_cast<const unsigned char *>(src.constPlane(2))
+        };
+        int strides[3] = {
+            int(src.lineSize(0)),
+            int(src.lineSize(1)),
+            int(src.lineSize(2))
+        };
+
+        auto dstBuf = reinterpret_cast<unsigned char *>(this->m_tjBuffer.data());
+
+        rc = tjCompressFromYUVPlanes(this->m_tjHandle,
+                                      yuvPlanes,
+                                      width,
+                                      strides,
+                                      height,
+                                      TJSAMP_420,
+                                      &dstBuf,
+                                      &jpegSize,
+                                      quality,
+                                      TJFLAG_FASTDCT | TJFLAG_NOREALLOC);
+    }
+    // Case 2: RGB/RGBA/etc format
+    else {
+        int pixelFormat = akFormatToTjPixelFormat(format);
+        int pitch = src.lineSize(0);
+        const unsigned char *srcBuf = src.constPlane(0);
+        auto dstBuf = reinterpret_cast<unsigned char *>(this->m_tjBuffer.data());
+
+        rc = tjCompress2(this->m_tjHandle,
+                         srcBuf,
+                         width,
+                         pitch,
+                         height,
+                         pixelFormat,
+                         &dstBuf,
+                         &jpegSize,
+                         TJSAMP_420,
+                         quality,
+                         TJFLAG_FASTDCT | TJFLAG_NOREALLOC);
+    }
+
+    if (rc < 0) {
+        qWarning() << "TurboJPEG compression failed:" << tjGetErrorStr();
+
+        return false;
+    }
+
+    // Fill AVPacket
+    avPacket->data = reinterpret_cast<uint8_t *>(this->m_tjBuffer.data());
+    avPacket->size = int(jpegSize);
+    avPacket->pts = src.pts();
+    avPacket->dts = src.pts();
+    avPacket->duration = src.duration();
+    avPacket->flags = AV_PKT_FLAG_KEY;
+
+    return true;
+}
+#endif // HAVE_LIBJPEG_TURBO
 
 #include "moc_videoencoderffmpegelement.cpp"

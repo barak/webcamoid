@@ -20,11 +20,11 @@
 #ifndef FLIPELEMENT_H
 #define FLIPELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class FlipElementPrivate;
 
-class FlipElement: public AkElement
+class FlipElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(bool horizontalFlip
@@ -44,6 +44,13 @@ class FlipElement: public AkElement
 
         Q_INVOKABLE bool horizontalFlip() const;
         Q_INVOKABLE bool verticalFlip() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         FlipElementPrivate *d;
@@ -52,7 +59,6 @@ class FlipElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void horizontalFlipChanged(bool horizontalFlip);
@@ -63,6 +69,7 @@ class FlipElement: public AkElement
         void setVerticalFlip(bool verticalFlip);
         void resetHorizontalFlip();
         void resetVerticalFlip();
+        void reset() override;
 };
 
 #endif // FLIPELEMENT_H

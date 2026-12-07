@@ -4,8 +4,8 @@
         {
             "name": "Zoom",
             "description": "Zoom",
-            "id": "VideoFilter/Zoom",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Zoom",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

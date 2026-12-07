@@ -17,11 +17,12 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
+#include <QtMath>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 
 #include "normalizeelement.h"
 
@@ -37,27 +38,27 @@
     #define MAX_Y 235
 #endif
 
-using HistogramType = quint64;
+using HistogramType = int;
 
 class NormalizeElementPrivate
 {
     public:
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_ayuvpack, 0, 0, {}}};
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
 
-        static void histogram(const AkVideoPacket &src, HistogramType *table);
-        static void limits(const AkVideoPacket &src,
+        static void histogram(const quint8 *rgba,
+                              int width,
+                              int height,
+                              HistogramType *table);
+        static void limits(int totalPixels,
                            const HistogramType *histogram,
-                           int &low, int &high);
-        static void normalizationTable(const AkVideoPacket &src, quint8 *table);
+                           int &low,
+                           int &high);
 };
 
-NormalizeElement::NormalizeElement(): AkElement()
+NormalizeElement::NormalizeElement(): AkVideoEffect()
 {
     this->d = new NormalizeElementPrivate;
-
-#ifdef USE_FULLSWING
-    this->d->m_videoConverter.setYuvColorSpaceType(AkVideoConverter::YuvColorSpaceType_FullSwing);
-#endif
 }
 
 NormalizeElement::~NormalizeElement()
@@ -65,64 +66,173 @@ NormalizeElement::~NormalizeElement()
     delete this->d;
 }
 
-AkPacket NormalizeElement::iVideoStream(const AkVideoPacket &packet)
+bool NormalizeElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
 {
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
+    this->d->m_shader = new QOpenGLShaderProgram;
 
-    if (!src)
-        return {};
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/Normalize/share/shaders/normalize.vert"))
+        return false;
 
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/Normalize/share/shaders/normalize.frag"))
+        return false;
 
-    quint8 normTable[256];
-    NormalizeElementPrivate::normalizationTable(src, normTable);
+    if (!this->d->m_shader->link())
+        return false;
 
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const AkYuv *>(src.constLine(0, y));
-        auto dstLine = reinterpret_cast<AkYuv *>(dst.line(0, y));
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
 
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto &pixel = srcLine[x];
-            auto y = qBound<int>(MIN_Y, akCompY(pixel), MAX_Y);
-            dstLine[x] = akYuv(normTable[y],
-                               akCompU(pixel),
-                               akCompV(pixel),
-                               akCompA(pixel));
-        }
-    }
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                        GL_FLOAT,
+                                        0,
+                                        3,
+                                        5 * sizeof(float));
 
-    if (dst)
-        emit this->oStream(dst);
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                        GL_FLOAT,
+                                        3 * sizeof(float),
+                                        2,
+                                        5 * sizeof(float));
 
-    return dst;
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
 }
 
-void NormalizeElementPrivate::histogram(const AkVideoPacket &src,
+void NormalizeElement::process(QOpenGLFramebufferObject *inputFbo,
+                               QOpenGLFramebufferObject *&outputFbo,
+                               qint64 streamId,
+                               qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width  = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    // Reallocate the output FBO when the resolution changes.
+    if (!outputFbo
+        || outputFbo->width()  != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    // Read back a small thumbnail instead of the full frame to keep the CPU
+    // readback cheap, and derive the stats (here, the luma percentile bounds)
+    // from it.
+    constexpr int thumbW = 160;
+    constexpr int thumbH = 120;
+    QVector<quint8> thumb(thumbW * thumbH * 4);
+
+    inputFbo->bind();
+    this->m_gl->glReadPixels(0, 0,
+                             qMin(width, thumbW),
+                             qMin(height, thumbH),
+                             GL_RGBA, GL_UNSIGNED_BYTE,
+                             thumb.data());
+    inputFbo->release();
+
+    int readW = qMin(width, thumbW);
+    int readH = qMin(height, thumbH);
+
+    HistogramType histogram[256];
+    NormalizeElementPrivate::histogram(thumb.constData(), readW, readH, histogram);
+
+    int low  = 0;
+    int high = 0;
+    NormalizeElementPrivate::limits(readW * readH, histogram, low, high);
+
+    // Render
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    this->d->m_shader->setUniformValue("uYLow",  float(low)  / 255.0f);
+    this->d->m_shader->setUniformValue("uYHigh", float(high) / 255.0f);
+    this->d->m_shader->setUniformValue("uMinY",  float(MIN_Y) / 255.0f);
+    this->d->m_shader->setUniformValue("uMaxY",  float(MAX_Y) / 255.0f);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void NormalizeElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
+void NormalizeElement::reset()
+{
+
+}
+
+void NormalizeElementPrivate::histogram(const quint8 *rgba,
+                                        int width,
+                                        int height,
                                         HistogramType *table)
 {
     memset(table, 0, 256 * sizeof(HistogramType));
 
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const AkYuv *>(src.constLine(0, y));
+    // glReadPixels returns rows bottom-to-top, but that doesn't matter here
+    // since we only need the distribution of luma values, not their position.
+    for (int y = 0; y < height; y++) {
+        auto line = rgba + y * width * 4;
 
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto &pixel = srcLine[x];
-            auto y = qBound<int>(MIN_Y, akCompY(pixel), MAX_Y);
-            table[y]++;
+        for (int x = 0; x < width; x++) {
+            int r = line[x * 4 + 0];
+            int g = line[x * 4 + 1];
+            int b = line[x * 4 + 2];
+
+            // Same BT.601 studio-swing luma used by normalize.frag's rgb2y().
+            int luma = 16 + qRound((65.481 * r + 128.553 * g + 24.966 * b) / 255.0);
+            luma = qBound(0, luma, 255);
+            table[luma]++;
         }
     }
 }
 
-void NormalizeElementPrivate::limits(const AkVideoPacket &src,
+void NormalizeElementPrivate::limits(int totalPixels,
                                      const HistogramType *histogram,
-                                     int &low, int &high)
+                                     int &low,
+                                     int &high)
 {
     // The lowest and highest levels must occupy at least 0.1 % of the image.
-    auto thresholdIntensity =
-            size_t(src.caps().width()) * size_t(src.caps().height()) / 1000;
+    auto thresholdIntensity = totalPixels / 1000;
     int intensity = 0;
 
     for (low = 0; low < 256; low++) {
@@ -139,29 +249,6 @@ void NormalizeElementPrivate::limits(const AkVideoPacket &src,
 
         if (intensity > thresholdIntensity)
             break;
-    }
-}
-
-void NormalizeElementPrivate::normalizationTable(const AkVideoPacket &src,
-                                                 quint8 *table)
-{
-    HistogramType histogram[256];
-    NormalizeElementPrivate::histogram(src, histogram);
-    int low = 0;
-    int high = 0;
-    NormalizeElementPrivate::limits(src, histogram, low, high);
-
-    if (low == high) {
-        for (int i = 0; i < 256; i++)
-            table[i] = i;
-    } else {
-        auto yDiff = MAX_Y - MIN_Y;
-        auto q = high - low;
-
-        for (int i = 0; i < 256; i++) {
-            auto value = (yDiff * (i - low) + q * MIN_Y) / q;
-            table[i] = quint8(qBound<int>(MIN_Y, value, MAX_Y));
-        }
     }
 }
 

@@ -83,7 +83,6 @@ class XlibDevPrivate
         XShmSegmentInfo m_shmInfo;
 #endif
         XImage *m_xImage {nullptr};
-        AkElementPtr m_rotateFilter {akPluginManager->create<AkElement>("VideoFilter/Rotate")};
         bool m_haveShmExtension {false};
         bool m_showCursor {false};
         bool m_followCursor {false};
@@ -223,9 +222,11 @@ void XlibDev::setFps(const AkFrac &fps)
     if (this->d->m_fps == fps)
         return;
 
-    this->d->m_mutex.lock();
-    this->d->m_fps = fps;
-    this->d->m_mutex.unlock();
+    {
+        QMutexLocker locker(&this->d->m_mutex);
+        this->d->m_fps = fps;
+    }
+
     emit this->fpsChanged(fps);
     this->d->m_timer.setInterval(qRound(1.e3 *
                                         this->d->m_fps.invert().value()));
@@ -466,10 +467,11 @@ AkVideoCaps::PixelFormat XlibDevPrivate::pixelFormat(int depth, int bpp) const
 
 qreal XlibDevPrivate::screenRotation() const
 {
-    if (!this->m_display)
+#ifdef HAVE_XRANDR_SUPPORT
+    if (!this->m_display
+        || this->m_targetWindow != this->m_rootWindow)
         return 0.0;
 
-#ifdef HAVE_XRANDR_SUPPORT
     Rotation rotation = 0;
     XRRRotations(this->m_display, this->m_screen, &rotation);
 
@@ -708,9 +710,12 @@ void XlibDevPrivate::readFrame()
     }
 #endif
 
-    this->m_mutex.lock();
-    auto fps = this->m_fps;
-    this->m_mutex.unlock();
+    AkFrac fps;
+
+    {
+        QMutexLocker locker(&this->m_mutex);
+        fps = this->m_fps;
+    }
 
     AkVideoCaps videoCaps(this->pixelFormat(image->depth, image->bits_per_pixel),
                           image->width,
@@ -720,34 +725,35 @@ void XlibDevPrivate::readFrame()
 
     auto pts = qRound64(QTime::currentTime().msecsSinceStartOfDay()
                         * fps.value() / 1e3);
+
+    videoPacket.setRotation(this->screenRotation());
     videoPacket.setPts(pts);
     videoPacket.setDuration(1);
     videoPacket.setTimeBase(fps.invert());
     videoPacket.setIndex(0);
     videoPacket.setId(this->m_id);
-    auto lineSize =
-        qMin<size_t>(image->bytes_per_line, videoPacket.lineSize(0));
 
-    for (int y = 0; y < image->height; y++) {
-        auto src = image->data + y * image->bytes_per_line;
-        auto dst = videoPacket.line(0, y);
-        memcpy(dst, src, lineSize);
+    auto iLineSize = size_t(image->bytes_per_line);
+    auto oLineSize = videoPacket.lineSize(0);
+    auto height = image->height;
+
+    if (iLineSize == oLineSize) {
+        memcpy(videoPacket.data(),
+               image->data,
+               oLineSize * height);
+    } else {
+        auto lineSize = qMin(iLineSize, oLineSize);
+
+        for (int y = 0; y < height; ++y) {
+            auto src = image->data + y * image->bytes_per_line;
+            auto dst = videoPacket.line(0, y);
+            memcpy(dst, src, lineSize);
+        }
     }
 
 #ifdef HAVE_XEXT_SUPPORT
     if (!this->m_haveShmExtension)
         XDestroyImage(image);
-#endif
-
-#ifdef HAVE_XRANDR_SUPPORT
-    if (this->m_rotateFilter && this->m_targetWindow == this->m_rootWindow) {
-        auto angle = -this->screenRotation();
-
-        if (!qFuzzyIsNull(angle)) {
-            this->m_rotateFilter->setProperty("angle", angle);
-            videoPacket = this->m_rotateFilter->iStream(videoPacket);
-        }
-    }
 #endif
 
     emit self->oStream(videoPacket);

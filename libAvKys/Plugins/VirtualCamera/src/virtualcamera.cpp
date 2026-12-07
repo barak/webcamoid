@@ -17,8 +17,14 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
+#include <QQmlEngine>
+
 #include "virtualcamera.h"
 #include "virtualcameraelement.h"
+
+//: Name of the plugin or video effect (VideoSink/VirtualCamera)
+Q_DECL_UNUSED static const char *pluginDescription =
+    QT_TRANSLATE_NOOP("PluginDescription", "Create a virtual camera to share with other programs");
 
 VirtualCamera::VirtualCamera()
 {

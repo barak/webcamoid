@@ -40,191 +40,40 @@ Dialog {
 
     signal edited()
     signal openErrorDialog(string title, string message)
-    signal openOutputFormatDialog(int index, variant caps)
 
-    function addFormat(caps)
+    function fillFormats()
     {
-        let component = Qt.createComponent("VideoFormatItem.qml")
-
-        if (component.status !== Component.Ready)
-            return
-
-        let obj = component.createObject(vcamFormats)
-        let format = AkVideoCaps.pixelFormatToString(caps.format)
-        let fps = AkFrac.create(caps.fps)
-        obj.text =
-            format
-            + " " + caps.width + "x" + caps.height
-            + " " + fps.value + " FPS"
-        obj.format = caps.format
-        obj.formatWidth = caps.width
-        obj.formatHeight = caps.height
-        obj.fps = fps.value
-        vcamFormats.minHeight += obj.height
-
-        obj.onClicked.connect((index => function () {
-            let element = vcamFormats.itemAt(index)
-            let caps =
-                AkVideoCaps.create(element.format,
-                                   element.formatWidth,
-                                   element.formatHeight,
-                                   AkFrac.create(element.fps,
-                                                 1).toVariant())
-            addEdit.openOutputFormatDialog(index, caps)
-        })(vcamFormats.count - 1))
-    }
-
-    function changeFormat(index, caps)
-    {
-        let item = vcamFormats.itemAt(index)
-
-        if (!item)
-            return
-
-        let format = AkVideoCaps.pixelFormatToString(caps.format)
-        let fps = AkFrac.create(caps.fps)
-        item.text =
-            format
-            + " " + caps.width + "x" + caps.height
-            + " " + fps.value + " FPS"
-        item.format = caps.format
-        item.formatWidth = caps.width
-        item.formatHeight = caps.height
-        item.fps = fps.value
-    }
-
-    function removeFormat(index)
-    {
-        vcamFormats.removeItem(vcamFormats.itemAt(index))
-    }
-
-    function isSupported(format)
-    {
-        let formats = virtualCameras.supportedOutputPixelFormats
-
-        for (let i in formats)
-            if (formats[i] == format)
-                return true
-
-        return false
-    }
-
-    function populateFormats()
-    {
-        let formats = []
-
-        if (deviceId.text) {
-            let outputCaps = virtualCameras.supportedOutputVideoCaps(deviceId.text)
-
-           for (let caps in outputCaps)
-               formats.push(AkVideoCaps.create(outputCaps[caps]))
-        } else {
-            let defaultPixelFormats = [
-                AkVideoCaps.Format_yuyv422,
-                AkVideoCaps.Format_uyvy422,
-                AkVideoCaps.Format_xrgb,
-                AkVideoCaps.Format_rgb24
-            ]
-            let pixelFormats = []
-
-            for (let i in defaultPixelFormats)
-                if (isSupported(defaultPixelFormats[i]))
-                    pixelFormats.push(defaultPixelFormats[i])
-
-            let resolutions = [
-                Qt.size( 640,  480),
-                Qt.size( 800,  600),
-                Qt.size(1280,  720),
-                Qt.size(1920, 1080),
-            ]
-
-            for (let format in pixelFormats)
-                for (let resolution in resolutions)
-                    formats.push(AkVideoCaps.create(pixelFormats[format],
-                                                    resolutions[resolution].width,
-                                                    resolutions[resolution].height,
-                                                    AkFrac.create(30, 1).toVariant()))
-        }
-
-        vcamFormats.clear()
-
-        for (let i in formats) {
-            let component = Qt.createComponent("VideoFormatItem.qml")
-
-            if (component.status !== Component.Ready)
-                continue
-
-            let obj = component.createObject(vcamFormats)
-            let caps = formats[i]
-            let format = AkVideoCaps.pixelFormatToString(caps.format)
-            let fps = AkFrac.create(caps.fps)
-            obj.text =
-                format
-                + " " + caps.width + "x" + caps.height
-                + " " + fps.value + " FPS"
-            obj.format = caps.format
-            obj.formatWidth = caps.width
-            obj.formatHeight = caps.height
-            obj.fps = fps.value
-            vcamFormats.minHeight += obj.height
-
-            obj.onClicked.connect((index => function () {
-                let element = vcamFormats.itemAt(index)
-                let caps =
-                    AkVideoCaps.create(element.format,
-                                       element.formatWidth,
-                                       element.formatHeight,
-                                       AkFrac.create(element.fps,
-                                                     1).toVariant())
-                addEdit.openOutputFormatDialog(index, caps)
-            })(i))
-        }
-    }
-
-    function fillPTFormat(device)
-    {
-        cbxPixelFormatsPT.model.clear()
+        cbxPixelFormats.model.clear()
         let pixFormats = virtualCameras.supportedOutputPixelFormats
-        let index = -1
 
-        for (let i in pixFormats) {
-            if (pixFormats[i] == virtualCameras.defaultOutputPixelFormat)
-                index = i
-
-            cbxPixelFormatsPT.model.append({
+        for (let i in pixFormats)
+            cbxPixelFormats.model.append({
                 format: Number(pixFormats[i]),
                 description: AkVideoCaps.pixelFormatToString(pixFormats[i])
             })
-        }
+    }
 
-        if (device) {
-            let outputCaps = virtualCameras.supportedOutputVideoCaps(device)
+    function selectCurrentCaps()
+    {
+        let pixFormats = virtualCameras.supportedOutputPixelFormats
+        let caps = AkVideoCaps.create(virtualCameras.outputCaps)
+        let format = caps.format
 
-            if (outputCaps.length < 1) {
-                cbxPixelFormatsPT.currentIndex = index
-                spbFrameWidthPT.value = 640
-                spbFrameHeightPT.value = 480
-                spbFrameRatePT.value = 30
-            } else {
-                let caps = AkVideoCaps.create(outputCaps[0])
-                index = -1
+        if (caps.width < 1 || caps.height < 1)
+            format = virtualCameras.defaultOutputPixelFormat
 
-                for (let i in pixFormats)
-                    if (pixFormats[i] == caps.format)
-                        index = i
+        let index = -1
 
-                let fps = AkFrac.create(caps.fps)
-                cbxPixelFormatsPT.currentIndex = index
-                spbFrameWidthPT.value = caps.width
-                spbFrameHeightPT.value = caps.height
-                spbFrameRatePT.value = fps.value
-            }
-        } else {
-            cbxPixelFormatsPT.currentIndex = index
-            spbFrameWidthPT.value = 640
-            spbFrameHeightPT.value = 480
-            spbFrameRatePT.value = 30
-        }
+        for (let i in pixFormats)
+            if (pixFormats[i] == format)
+                index = i
+
+        if (index < 0)
+            for (let i in pixFormats)
+                if (pixFormats[i] == virtualCameras.defaultOutputPixelFormat)
+                    index = i
+
+        cbxPixelFormats.currentIndex = index
     }
 
     function openOptions(device)
@@ -234,40 +83,50 @@ Dialog {
                     qsTr("Add Virtual Camera")
 
         if (device)
-            deviceDescription.text = virtualCameras.description(device)
+            deviceDescription.text = virtualCameras.outputDescription
         else
-            deviceDescription.text =
-                    "Virtual Camera " + mediaTools.currentTime("yyyyMMddhhmmss")
+            deviceDescription.text = "Virtual Camera"
 
-        deviceDescriptionPT.text = deviceDescription.text
         deviceId.text = device
-        deviceIdPT.text = device
-
-        if (virtualCameras.isPassThroughVCam)
-            fillPTFormat(device)
-        else
-            populateFormats()
-
+        fillFormats()
+        selectCurrentCaps()
         open()
     }
 
-    onVisibleChanged:
-        virtualCameras.isPassThroughVCam?
-            deviceDescriptionPT.forceActiveFocus():
+    onVisibleChanged: {
+        if (visible)
             deviceDescription.forceActiveFocus()
+    }
+
+    Connections {
+        target: virtualCameras
+
+        function onOutputCreated(ok, msg) {
+            if (!ok) {
+                let title = qsTr("Error creating the virtual camera")
+                addEdit.openErrorDialog(title, msg)
+            }
+        }
+
+        function onOutputEdited(ok, error) {
+            addEdit.edited()
+
+            if (!ok) {
+                let title = qsTr("Error editing the virtual camera")
+                addEdit.openErrorDialog(title, error)
+            }
+        }
+    }
 
     ScrollView {
         id: formatsView
         anchors.fill: parent
-        contentHeight: virtualCameras.isPassThroughVCam?
-                            formatsControlsPT.height:
-                            formatsControls.height
+        contentHeight: formatsControls.height
         clip: true
 
         ColumnLayout {
             id: formatsControls
             width: formatsView.width
-            visible: !virtualCameras.isPassThroughVCam
             layoutDirection: addEdit.rtl? Qt.RightToLeft: Qt.LeftToRight
 
             TextField {
@@ -292,138 +151,21 @@ Dialog {
                 visible: text.length > 0
                 Layout.fillWidth: true
             }
-            Button {
-                text: qsTr("Add format")
-                icon.source: "image://icons/add"
-                flat: true
 
-                onClicked: {
-                    let caps = AkVideoCaps.create()
-                    addEdit.openOutputFormatDialog(-1, caps)
-                }
-            }
-            Button {
-                text: qsTr("Clear formats")
-                icon.source: "image://icons/no"
-                flat: true
-
-                onClicked: vcamFormats.clear()
-            }
-            OptionList {
-                id: vcamFormats
-                enableHighlight: false
-                Layout.fillWidth: true
-                Layout.minimumHeight: minHeight
-
-                property int minHeight: 0
-
-                function clear() {
-                    minHeight = 0
-
-                    for (let i = count - 1; i >= 0; i--)
-                        removeItem(itemAt(i))
-                }
-
-                onActiveFocusChanged:
-                    if (activeFocus && count > 0)
-                        itemAt(currentIndex).forceActiveFocus()
-                Keys.onUpPressed:
-                    if (count > 0)
-                        itemAt(currentIndex).forceActiveFocus()
-                Keys.onDownPressed:
-                    if (count > 0)
-                        itemAt(currentIndex).forceActiveFocus()
-            }
-        }
-        ColumnLayout {
-            id: formatsControlsPT
-            width: formatsView.width
-            visible: virtualCameras.isPassThroughVCam
-            layoutDirection: addEdit.rtl? Qt.RightToLeft: Qt.LeftToRight
-
-            TextField {
-                id: deviceDescriptionPT
-                placeholderText: qsTr("Virtual camera name")
-                selectByMouse: true
-                visible: virtualCameras.canEditVCamDescription && text.length > 0
-                Layout.fillWidth: true
-            }
-            Label {
-                id: lblDeviceDescriptionPT
-                text: deviceDescription.text
-                font.bold: true
-                visible: !virtualCameras.canEditVCamDescription
-                         && text.length > 0
-                         && deviceIdPT.text.length
-                Layout.fillWidth: true
-            }
-            Label {
-                id: deviceIdPT
-                font.italic: true
-                visible: text.length > 0
-                Layout.fillWidth: true
-            }
             AK.LabeledComboBox {
-                id: cbxPixelFormatsPT
+                id: cbxPixelFormats
                 label: qsTr("Format")
                 Accessible.description: label
                 textRole: "description"
                 model: ListModel {}
                 Layout.fillWidth: true
             }
-            GridLayout {
-                columns: 2
-
-                Label {
-                    id: txtWidthPT
-                    text: qsTr("Width")
-                }
-                SpinBox {
-                    id: spbFrameWidthPT
-                    value: 640
-                    from: 1
-                    to: 4096
-                    stepSize: 1
-                    editable: true
-                    Accessible.name: txtWidthPT.text
-                }
-                Label {
-                    id: txtHeightPT
-                    text: qsTr("Height")
-                }
-                SpinBox {
-                    id: spbFrameHeightPT
-                    value: 480
-                    from: 1
-                    to: 4096
-                    stepSize: 1
-                    editable: true
-                    Accessible.name: txtHeightPT.text
-                }
-                Label {
-                    id: txtFrameRatePT
-                    text: qsTr("Frame rate")
-                }
-                SpinBox {
-                    id: spbFrameRatePT
-                    value: 30
-                    from: 1
-                    to: 250
-                    stepSize: 1
-                    editable: true
-                    Accessible.name: txtFrameRatePT.text
-                }
-            }
         }
     }
 
     onAccepted: {
-        let devId = virtualCameras.isPassThroughVCam?
-                        deviceId.text:
-                        deviceIdPT.text
-        let description = virtualCameras.isPassThroughVCam?
-                                deviceDescriptionPT.text:
-                                deviceDescription.text
+        let devId = deviceId.text
+        let description = deviceDescription.text
 
         if (virtualCameras.clientsPids.length > 0) {
             let title = devId?
@@ -435,68 +177,34 @@ Dialog {
             return
         }
 
-        if (virtualCameras.isPassThroughVCam) {
-            if (!description) {
-                let title = devId?
-                        qsTr("Error editing the virtual camera"):
-                        qsTr("Error adding the virtual camera")
-                let message = qsTr("Camera description can't be empty.")
-                addEdit.openErrorDialog(title, message)
+        if (!description) {
+            let title = devId?
+                    qsTr("Error editing the virtual camera"):
+                    qsTr("Error adding the virtual camera")
+            let message = qsTr("Camera description can't be empty.")
+            addEdit.openErrorDialog(title, message)
 
-                return
-            }
-        } else {
-            if (vcamFormats.count < 1 || !description) {
-                let title = devId?
-                        qsTr("Error editing the virtual camera"):
-                        qsTr("Error adding the virtual camera")
-                let message = qsTr("Camera description and formats can't be empty.")
-                addEdit.openErrorDialog(title, message)
-
-                return
-            }
+            return
         }
 
-        let formats = []
+        let element = cbxPixelFormats.model.get(cbxPixelFormats.currentIndex)
 
-        if (virtualCameras.isPassThroughVCam) {
-            let element = cbxPixelFormatsPT.model.get(cbxPixelFormatsPT.currentIndex)
-            let fps = AkFrac.create(spbFrameRatePT.value, 1).toVariant()
-            let caps = AkVideoCaps.create(element.format,
-                                          spbFrameWidthPT.value,
-                                          spbFrameHeightPT.value,
-                                          fps)
-            formats.push(caps.toVariant())
-        } else {
-            for (let i = 0; i < vcamFormats.count; i++) {
-                let element = vcamFormats.itemAt(i)
-                let caps = AkVideoCaps.create(element.format,
-                                              element.formatWidth,
-                                              element.formatHeight,
-                                              AkFrac.create(element.fps,
-                                                            1).toVariant())
-                formats.push(caps.toVariant())
-            }
-        }
+        // The resolution and the frame rate are shared by all the outputs and
+        // are configured in the composition settings, here only the format is
+        // chosen. It is applied the next time the virtual camera starts, it is
+        // restarted automatically if it is running.
+        let outputCaps = AkVideoCaps.create(videoEffects.outputCaps)
+        virtualCameras.setOutputFormat(element.format,
+                                       outputCaps.width,
+                                       outputCaps.height,
+                                       Math.round(AkFrac.create(outputCaps.fps).value))
 
-        if (devId) {
-            let ok = virtualCameras.editOutput(devId, description, formats)
+        if (!devId)
+            virtualCameras.createOutput(description)
+        else if (virtualCameras.canEditVCamDescription
+                 && description !== virtualCameras.outputDescription)
+            virtualCameras.editOutput(description)
+        else
             addEdit.edited()
-
-            if (!ok) {
-                let title = qsTr("Error editing the virtual camera")
-                addEdit.openErrorDialog(title, virtualCameras.outputError)
-            }
-        } else {
-            let videoOutput =
-                virtualCameras.createOutput(description, formats)
-
-            if (videoOutput) {
-                virtualCameras.selectedOutputs = [...virtualCameras.selectedOutputs, videoOutput]
-            } else if (virtualCameras.outputError) {
-                let title = qsTr("Error creating the virtual camera")
-                addEdit.openErrorDialog(title, virtualCameras.outputError)
-            }
-        }
     }
 }

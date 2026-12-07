@@ -24,6 +24,8 @@
 #include <akpropertyoption.h>
 #include <iak/akelement.h>
 
+#include "encoding.h"
+
 class LocalStreamingPrivate;
 class LocalStreaming;
 class AkAudioCaps;
@@ -43,6 +45,41 @@ class LocalStreaming: public QObject
     Q_PROPERTY(QString defaultURL
                READ defaultURL
                CONSTANT)
+    Q_PROPERTY(int httpPort
+               READ httpPort
+               WRITE setHttpPort
+               RESET resetHttpPort
+               NOTIFY httpPortChanged)
+    Q_PROPERTY(int rtspPort
+               READ rtspPort
+               WRITE setRtspPort
+               RESET resetRtspPort
+               NOTIFY rtspPortChanged)
+    Q_PROPERTY(QString resource
+               READ resource
+               WRITE setResource
+               RESET resetResource
+               NOTIFY resourceChanged)
+    Q_PROPERTY(bool authEnabled
+               READ authEnabled
+               WRITE setAuthEnabled
+               RESET resetAuthEnabled
+               NOTIFY authEnabledChanged)
+    Q_PROPERTY(QString user
+               READ user
+               WRITE setUser
+               RESET resetUser
+               NOTIFY userChanged)
+    Q_PROPERTY(QString password
+               READ password
+               WRITE setPassword
+               RESET resetPassword
+               NOTIFY passwordChanged)
+    Q_PROPERTY(QString placeholderImage
+               READ placeholderImage
+               WRITE setPlaceholderImage
+               RESET resetPlaceholderImage
+               NOTIFY placeholderImageChanged)
     Q_PROPERTY(AkAudioCaps audioCaps
                READ audioCaps
                WRITE setAudioCaps
@@ -53,14 +90,6 @@ class LocalStreaming: public QObject
                WRITE setVideoCaps
                RESET resetVideoCaps
                NOTIFY videoCapsChanged)
-    Q_PROPERTY(int videoGOP
-               READ videoGOP
-               WRITE setVideoGOP
-               RESET resetVideoGOP
-               NOTIFY videoGOPChanged)
-    Q_PROPERTY(int defaultVideoGOP
-               READ defaultVideoGOP
-               CONSTANT)
     Q_PROPERTY(AkElement::ElementState state
                READ state
                WRITE setState
@@ -75,76 +104,84 @@ class LocalStreaming: public QObject
     Q_PROPERTY(QString defaultVideoFormat
                READ defaultVideoFormat
                CONSTANT)
+    Q_PROPERTY(bool hasActiveClients
+               READ hasActiveClients
+               NOTIFY hasActiveClientsChanged)
 
     public:
-        LocalStreaming(QQmlApplicationEngine *engine=nullptr,
+        LocalStreaming(const EncodingPtr &encoding,
+                       QQmlApplicationEngine *engine=nullptr,
                        QObject *parent=nullptr);
         ~LocalStreaming();
 
         Q_INVOKABLE QString location() const;
         Q_INVOKABLE QString defaultURL() const;
+        Q_INVOKABLE int httpPort() const;
+        Q_INVOKABLE int rtspPort() const;
+        Q_INVOKABLE QString resource() const;
+        Q_INVOKABLE bool authEnabled() const;
+        Q_INVOKABLE QString user() const;
+        Q_INVOKABLE QString password() const;
+        Q_INVOKABLE QString placeholderImage() const;
         Q_INVOKABLE AkAudioCaps audioCaps() const;
         Q_INVOKABLE AkVideoCaps videoCaps() const;
-        Q_INVOKABLE int videoGOP() const;
-        Q_INVOKABLE int defaultVideoGOP() const;
         Q_INVOKABLE AkElement::ElementState state() const;
         Q_INVOKABLE bool isLocalStreamingSupported() const;
         Q_INVOKABLE QString locationFormat(const QString &location) const;
         Q_INVOKABLE QStringList videoFormats() const;
         Q_INVOKABLE QString defaultVideoFormat() const;
+        Q_INVOKABLE bool hasActiveClients() const;
         Q_INVOKABLE QString formatDescription(const QString &format) const;
+        Q_INVOKABLE bool isVideoOnlyFormat(const QString &format) const;
         Q_INVOKABLE QString codec(AkCaps::CapsType type) const;
         Q_INVOKABLE QString defaultCodec(const QString &format,
                                          AkCaps::CapsType type) const;
         Q_INVOKABLE QStringList supportedCodecs(const QString &format,
                                                 AkCaps::CapsType type) const;
         Q_INVOKABLE QString codecDescription(const QString &codec) const;
-        Q_INVOKABLE AkPropertyOptions codecOptions(AkCaps::CapsType type) const;
-        Q_INVOKABLE QVariant codecOptionValue(AkCaps::CapsType type,
-                                              const QString &option) const;
-        Q_INVOKABLE int bitrate(AkCaps::CapsType type) const;
-        Q_INVOKABLE int defaultBitrate(AkCaps::CapsType type) const;
 
     private:
         LocalStreamingPrivate *d;
 
     signals:
         void locationChanged(const QString &location);
+        void httpPortChanged(int httpPort);
+        void rtspPortChanged(int rtspPort);
+        void resourceChanged(const QString &resource);
+        void authEnabledChanged(bool authEnabled);
+        void userChanged(const QString &user);
+        void passwordChanged(const QString &password);
+        void placeholderImageChanged(const QString &placeholderImage);
+        void hasActiveClientsChanged(bool hasActiveClients);
         void audioCapsChanged(const AkAudioCaps &audioCaps);
         void videoCapsChanged(const AkVideoCaps &videoCaps);
-        void videoGOPChanged(int videoGOP);
         void stateChanged(AkElement::ElementState state);
-        void codecChanged(AkCaps::CapsType type, const QString &codec);
-        void codecOptionsChanged(AkCaps::CapsType type,
-                                 const AkPropertyOptions &options);
-        void codecOptionValueChanged(AkCaps::CapsType type,
-                                     const QString &option,
-                                     const QVariant &value);
-        void bitrateChanged(AkCaps::CapsType type, int bitrate);
         void streamingError(const QString &error);
         void streamingWarning(const QString &warning);
 
     public slots:
         void setLocation(const QString &location);
+        void setHttpPort(int httpPort);
+        void setRtspPort(int rtspPort);
+        void setResource(const QString &resource);
+        void setAuthEnabled(bool authEnabled);
+        void setUser(const QString &user);
+        void setPassword(const QString &password);
+        void setPlaceholderImage(const QString &placeholderImage);
         void setAudioCaps(const AkAudioCaps &audioCaps);
         void setVideoCaps(const AkVideoCaps &videoCaps);
-        void setVideoGOP(int gop);
         bool setState(AkElement::ElementState state);
-        void setCodec(AkCaps::CapsType type, const QString &codec);
-        void setCodecOptionValue(AkCaps::CapsType type,
-                                 const QString &option,
-                                 const QVariant &value);
-        void setBitrate(AkCaps::CapsType type, int bitrate);
         void resetLocation();
+        void resetHttpPort();
+        void resetRtspPort();
+        void resetResource();
+        void resetAuthEnabled();
+        void resetUser();
+        void resetPassword();
+        void resetPlaceholderImage();
         void resetAudioCaps();
         void resetVideoCaps();
-        void resetVideoGOP();
         void resetState();
-        void resetCodec(AkCaps::CapsType type);
-        void resetCodecOptionValue(AkCaps::CapsType type,
-                                   const QString &option);
-        void resetCodecOptions(AkCaps::CapsType type);
-        void resetBitrate(AkCaps::CapsType type);
         AkPacket iStream(const AkPacket &packet);
         void setQmlEngine(QQmlApplicationEngine *engine=nullptr);
 };

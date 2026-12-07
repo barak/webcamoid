@@ -4,8 +4,8 @@
         {
             "name": "SwapRB",
             "description": "Swap red and blue",
-            "id": "VideoFilter/SwapRB",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/SwapRB",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

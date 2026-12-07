@@ -23,9 +23,11 @@
 #include <QNetworkInterface>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QRandomGenerator>
+#include <QRegularExpression>
 #include <QSettings>
-#include <QThreadPool>
 #include <QTimer>
+#include <QUrl>
 #include <ak.h>
 #include <akaudiocaps.h>
 #include <akcaps.h>
@@ -43,30 +45,23 @@
 #include <iak/akvideostreamer.h>
 
 #include "localstreaming.h"
+#include "encoding.h"
 
-#define DEFAULT_AUDIO_BITRATE 128000
-#define DEFAULT_VIDEO_BITRATE 1500000
-#define DEFAULT_VIDEO_GOP 2000
+#define DEFAULT_HTTP_PORT 8080
+#define DEFAULT_RTSP_PORT 8554
+#define DEFAULT_RESOURCE "stream"
+#define DEFAULT_USER "webcamoid"
+#define PASSWORD_LENGTH 8
 
 struct LocalStreamingFormatInfo
 {
     QString pluginID;
     QString name;
     QString description;
-    QStringList audioPluginsID;
-    QStringList videoPluginsID;
-    QString defaultAudioPluginID;
-    QString defaultVideoPluginID;
-};
-
-struct LocalStreamingCodecInfo
-{
-    QString pluginID;
-    AkCaps::CapsType type;
-    AkCodecID codecID;
-    QString name;
-    QString description;
-    int priority;
+    QStringList audioCodecs; // Generic codecs.
+    QStringList videoCodecs;
+    QString defaultAudioCodec;
+    QString defaultVideoCodec;
 };
 
 struct LocalStreamingPluginPriority
@@ -83,9 +78,8 @@ class LocalStreamingPrivate
     public:
         LocalStreaming *self;
         QQmlApplicationEngine *m_engine {nullptr};
-        quint32 m_localPort {8080};
-        QString m_localResource {"stream"};
-        QString m_localFormat {"webm"};
+        quint32 m_localPort {DEFAULT_HTTP_PORT};
+        QString m_localResource {DEFAULT_RESOURCE};
         QString m_location;
         bool m_enabled {false};
 
@@ -96,37 +90,38 @@ class LocalStreamingPrivate
         bool m_isStreaming {false};
         bool m_pause {false};
 
-        // Bitrates
-        int m_audioBitrate {DEFAULT_AUDIO_BITRATE};
-        int m_videoBitrate {DEFAULT_VIDEO_BITRATE};
-        int m_videoGOP {DEFAULT_VIDEO_GOP};
+        // Shared encoding settings
+        EncodingPtr m_encoding;
 
         QVector<LocalStreamingFormatInfo> m_supportedFormats;
-        QVector<LocalStreamingCodecInfo> m_supportedCodecs;
         QString m_defaultFormat;
 
         // Active encoder/streamer instances
         AkVideoStreamerPtr m_streamer;
-        AkAudioEncoderPtr  m_audioEncoder;
-        QString            m_audioPluginID;
-        AkVideoEncoderPtr  m_videoEncoder;
-        QString            m_videoPluginID;
 
         QMetaObject::Connection m_audioHeadersChangedConnection;
         QMetaObject::Connection m_videoHeadersChangedConnection;
+        std::atomic<bool> m_hasActiveClients {false};
         QMutex m_mutex;
-        QThreadPool m_threadPool;
-        AkVideoPacket m_curPacket;
         AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
         QTimer m_ipCheckTimer;
 
+        // Other settings of the local server.
+        quint16 m_rtspPort {DEFAULT_RTSP_PORT};
+        bool m_authEnabled {false};
+        QString m_user;
+        QString m_password;
+        QString m_placeholderImage;
+
         explicit LocalStreamingPrivate(LocalStreaming *self);
         void loadConfigs();
-        void loadCodecOptions(AkCaps::CapsType type);
-        void initSupportedCodecs();
         void initSupportedFormats();
         QString getLocalIPAddress() const;
+        QString buildLocation() const;
         void updateLocation();
+        static QString randomPassword();
+        void ensureCredentials();
+        void saveValue(const QString &key, const QVariant &value);
         QString extensionForFormat(const QString &formatId) const;
         static AkVideoStreamerPtr streamerPluginForUrl(const QString &url);
         QString formatFromLocation(const QString &location) const;
@@ -136,23 +131,36 @@ class LocalStreamingPrivate
         void printStreamingParameters();
         bool init();
         void uninit();
+        bool startServer();
+        void stopServer();
+        void applyConfig();
         void saveLocation(const QString &location);
         void saveAudioCaps(const AkAudioCaps &audioCaps);
         void saveVideoCaps(const AkVideoCaps &videoCaps);
-        void saveCodec(AkCaps::CapsType type, const QString &codec);
-        void saveCodecOptionValue(AkCaps::CapsType type,
-                                  const QString &option,
-                                  const QVariant &value);
-        void saveBitrate(AkCaps::CapsType type, int bitrate);
-        void saveVideoGOP(int gop);
 };
 
-LocalStreaming::LocalStreaming(QQmlApplicationEngine *engine, QObject *parent):
+LocalStreaming::LocalStreaming(const EncodingPtr &encoding,
+                               QQmlApplicationEngine *engine,
+                               QObject *parent):
     QObject(parent)
 {
     this->d = new LocalStreamingPrivate(this);
+    this->d->m_encoding = encoding;
     this->setQmlEngine(engine);
+    this->d->initSupportedFormats();
     this->d->loadConfigs();
+
+    // The server restarts itself, and its clients are disconnected, to use
+    // the new encoding settings: wait until the user finishes editing them
+    // instead of restarting it with every change.
+    QObject::connect(this->d->m_encoding.data(),
+                     &Encoding::changesCommitted,
+                     this,
+                     [this] () {
+        // The codecs available for each format depend on the encoders.
+        this->d->initSupportedFormats();
+        this->d->applyConfig();
+    });
 
     this->d->m_ipCheckTimer.setInterval(5000);
     QObject::connect(&this->d->m_ipCheckTimer,
@@ -162,11 +170,17 @@ LocalStreaming::LocalStreaming(QQmlApplicationEngine *engine, QObject *parent):
         this->d->updateLocation();
     });
     this->d->m_ipCheckTimer.start();
+
+    // The server runs while the location is set, whatever the state of the
+    // pipeline is.
+    if (this->d->m_enabled)
+        this->d->startServer();
 }
 
 LocalStreaming::~LocalStreaming()
 {
     this->setState(AkElement::ElementStateNull);
+    this->d->stopServer();
     delete this->d;
 }
 
@@ -177,14 +191,44 @@ QString LocalStreaming::location() const
 
 QString LocalStreaming::defaultURL() const
 {
-    auto host = this->d->getLocalIPAddress();
-    QString ext = "webm";
-    auto formatParts = this->d->m_defaultFormat.split(':');
+    return QString("http://%1:%2/")
+           .arg(this->d->getLocalIPAddress())
+           .arg(this->d->m_localPort);
+}
 
-    if (formatParts.size() >= 2)
-        ext = formatParts[1];
+int LocalStreaming::httpPort() const
+{
+    return int(this->d->m_localPort);
+}
 
-    return QString("http://%1:8080/stream.%2").arg(host, ext);
+int LocalStreaming::rtspPort() const
+{
+    return this->d->m_rtspPort;
+}
+
+QString LocalStreaming::resource() const
+{
+    return this->d->m_localResource;
+}
+
+bool LocalStreaming::authEnabled() const
+{
+    return this->d->m_authEnabled;
+}
+
+QString LocalStreaming::user() const
+{
+    return this->d->m_user;
+}
+
+QString LocalStreaming::password() const
+{
+    return this->d->m_password;
+}
+
+QString LocalStreaming::placeholderImage() const
+{
+    return this->d->m_placeholderImage;
 }
 
 AkAudioCaps LocalStreaming::audioCaps() const
@@ -195,16 +239,6 @@ AkAudioCaps LocalStreaming::audioCaps() const
 AkVideoCaps LocalStreaming::videoCaps() const
 {
     return this->d->m_videoCaps;
-}
-
-int LocalStreaming::videoGOP() const
-{
-    return this->d->m_videoGOP;
-}
-
-int LocalStreaming::defaultVideoGOP() const
-{
-    return DEFAULT_VIDEO_GOP;
 }
 
 AkElement::ElementState LocalStreaming::state() const
@@ -247,6 +281,11 @@ QString LocalStreaming::defaultVideoFormat() const
     return this->d->m_defaultFormat;
 }
 
+bool LocalStreaming::hasActiveClients() const
+{
+    return this->d->m_hasActiveClients;
+}
+
 QString LocalStreaming::formatDescription(const QString &format) const
 {
     auto formatParts = format.split(':');
@@ -269,25 +308,29 @@ QString LocalStreaming::formatDescription(const QString &format) const
     return it->description;
 }
 
+bool LocalStreaming::isVideoOnlyFormat(const QString &format) const
+{
+    auto formatParts = format.split(':');
+
+    if (formatParts.size() < 2)
+        return false;
+
+    auto pluginID = formatParts[0];
+    auto muxerID = formatParts[1];
+
+    auto muxerPlugin = akPluginManager->create<AkVideoStreamer>(pluginID);
+
+    if (!muxerPlugin)
+        return false;
+
+    return muxerPlugin->isVideoOnlyFormat(muxerID);
+}
+
 QString LocalStreaming::codec(AkCaps::CapsType type) const
 {
-    switch (type) {
-    case AkCaps::CapsAudio:
-        if (this->d->m_audioEncoder)
-            return this->d->m_audioPluginID + ':' + this->d->m_audioEncoder->codec();
-
-        break;
-
-    case AkCaps::CapsVideo:
-        if (this->d->m_videoEncoder)
-            return this->d->m_videoPluginID + ':' + this->d->m_videoEncoder->codec();
-
-        break;
-    default:
-        break;
-    }
-
-    return {};
+    // The codecs depend on the format of the location.
+    return this->d->defaultCodec(this->d->formatFromLocation(this->d->m_location),
+                                 type);
 }
 
 QString LocalStreaming::defaultCodec(const QString &format,
@@ -319,117 +362,173 @@ QStringList LocalStreaming::supportedCodecs(const QString &format,
     QStringList codecs;
 
     if (type == AkCaps::CapsAudio || type == AkCaps::CapsAny)
-        for (auto &codec: it->audioPluginsID)
-            codecs << codec;
+        codecs << it->audioCodecs;
 
     if (type == AkCaps::CapsVideo || type == AkCaps::CapsAny)
-        for (auto &codec: it->videoPluginsID)
-            codecs << codec;
+        codecs << it->videoCodecs;
 
     return codecs;
 }
 
 QString LocalStreaming::codecDescription(const QString &codec) const
 {
-    auto parts = codec.split(':');
-
-    if (parts.size() < 2)
-        return {};
-
-    auto pluginID  = parts[0];
-    auto codecName = parts[1];
-
-    for (auto &c: this->d->m_supportedCodecs)
-        if (c.pluginID == pluginID && c.name == codecName)
-            return c.description;
-
-    return {};
+    return this->d->m_encoding->codecDescription(codec);
 }
 
-AkPropertyOptions LocalStreaming::codecOptions(AkCaps::CapsType type) const
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        return this->d->m_audioEncoder? this->d->m_audioEncoder->options(): AkPropertyOptions();
-    case AkCaps::CapsVideo:
-        return this->d->m_videoEncoder? this->d->m_videoEncoder->options(): AkPropertyOptions();
-    default:
-        break;
-    }
-
-    return {};
-}
-
-QVariant LocalStreaming::codecOptionValue(AkCaps::CapsType type,
-                                     const QString &option) const
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        return this->d->m_audioEncoder? this->d->m_audioEncoder->optionValue(option): QVariant {};
-    case AkCaps::CapsVideo:
-        return this->d->m_videoEncoder? this->d->m_videoEncoder->optionValue(option): QVariant {};
-    default:
-        break;
-    }
-
-    return {};
-}
-
-int LocalStreaming::bitrate(AkCaps::CapsType type) const
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        return this->d->m_audioBitrate;
-
-    case AkCaps::CapsVideo:
-        return this->d->m_videoBitrate;
-
-    default:
-        break;
-    }
-
-    return 0;
-}
-
-int LocalStreaming::defaultBitrate(AkCaps::CapsType type) const
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        return DEFAULT_AUDIO_BITRATE;
-
-    case AkCaps::CapsVideo:
-        return DEFAULT_VIDEO_BITRATE;
-
-    default:
-        break;
-    }
-
-    return 0;
-}
-
+// The location is the address of the web page of the server:
+// http://<local IP address>:<HTTP port>/. The IP address is always the one of
+// this computer, so only the port of the given location is used.
 void LocalStreaming::setLocation(const QString &location)
 {
-    if (this->d->m_location == location)
+    auto enabled = !location.isEmpty();
+
+    if (enabled) {
+        auto port = QUrl(location).port();
+
+        if (port > 0
+            && port <= 65535
+            && quint32(port) != this->d->m_localPort) {
+            this->d->m_localPort = quint32(port);
+            emit this->httpPortChanged(port);
+            this->d->saveValue("localPort", port);
+        }
+    }
+
+    auto newLocation = enabled? this->d->buildLocation(): QString();
+
+    if (this->d->m_enabled == enabled && this->d->m_location == newLocation)
         return;
 
-    this->d->m_enabled = !location.isEmpty();
-    this->d->m_location = location;
-    emit this->locationChanged(location);
-    this->d->saveLocation(location);
+    this->d->m_enabled = enabled;
+    this->d->m_location = newLocation;
+    emit this->locationChanged(newLocation);
+    this->d->saveLocation(newLocation);
 
-    // Reload codecs based on the new location format
-    auto format = this->d->formatFromLocation(location);
+    if (!this->d->m_enabled)
+        this->d->stopServer();
+    else if (!this->d->m_streamer)
+        this->d->startServer();
+    else
+        this->d->applyConfig();
+}
 
-    if (!format.isEmpty()) {
-        auto defaultAudio = this->d->defaultCodec(format, AkCaps::CapsAudio);
-        auto defaultVideo = this->d->defaultCodec(format, AkCaps::CapsVideo);
+void LocalStreaming::setHttpPort(int httpPort)
+{
+    httpPort = qBound(1, httpPort, 65535);
 
-        if (!defaultAudio.isEmpty())
-            this->setCodec(AkCaps::CapsAudio, defaultAudio);
+    if (int(this->d->m_localPort) == httpPort)
+        return;
 
-        if (!defaultVideo.isEmpty())
-            this->setCodec(AkCaps::CapsVideo, defaultVideo);
+    this->d->m_localPort = quint32(httpPort);
+    emit this->httpPortChanged(httpPort);
+    this->d->saveValue("localPort", httpPort);
+
+    // The address of the server includes the port.
+    this->d->updateLocation();
+}
+
+void LocalStreaming::setRtspPort(int rtspPort)
+{
+    rtspPort = qBound(1, rtspPort, 65535);
+
+    if (this->d->m_rtspPort == rtspPort)
+        return;
+
+    this->d->m_rtspPort = quint16(rtspPort);
+    emit this->rtspPortChanged(rtspPort);
+    this->d->saveValue("rtspPort", rtspPort);
+    this->d->applyConfig();
+}
+
+// It is the base name of the paths of the streams, so it can only have the
+// characters that the server accepts.
+void LocalStreaming::setResource(const QString &resource)
+{
+    static const QRegularExpression resourceValidator("^[A-Za-z0-9_.-]+$");
+    auto value = resource.trimmed();
+
+    if (value.isEmpty())
+        value = DEFAULT_RESOURCE;
+
+    if (!resourceValidator.match(value).hasMatch()) {
+        qWarning() << "Invalid resource name:" << resource;
+
+        return;
     }
+
+    if (this->d->m_localResource == value)
+        return;
+
+    this->d->m_localResource = value;
+    emit this->resourceChanged(value);
+    this->d->saveValue("localResource", value);
+    this->d->applyConfig();
+}
+
+// With the authentication enabled, empty fields are filled: a default user
+// and a random password.
+void LocalStreaming::setAuthEnabled(bool authEnabled)
+{
+    if (this->d->m_authEnabled == authEnabled)
+        return;
+
+    this->d->m_authEnabled = authEnabled;
+
+    if (authEnabled)
+        this->d->ensureCredentials();
+
+    emit this->authEnabledChanged(authEnabled);
+    this->d->saveValue("authEnabled", authEnabled);
+    this->d->applyConfig();
+}
+
+void LocalStreaming::setUser(const QString &user)
+{
+    auto value = user.trimmed();
+
+    if (this->d->m_authEnabled && value.isEmpty())
+        value = DEFAULT_USER;
+
+    if (this->d->m_user == value)
+        return;
+
+    this->d->m_user = value;
+    emit this->userChanged(value);
+    this->d->saveValue("user", value);
+    this->d->applyConfig();
+}
+
+void LocalStreaming::setPassword(const QString &password)
+{
+    auto value = password;
+
+    if (this->d->m_authEnabled && value.isEmpty())
+        value = LocalStreamingPrivate::randomPassword();
+
+    if (this->d->m_password == value)
+        return;
+
+    this->d->m_password = value;
+    emit this->passwordChanged(value);
+    this->d->saveValue("password", value);
+    this->d->applyConfig();
+}
+
+// The path of an image file.
+void LocalStreaming::setPlaceholderImage(const QString &placeholderImage)
+{
+    auto value = placeholderImage.trimmed();
+
+    if (value.startsWith("file:"))
+        value = QUrl(value).toLocalFile();
+
+    if (this->d->m_placeholderImage == value)
+        return;
+
+    this->d->m_placeholderImage = value;
+    emit this->placeholderImageChanged(value);
+    this->d->saveValue("placeholderImage", value);
+    this->d->applyConfig();
 }
 
 void LocalStreaming::setAudioCaps(const AkAudioCaps &audioCaps)
@@ -440,6 +539,7 @@ void LocalStreaming::setAudioCaps(const AkAudioCaps &audioCaps)
     this->d->m_audioCaps = audioCaps;
     emit this->audioCapsChanged(audioCaps);
     this->d->saveAudioCaps(audioCaps);
+    this->d->applyConfig();
 }
 
 void LocalStreaming::setVideoCaps(const AkVideoCaps &videoCaps)
@@ -450,16 +550,7 @@ void LocalStreaming::setVideoCaps(const AkVideoCaps &videoCaps)
     this->d->m_videoCaps = videoCaps;
     emit this->videoCapsChanged(videoCaps);
     this->d->saveVideoCaps(videoCaps);
-}
-
-void LocalStreaming::setVideoGOP(int gop)
-{
-    if (this->d->m_videoGOP == gop)
-        return;
-
-    this->d->m_videoGOP = gop;
-    emit this->videoGOPChanged(gop);
-    this->d->saveVideoGOP(gop);
+    this->d->applyConfig();
 }
 
 bool LocalStreaming::setState(AkElement::ElementState state)
@@ -531,133 +622,44 @@ bool LocalStreaming::setState(AkElement::ElementState state)
     return false;
 }
 
-void LocalStreaming::setCodec(AkCaps::CapsType type, const QString &codec)
-{
-    auto parts     = codec.split(':');
-    auto pluginID  = parts.value(0);
-    auto codecName = parts.value(1);
-
-    switch (type) {
-    case AkCaps::CapsAudio: {
-        auto cur = this->d->m_audioEncoder?
-                       this->d->m_audioPluginID + ':' + this->d->m_audioEncoder->codec():
-                       QString();
-
-        if (codec == cur)
-            return;
-
-        auto enc = akPluginManager->create<AkAudioEncoder>(pluginID);
-
-        if (enc)
-            enc->setCodec(codecName);
-        else
-            qWarning() << "Failed to create audio encoder:" << pluginID;
-
-        this->d->m_audioEncoder  = enc;
-        this->d->m_audioPluginID = pluginID;
-        emit this->codecChanged(type, codec);
-        this->d->saveCodec(type, codec);
-        this->d->loadCodecOptions(AkCaps::CapsAudio);
-
-        break;
-    }
-
-    case AkCaps::CapsVideo: {
-        auto cur = this->d->m_videoEncoder?
-                       this->d->m_videoPluginID + ':' + this->d->m_videoEncoder->codec():
-                       QString();
-
-        if (codec == cur)
-            return;
-
-        auto enc = akPluginManager->create<AkVideoEncoder>(pluginID);
-
-        if (enc)
-            enc->setCodec(codecName);
-        else
-            qWarning() << "Failed to create video encoder:" << pluginID;
-
-        this->d->m_videoEncoder  = enc;
-        this->d->m_videoPluginID = pluginID;
-        emit this->codecChanged(type, codec);
-        this->d->saveCodec(type, codec);
-        this->d->loadCodecOptions(AkCaps::CapsVideo);
-
-        break;
-    }
-
-    default:
-        break;
-    }
-}
-
-void LocalStreaming::setCodecOptionValue(AkCaps::CapsType type,
-                                    const QString &option,
-                                    const QVariant &value)
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        if (!this->d->m_audioEncoder)
-            return;
-
-        if (this->d->m_audioEncoder->optionValue(option) == value)
-            return;
-
-        this->d->m_audioEncoder->setOptionValue(option, value);
-        emit this->codecOptionValueChanged(type, option, value);
-        this->d->saveCodecOptionValue(type, option, value);
-
-        break;
-
-    case AkCaps::CapsVideo:
-        if (!this->d->m_videoEncoder)
-            return;
-
-        if (this->d->m_videoEncoder->optionValue(option) == value)
-            return;
-
-        this->d->m_videoEncoder->setOptionValue(option, value);
-        emit this->codecOptionValueChanged(type, option, value);
-        this->d->saveCodecOptionValue(type, option, value);
-
-        break;
-
-    default:
-        break;
-    }
-}
-
-void LocalStreaming::setBitrate(AkCaps::CapsType type, int bitrate)
-{
-    switch (type) {
-    case AkCaps::CapsAudio:
-        if (this->d->m_audioBitrate == bitrate)
-            return;
-
-        this->d->m_audioBitrate = bitrate;
-        emit this->bitrateChanged(type, bitrate);
-        this->d->saveBitrate(type, bitrate);
-
-        break;
-
-    case AkCaps::CapsVideo:
-        if (this->d->m_videoBitrate == bitrate)
-            return;
-
-        this->d->m_videoBitrate = bitrate;
-        emit this->bitrateChanged(type, bitrate);
-        this->d->saveBitrate(type, bitrate);
-
-        break;
-
-    default:
-        break;
-    }
-}
-
 void LocalStreaming::resetLocation()
 {
     this->setLocation({});
+}
+
+void LocalStreaming::resetHttpPort()
+{
+    this->setHttpPort(DEFAULT_HTTP_PORT);
+}
+
+void LocalStreaming::resetRtspPort()
+{
+    this->setRtspPort(DEFAULT_RTSP_PORT);
+}
+
+void LocalStreaming::resetResource()
+{
+    this->setResource(DEFAULT_RESOURCE);
+}
+
+void LocalStreaming::resetAuthEnabled()
+{
+    this->setAuthEnabled(false);
+}
+
+void LocalStreaming::resetUser()
+{
+    this->setUser({});
+}
+
+void LocalStreaming::resetPassword()
+{
+    this->setPassword({});
+}
+
+void LocalStreaming::resetPlaceholderImage()
+{
+    this->setPlaceholderImage({});
 }
 
 void LocalStreaming::resetAudioCaps()
@@ -670,68 +672,27 @@ void LocalStreaming::resetVideoCaps()
     this->setVideoCaps({});
 }
 
-void LocalStreaming::resetVideoGOP()
-{
-    this->setVideoGOP(DEFAULT_VIDEO_GOP);
-}
-
 void LocalStreaming::resetState()
 {
     this->setState(AkElement::ElementStateNull);
 }
 
-void LocalStreaming::resetCodec(AkCaps::CapsType type)
-{
-    auto format = this->d->formatFromLocation(this->d->m_location);
-    this->setCodec(type, this->d->defaultCodec(format, type));
-}
-
-void LocalStreaming::resetCodecOptionValue(AkCaps::CapsType type,
-                                      const QString &option)
-{
-    this->setCodecOptionValue(type, option,
-                              this->codecOptionValue(type, option));
-}
-
-void LocalStreaming::resetCodecOptions(AkCaps::CapsType type)
-{
-    for (auto &option: this->codecOptions(type))
-        this->resetCodecOptionValue(type, option.name());
-}
-
-void LocalStreaming::resetBitrate(AkCaps::CapsType type)
-{
-    this->setBitrate(type,
-                     type == AkCaps::CapsVideo?
-                         DEFAULT_VIDEO_BITRATE:
-                         DEFAULT_AUDIO_BITRATE);
-}
-
+// The raw audio and video go straight to the server, it encodes them as the
+// clients ask for.
 AkPacket LocalStreaming::iStream(const AkPacket &packet)
 {
-    if (packet.type() == AkPacket::PacketVideo) {
-        QMutexLocker locker(&this->d->m_mutex);
-        this->d->m_curPacket = packet;
-    }
+    if (!this->d->m_hasActiveClients.load(std::memory_order_relaxed))
+        return {};
 
-    if (this->d->m_isStreaming) {
-        switch (packet.type()) {
-        case AkPacket::PacketAudio:
-            if (this->d->m_audioEncoder)
-                this->d->m_audioEncoder->iStream(packet);
+    if (packet.type() != AkPacket::PacketAudio
+        && packet.type() != AkPacket::PacketVideo)
+        return {};
 
-            break;
+    // The server can be replaced from another thread.
+    QMutexLocker locker(&this->d->m_mutex);
 
-        case AkPacket::PacketVideo:
-            if (this->d->m_videoEncoder)
-                this->d->m_videoEncoder->iStream(packet);
-
-            break;
-
-        default:
-            break;
-        }
-    }
+    if (this->d->m_streamer)
+        this->d->m_streamer->iStream(packet);
 
     return {};
 }
@@ -750,71 +711,6 @@ void LocalStreaming::setQmlEngine(QQmlApplicationEngine *engine)
 LocalStreamingPrivate::LocalStreamingPrivate(LocalStreaming *self):
     self(self)
 {
-    this->initSupportedCodecs();
-    this->initSupportedFormats();
-}
-
-void LocalStreamingPrivate::initSupportedCodecs()
-{
-    this->m_supportedCodecs.clear();
-
-    auto audioEncoders =
-            akPluginManager->listPlugins("^AudioEncoder([/]([0-9a-zA-Z_])+)+$",
-                                         {},
-                                         AkPluginManager::FilterEnabled
-                                         | AkPluginManager::FilterRegexp);
-
-    for (auto &encoder: audioEncoders) {
-        auto plugin = akPluginManager->create<AkAudioEncoder>(encoder);
-
-        if (!plugin)
-            continue;
-
-        auto info = akPluginManager->pluginInfo(encoder);
-
-        for (auto &codec: plugin->codecs())
-            this->m_supportedCodecs << LocalStreamingCodecInfo {encoder,
-                                                  AkCaps::CapsAudio,
-                                                  plugin->codecID(codec),
-                                                  codec,
-                                                  plugin->codecDescription(codec),
-                                                  info.priority()};
-    }
-
-    auto videoEncoders =
-            akPluginManager->listPlugins("^VideoEncoder([/]([0-9a-zA-Z_])+)+$",
-                                         {},
-                                         AkPluginManager::FilterEnabled
-                                         | AkPluginManager::FilterRegexp);
-
-    QString excludedCodecs = {
-        "h264_mediacodec"
-    };
-
-    for (auto &encoder: videoEncoders) {
-        auto plugin = akPluginManager->create<AkVideoEncoder>(encoder);
-
-        if (!plugin)
-            continue;
-
-        auto info = akPluginManager->pluginInfo(encoder);
-
-        for (auto &codec: plugin->codecs())
-            if (!excludedCodecs.contains(codec)) {
-                this->m_supportedCodecs << LocalStreamingCodecInfo {encoder,
-                                           AkCaps::CapsVideo,
-                                           plugin->codecID(codec),
-                                           codec,
-                                           plugin->codecDescription(codec),
-                                           info.priority()};
-            }
-    }
-
-    std::sort(this->m_supportedCodecs.begin(),
-              this->m_supportedCodecs.end(),
-              [] (const LocalStreamingCodecInfo &a, const LocalStreamingCodecInfo &b) {
-                  return a.description < b.description;
-              });
 }
 
 void LocalStreamingPrivate::initSupportedFormats()
@@ -828,6 +724,33 @@ void LocalStreamingPrivate::initSupportedFormats()
                                          | AkPluginManager::FilterRegexp);
     QVector<LocalStreamingPluginPriority> formatsPriority;
 
+    // The codec of each format is a generic one, a codec is available when
+    // the muxer supports the codec ID used by the encoder currently associated
+    // to it.
+    auto codecsFor = [this] (AkCaps::CapsType type,
+                             const QList<AkCodecID> &supported,
+                             AkCodecID defaultID,
+                             QString &defaultCodec) -> QStringList {
+        QStringList codecs;
+
+        for (auto &codec: this->m_encoding->codecs(type)) {
+            auto id = this->m_encoding->encoderCodecID(type, codec);
+
+            if (!supported.contains(id))
+                continue;
+
+            codecs << codec;
+
+            if (id == defaultID)
+                defaultCodec = codec;
+        }
+
+        if (defaultCodec.isEmpty())
+            defaultCodec = codecs.value(0);
+
+        return codecs;
+    };
+
     for (auto &muxerPluginId: muxerPlugins) {
         auto muxerInfo = akPluginManager->pluginInfo(muxerPluginId);
         auto muxerPlugin = akPluginManager->create<AkVideoStreamer>(muxerPluginId);
@@ -837,95 +760,49 @@ void LocalStreamingPrivate::initSupportedFormats()
 
         for (auto &protocol: muxerPlugin->protocols()) {
             for (auto &muxer: muxerPlugin->supportedFormats(protocol)) {
-                QVector<LocalStreamingPluginPriority> codecsPriority;
-                QVector<QString> audioPluginsID;
-                auto supportedAudioCodecs =
-                        muxerPlugin->supportedCodecs(muxer,
-                                                     AkCompressedCaps::CapsType_Audio);
-                auto defaultAudioCodec =
-                        muxerPlugin->defaultCodec(muxer,
-                                                  AkCompressedCaps::CapsType_Audio);
+                QString defaultAudioCodec;
+                auto audioCodecs =
+                        codecsFor(AkCaps::CapsAudio,
+                                  muxerPlugin->supportedCodecs(muxer,
+                                                               AkCompressedCaps::CapsType_Audio),
+                                  muxerPlugin->defaultCodec(muxer,
+                                                            AkCompressedCaps::CapsType_Audio),
+                                  defaultAudioCodec);
 
-                for (auto &codec: this->m_supportedCodecs)
-                    if (supportedAudioCodecs.contains(codec.codecID)
-                        && codec.type == AkCaps::CapsAudio) {
-                        auto id = codec.pluginID + ':' + codec.name;
-                        audioPluginsID << id;
-
-                        if (codec.codecID == defaultAudioCodec)
-                            codecsPriority << LocalStreamingPluginPriority {id, codec.priority};
-                    }
-
-                if (audioPluginsID.isEmpty())
+                if (audioCodecs.isEmpty()
+                    && !muxerPlugin->isVideoOnlyFormat(muxer))
                     continue;
 
-                std::sort(codecsPriority.begin(),
-                          codecsPriority.end(),
-                          [] (const LocalStreamingPluginPriority &plugin1,
-                              const LocalStreamingPluginPriority &pluhgin2) -> bool {
-                    return plugin1.priority > pluhgin2.priority;
-                });
-                QString defaultAudioPluginID;
+                QString defaultVideoCodec;
+                auto videoCodecs =
+                        codecsFor(AkCaps::CapsVideo,
+                                  muxerPlugin->supportedCodecs(muxer,
+                                                               AkCompressedCaps::CapsType_Video),
+                                  muxerPlugin->defaultCodec(muxer,
+                                                            AkCompressedCaps::CapsType_Video),
+                                  defaultVideoCodec);
 
-                if (!codecsPriority.isEmpty())
-                    defaultAudioPluginID = codecsPriority[0].pluginID;
-
-                codecsPriority.clear();
-                QVector<QString> videoPluginsID;
-                auto supportedVideoCodecs =
-                        muxerPlugin->supportedCodecs(muxer,
-                                                     AkCompressedCaps::CapsType_Video);
-                auto defaultVideoCodec =
-                        muxerPlugin->defaultCodec(muxer,
-                                                  AkCompressedCaps::CapsType_Video);
-
-                for (auto &codec: this->m_supportedCodecs)
-                    if (supportedVideoCodecs.contains(codec.codecID)
-                        && codec.type == AkCaps::CapsVideo) {
-                        auto id = codec.pluginID + ':' + codec.name;
-                        videoPluginsID << id;
-
-                        if (codec.codecID == defaultVideoCodec)
-                            codecsPriority << LocalStreamingPluginPriority {id, codec.priority};
-                    }
-
-                if (videoPluginsID.isEmpty())
+                if (videoCodecs.isEmpty())
                     continue;
-
-                std::sort(codecsPriority.begin(),
-                          codecsPriority.end(),
-                          [] (const LocalStreamingPluginPriority &plugin1,
-                              const LocalStreamingPluginPriority &plugin2) -> bool {
-                    return plugin1.priority > plugin2.priority;
-                });
-                auto defaultVideoPluginID = codecsPriority.first().pluginID;
 
                 this->m_supportedFormats << LocalStreamingFormatInfo {
                     muxerPluginId,
                     muxer,
                     muxerPlugin->description(muxer),
-                    audioPluginsID,
-                    videoPluginsID,
-                    defaultAudioPluginID,
-                    defaultVideoPluginID
+                    audioCodecs,
+                    videoCodecs,
+                    defaultAudioCodec,
+                    defaultVideoCodec
                 };
 
                 bool formatHasHwCodec = false;
 
-                for (auto &videoPluginID: videoPluginsID) {
-                    auto parts = videoPluginID.split(':');
-
-                    if (parts.size() < 2)
-                        continue;
-
-                    auto encoderPlugin = akPluginManager->create<AkVideoEncoder>(parts[0]);
-
-                    if (encoderPlugin && encoderPlugin->hasHardwareSupport(parts[1])) {
+                for (auto &codec: videoCodecs)
+                    if (this->m_encoding->encoderIsHardware(this->m_encoding->encoder(AkCaps::CapsVideo, codec))) {
                         formatHasHwCodec = true;
 
                         break;
                     }
-                }
 
                 formatsPriority << LocalStreamingPluginPriority {muxerPluginId + ':' + muxer,
                                                    muxerInfo.priority(),
@@ -981,6 +858,49 @@ QString LocalStreamingPrivate::getLocalIPAddress() const
     return QHostAddress(QHostAddress::LocalHost).toString();
 }
 
+QString LocalStreamingPrivate::buildLocation() const
+{
+    return QString("http://%1:%2/")
+           .arg(this->getLocalIPAddress())
+           .arg(this->m_localPort);
+}
+
+QString LocalStreamingPrivate::randomPassword()
+{
+    static const char passwordChars[] =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+    QString password;
+
+    for (int i = 0; i < PASSWORD_LENGTH; i++)
+        password += QChar(passwordChars[QRandomGenerator::system()->bounded(int(sizeof(passwordChars)) - 1)]);
+
+    return password;
+}
+
+// Fills the empty credentials. Used when the authentication is enabled.
+void LocalStreamingPrivate::ensureCredentials()
+{
+    if (this->m_user.isEmpty()) {
+        this->m_user = DEFAULT_USER;
+        emit self->userChanged(this->m_user);
+        this->saveValue("user", this->m_user);
+    }
+
+    if (this->m_password.isEmpty()) {
+        this->m_password = LocalStreamingPrivate::randomPassword();
+        emit self->passwordChanged(this->m_password);
+        this->saveValue("password", this->m_password);
+    }
+}
+
+void LocalStreamingPrivate::saveValue(const QString &key, const QVariant &value)
+{
+    QSettings config;
+    config.beginGroup("LocalStreamingConfigs");
+    config.setValue(key, value);
+    config.endGroup();
+}
+
 void LocalStreamingPrivate::updateLocation()
 {
     if (!this->m_enabled) {
@@ -993,17 +913,17 @@ void LocalStreamingPrivate::updateLocation()
         return;
     }
 
-    auto newLocation = QString("http://%1:%2/%3.%4")
-                           .arg(this->getLocalIPAddress())
-                           .arg(this->m_localPort)
-                           .arg(this->m_localResource)
-                           .arg(this->m_localFormat);
+    auto newLocation = this->buildLocation();
 
     if (newLocation == this->m_location)
         return;
 
     this->m_location = newLocation;
     emit self->locationChanged(this->m_location);
+
+    // The server announces the address, it restarts to use the new one.
+    if (this->m_streamer)
+        this->applyConfig();
 }
 
 QString LocalStreamingPrivate::extensionForFormat(const QString &formatId) const
@@ -1078,64 +998,16 @@ QString LocalStreamingPrivate::defaultCodec(const QString &format,
 
     switch (type) {
     case AkCaps::CapsAudio:
-        return it->defaultAudioPluginID;
+        return it->defaultAudioCodec;
 
     case AkCaps::CapsVideo:
-        return it->defaultVideoPluginID;
+        return it->defaultVideoCodec;
 
     default:
         break;
     }
 
     return {};
-}
-
-void LocalStreamingPrivate::loadCodecOptions(AkCaps::CapsType type)
-{
-    switch (type) {
-    case AkCaps::CapsAudio: {
-        if (!this->m_audioEncoder)
-            return;
-
-        emit self->codecOptionsChanged(type, this->m_audioEncoder->options());
-
-        QSettings config;
-        auto id = this->normalizePluginID(this->m_audioPluginID
-                                          + ':' + this->m_audioEncoder->codec());
-        config.beginGroup("LocalStreamingConfigs_AudioCodecOptions_" + id);
-
-        for (auto &opt: this->m_audioEncoder->options())
-            if (config.contains(opt.name()))
-                this->m_audioEncoder->setOptionValue(opt.name(),
-                                                     config.value(opt.name()));
-
-        config.endGroup();
-
-        break;
-    }
-    case AkCaps::CapsVideo: {
-        if (!this->m_videoEncoder)
-            return;
-
-        emit self->codecOptionsChanged(type, this->m_videoEncoder->options());
-
-        QSettings config;
-        auto id = this->normalizePluginID(this->m_videoPluginID
-                                          + ':' + this->m_videoEncoder->codec());
-        config.beginGroup("LocalStreamingConfigs_VideoCodecOptions_" + id);
-
-        for (auto &opt: this->m_videoEncoder->options())
-            if (config.contains(opt.name()))
-                this->m_videoEncoder->setOptionValue(opt.name(),
-                                                     config.value(opt.name()));
-
-        config.endGroup();
-
-        break;
-    }
-    default:
-        break;
-    }
 }
 
 void LocalStreamingPrivate::loadConfigs()
@@ -1145,82 +1017,32 @@ void LocalStreamingPrivate::loadConfigs()
 
     // Location
     this->m_enabled = config.value("enabled", false).toBool();
-    this->m_localPort = config.value("localPort", 8080).toUInt();
-    this->m_localResource = config.value("localResource", "stream").toString();
-    auto ext = this->extensionForFormat(this->m_defaultFormat);
-    this->m_localFormat = config.value("localFormat", ext).toString();
+    this->m_localPort = config.value("localPort", DEFAULT_HTTP_PORT).toUInt();
+    this->m_localResource = config.value("localResource", DEFAULT_RESOURCE).toString();
+    this->m_rtspPort = quint16(config.value("rtspPort", DEFAULT_RTSP_PORT).toUInt());
+    this->m_user = config.value("user").toString();
+    this->m_password = config.value("password").toString();
+    this->m_authEnabled = config.value("authEnabled", !this->m_user.isEmpty()).toBool();
+    this->m_placeholderImage = config.value("placeholderImage").toString();
+
+    if (this->m_authEnabled)
+        this->ensureCredentials();
+
     this->updateLocation();
 
     // Video / audio caps
     auto outputWidth      = qMax(config.value("outputWidth",     1280 ).toInt(), 160);
     auto outputHeight     = qMax(config.value("outputHeight",    720  ).toInt(), 90);
     auto outputFPS        = qMax(config.value("outputFPS",       30   ).toInt(), 1);
-    auto audioSampleRate  = qMax(config.value("audioSampleRate", 48000).toInt(), 8000);
 
     this->m_videoCaps = {AkVideoCaps::Format_yuv420p,
                          outputWidth, outputHeight, {outputFPS, 1}};
     this->m_audioCaps = {AkAudioCaps::SampleFormat_s16,
                          AkAudioCaps::Layout_stereo,
                          false,
-                         audioSampleRate};
-
-    this->m_audioBitrate = qMax(config.value("audioBitrate", DEFAULT_AUDIO_BITRATE).toInt(), 1000);
-    this->m_videoBitrate = qMax(config.value("videoBitrate", DEFAULT_VIDEO_BITRATE).toInt(), 100000);
-    this->m_videoGOP     = qMax(config.value("videoGOP",     DEFAULT_VIDEO_GOP    ).toInt(), 1);
-
-    // Active codecs - restore last used, or fall back to defaults inferred from location
-    auto savedAudio = config.value("audioCodec").toString();
-    auto savedVideo = config.value("videoCodec").toString();
+                         this->m_encoding->audioSampleRate()};
 
     config.endGroup();
-
-    // If no saved codecs, use defaults from location format
-    auto format = this->formatFromLocation(this->m_location);
-
-    if (savedAudio.isEmpty() && !format.isEmpty())
-        savedAudio = this->defaultCodec(format, AkCaps::CapsAudio);
-
-    if (savedVideo.isEmpty() && !format.isEmpty())
-        savedVideo = this->defaultCodec(format, AkCaps::CapsVideo);
-
-    auto tryLoadEncoder = [this](const QString &id, AkCaps::CapsType type) {
-        auto parts = id.split(':');
-
-        if (parts.size() < 2) {
-            qWarning() << "Invalid codec id:" << id;
-            return;
-        }
-
-        auto pluginID   = parts[0];
-        auto codecName  = parts[1];
-
-        if (type == AkCaps::CapsAudio) {
-            auto enc = akPluginManager->create<AkAudioEncoder>(pluginID);
-
-            if (enc && enc->codecs().contains(codecName)) {
-                enc->setCodec(codecName);
-                this->m_audioEncoder  = enc;
-                this->m_audioPluginID = pluginID;
-                this->loadCodecOptions(AkCaps::CapsAudio);
-            } else {
-                qWarning() << "Could not load audio encoder:" << id;
-            }
-        } else {
-            auto enc = akPluginManager->create<AkVideoEncoder>(pluginID);
-
-            if (enc && enc->codecs().contains(codecName)) {
-                enc->setCodec(codecName);
-                this->m_videoEncoder  = enc;
-                this->m_videoPluginID = pluginID;
-                this->loadCodecOptions(AkCaps::CapsVideo);
-            } else {
-                qWarning() << "Could not load video encoder:" << id;
-            }
-        }
-    };
-
-    tryLoadEncoder(savedAudio, AkCaps::CapsAudio);
-    tryLoadEncoder(savedVideo, AkCaps::CapsVideo);
 }
 
 QString LocalStreamingPrivate::normalizePluginID(const QString &pluginID)
@@ -1239,14 +1061,19 @@ void LocalStreamingPrivate::printStreamingParameters()
 {
     qInfo() << "Local streaming parameters:";
     qInfo() << "    Location:" << this->m_location;
+    qInfo() << "    RTSP port:" << this->m_rtspPort;
+    qInfo() << "    Resource:" << this->m_localResource;
+    qInfo() << "    Authentication:" << this->m_authEnabled;
 
-    qInfo() << "    Audio:";
-    qInfo() << "        sample format:" << this->m_audioCaps.format();
-    qInfo() << "        channels:" << this->m_audioCaps.channels();
-    qInfo() << "        layout:" << this->m_audioCaps.layout();
-    qInfo() << "        sample rate:" << this->m_audioCaps.rate();
-    qInfo() << "        codec:" << self->codec(AkCaps::CapsAudio);
-    qInfo() << "        bitrate:" << this->m_audioBitrate;
+    {
+        qInfo() << "    Audio:";
+        qInfo() << "        sample format:" << this->m_audioCaps.format();
+        qInfo() << "        channels:" << this->m_audioCaps.channels();
+        qInfo() << "        layout:" << this->m_audioCaps.layout();
+        qInfo() << "        sample rate:" << this->m_audioCaps.rate();
+        qInfo() << "        codec:" << self->codec(AkCaps::CapsAudio);
+        qInfo() << "        bitrate:" << this->m_encoding->audioBitrate();
+    }
 
     qInfo() << "    Video:";
     qInfo() << "        pixel format:" << this->m_videoCaps.format();
@@ -1254,22 +1081,32 @@ void LocalStreamingPrivate::printStreamingParameters()
     qInfo() << "        height:" << this->m_videoCaps.height();
     qInfo() << "        frame rate:" << this->m_videoCaps.fps().toString();
     qInfo() << "        codec:" << self->codec(AkCaps::CapsVideo);
-    qInfo() << "        bitrate:" << this->m_videoBitrate;
+    qInfo() << "        bitrate:" << this->m_encoding->videoBitrate();
 }
 
 bool LocalStreamingPrivate::init()
 {
+    // The server is on while the location is set, no matter the state of the
+    // pipeline: here it only has to be running.
+    return this->startServer();
+}
+
+void LocalStreamingPrivate::uninit()
+{
+    // Nothing to do: the server keeps running while the location is set. It
+    // sends a placeholder while the pipeline is not delivering packets.
+}
+
+bool LocalStreamingPrivate::startServer()
+{
+    if (this->m_streamer)
+        return true;
+
     qInfo() << "Starting local streaming";
     this->printStreamingParameters();
 
     if (!this->m_enabled || this->m_location.isEmpty()) {
         qCritical() << "Location (URL) not set";
-
-        return false;
-    }
-
-    if (!this->m_videoEncoder) {
-        qCritical() << "Video codec not set";
 
         return false;
     }
@@ -1283,146 +1120,102 @@ bool LocalStreamingPrivate::init()
         return false;
     }
 
-    // Set single destination using location
-    QStringList destinations {this->m_location};
-    streamer->setDestinations(destinations);
-
-    this->m_streamer = streamer;
-
-    // Configure video encoder
-    this->m_videoEncoder->setInputCaps(this->m_videoCaps);
-    this->m_videoEncoder->setBitrate(this->m_videoBitrate);
-    this->m_videoEncoder->setGop(this->m_videoGOP);
-    this->m_videoEncoder->setFillGaps(true);
-    this->m_videoEncoder->setBitrateMode(AkVideoEncoder::BitrateMode_CBR);
-
-    // Configure streamer with video caps
-    this->m_streamer->setStreamCaps(this->m_videoEncoder->outputCaps());
-    this->m_streamer->setStreamBitrate(AkCompressedCaps::CapsType_Video,
-                                       this->m_videoEncoder->bitrate());
-    this->m_videoEncoder->link(this->m_streamer, Qt::DirectConnection);
-
-    // Connect headers changed signal
-    this->m_videoHeadersChangedConnection =
-            QObject::connect(this->m_videoEncoder.data(),
-                             &AkVideoEncoder::headersChanged,
-                             [this] (const QByteArray &headers) {
-                                 this->m_streamer->setStreamHeaders(
-                                     AkCompressedCaps::CapsType_Video, headers);
-                             });
-
-    // Connect error signal
-    QObject::connect(this->m_streamer.data(),
+    QObject::connect(streamer.data(),
+                     &AkVideoStreamer::hasActiveClientsChanged,
+                     [this] (bool hasActiveClients) {
+                         this->m_hasActiveClients.store(hasActiveClients,
+                                                        std::memory_order_relaxed);
+                         emit self->hasActiveClientsChanged(hasActiveClients);
+                     });
+    QObject::connect(streamer.data(),
                      &AkVideoStreamer::streamingError,
                      self,
                      &LocalStreaming::streamingError);
 
-    // Configure audio if available
-    if (this->m_audioEncoder) {
-        this->m_audioEncoder->setInputCaps(this->m_audioCaps);
-        this->m_audioEncoder->setBitrate(this->m_audioBitrate);
-        this->m_audioEncoder->setFillGaps(true);
-        this->m_streamer->setStreamCaps(this->m_audioEncoder->outputCaps());
-        this->m_streamer->setStreamBitrate(AkCompressedCaps::CapsType_Audio,
-                                           this->m_audioEncoder->bitrate());
-        this->m_audioEncoder->link(this->m_streamer, Qt::DirectConnection);
-        this->m_audioHeadersChangedConnection =
-                QObject::connect(this->m_audioEncoder.data(),
-                                 &AkAudioEncoder::headersChanged,
-                                 [this] (const QByteArray &headers) {
-                                     this->m_streamer->setStreamHeaders(
-                                         AkCompressedCaps::CapsType_Audio, headers);
-                                 });
-
-        this->m_audioEncoder->setState(AkElement::ElementStatePaused);
-        this->m_streamer->setStreamHeaders(AkCompressedCaps::CapsType_Audio,
-                                           this->m_audioEncoder->headers());
+    {
+        QMutexLocker locker(&this->m_mutex);
+        this->m_streamer = streamer;
     }
 
-    // Start streaming pipeline
-    this->m_videoEncoder->setState(AkElement::ElementStatePaused);
-    this->m_streamer->setStreamHeaders(AkCompressedCaps::CapsType_Video,
-                                       this->m_videoEncoder->headers());
-    this->m_streamer->setState(AkElement::ElementStatePlaying);
-
-    if (this->m_audioEncoder)
-        this->m_audioEncoder->setState(AkElement::ElementStatePlaying);
-
-    this->m_videoEncoder->setState(AkElement::ElementStatePlaying);
-
-    qInfo() << "Local streaming started to:" << this->m_location;
-    this->m_isStreaming = true;
+    this->applyConfig();
+    streamer->setState(AkElement::ElementStatePlaying);
+    qInfo() << "Local streaming started:" << this->m_location;
 
     return true;
 }
 
-void LocalStreamingPrivate::uninit()
+void LocalStreamingPrivate::stopServer()
 {
-    if (!this->m_isStreaming)
+    AkVideoStreamerPtr streamer;
+
+    {
+        QMutexLocker locker(&this->m_mutex);
+        streamer = this->m_streamer;
+        this->m_streamer = {};
+    }
+
+    if (!streamer)
         return;
 
     qInfo() << "Stopping local streaming";
-    this->m_isStreaming = false;
 
-    if (this->m_videoEncoder) {
-        this->m_videoEncoder->setState(AkElement::ElementStateNull);
-        QObject::disconnect(this->m_videoHeadersChangedConnection);
-    }
-
-    if (this->m_audioEncoder) {
-        this->m_audioEncoder->setState(AkElement::ElementStateNull);
-        QObject::disconnect(this->m_audioHeadersChangedConnection);
-    }
-
-    if (this->m_streamer)
-        this->m_streamer->setState(AkElement::ElementStateNull);
-
-    QObject::disconnect(this->m_streamer.data(),
+    QObject::disconnect(streamer.data(),
+                        &AkVideoStreamer::hasActiveClientsChanged,
+                        nullptr, nullptr);
+    QObject::disconnect(streamer.data(),
                         &AkVideoStreamer::streamingError,
                         self,
                         &LocalStreaming::streamingError);
 
+    if (this->m_hasActiveClients.exchange(false, std::memory_order_relaxed))
+        emit self->hasActiveClientsChanged(false);
+
+    streamer->setState(AkElement::ElementStateNull);
+
+    // Releasing the last reference destroys the server.
+    streamer.clear();
     qInfo() << "Local streaming stopped";
+}
+
+// Pass the configuration to the server. Whatever changed, the server restarts
+// itself once, to use it.
+void LocalStreamingPrivate::applyConfig()
+{
+    AkVideoStreamerPtr streamer;
+
+    {
+        QMutexLocker locker(&this->m_mutex);
+        streamer = this->m_streamer;
+    }
+
+    if (!streamer || this->m_location.isEmpty())
+        return;
+
+    streamer->setProperty("videoCaps", QVariant::fromValue(this->m_videoCaps));
+    auto audioCaps = this->m_audioCaps;
+    audioCaps.setRate(this->m_encoding->audioSampleRate());
+    streamer->setProperty("audioCaps", QVariant::fromValue(audioCaps));
+    streamer->setProperty("gop", this->m_encoding->videoGOP());
+    streamer->setProperty("encoderPreferences",
+                          this->m_encoding->encoderPreferences());
+    streamer->setProperty("rtspPort", this->m_rtspPort);
+    streamer->setProperty("resource", this->m_localResource);
+    // The server asks for the credentials when it has a user.
+    streamer->setProperty("user", this->m_authEnabled? this->m_user: QString());
+    streamer->setProperty("password", this->m_authEnabled? this->m_password: QString());
+    streamer->setProperty("placeholderImage", this->m_placeholderImage);
+    streamer->setStreamBitrate(AkCompressedCaps::CapsType_Video,
+                               this->m_encoding->videoBitrate());
+    streamer->setStreamBitrate(AkCompressedCaps::CapsType_Audio,
+                               this->m_encoding->audioBitrate());
+    streamer->setDestinations({this->m_location});
 }
 
 void LocalStreamingPrivate::saveLocation(const QString &location)
 {
-    QSettings config;
-    config.beginGroup("LocalStreamingConfigs");
-
-    config.setValue("enabled", !location.isEmpty());
-
-    if (location.isEmpty()) {
-        config.endGroup();
-
-        return;
-    }
-
-    QUrl url(location);
-    auto port = quint16(url.port(8080));
-    auto path = url.path();
-
-    if (path.startsWith('/'))
-        path = path.mid(1);
-
-    auto resource = path;
-    auto format = this->m_defaultFormat;
-
-    int dotIndex = path.lastIndexOf('.');
-
-    if (dotIndex >= 0) {
-        resource = path.left(dotIndex);
-        format = path.mid(dotIndex + 1);
-    }
-
-    if (resource.isEmpty())
-        resource = "stream";
-
-    config.setValue("localPort", port);
-    config.setValue("localResource", resource);
-    config.setValue("localFormat", format);
-
-    config.endGroup();
+    // The port, the resource name and the rest of the settings are saved when
+    // they change.
+    this->saveValue("enabled", !location.isEmpty());
 }
 
 void LocalStreamingPrivate::saveAudioCaps(const AkAudioCaps &audioCaps)
@@ -1440,60 +1233,6 @@ void LocalStreamingPrivate::saveVideoCaps(const AkVideoCaps &videoCaps)
     config.setValue("outputWidth",  videoCaps.width());
     config.setValue("outputHeight", videoCaps.height());
     config.setValue("outputFPS",    qRound(videoCaps.fps().value()));
-    config.endGroup();
-}
-
-void LocalStreamingPrivate::saveCodec(AkCaps::CapsType type, const QString &codec)
-{
-    QSettings config;
-
-    config.beginGroup("LocalStreamingConfigs");
-
-    if (type == AkCaps::CapsAudio)
-        config.setValue("audioCodec", codec);
-    else if (type == AkCaps::CapsVideo)
-        config.setValue("videoCodec", codec);
-
-    config.endGroup();
-}
-
-void LocalStreamingPrivate::saveCodecOptionValue(AkCaps::CapsType type,
-                                             const QString &option,
-                                             const QVariant &value)
-{
-    QSettings config;
-    auto id = this->normalizePluginID(self->codec(type));
-
-    if (type == AkCaps::CapsAudio) {
-        config.beginGroup("LocalStreamingConfigs_AudioCodecOptions_" + id);
-        config.setValue(option, value);
-        config.endGroup();
-    } else if (type == AkCaps::CapsVideo) {
-        config.beginGroup("LocalStreamingConfigs_VideoCodecOptions_" + id);
-        config.setValue(option, value);
-        config.endGroup();
-    }
-}
-
-void LocalStreamingPrivate::saveBitrate(AkCaps::CapsType type, int bitrate)
-{
-    QSettings config;
-
-    config.beginGroup("LocalStreamingConfigs");
-
-    if (type == AkCaps::CapsAudio)
-        config.setValue("audioBitrate", bitrate);
-    else if (type == AkCaps::CapsVideo)
-        config.setValue("videoBitrate", bitrate);
-
-    config.endGroup();
-}
-
-void LocalStreamingPrivate::saveVideoGOP(int gop)
-{
-    QSettings config;
-    config.beginGroup("LocalStreamingConfigs");
-    config.setValue("videoGOP", gop);
     config.endGroup();
 }
 

@@ -28,7 +28,9 @@ OptionsPanel {
            layout.currentIndex < 2?
                qsTr("Video"):
            layout.currentIndex < 3?
-               qsTr("Effects"):
+               videoEffectsList.sourceId < 0?
+                    qsTr("Canvas effects"):
+                    qsTr("Source effects"):
            layout.currentIndex < 4?
                qsTr("Video Source Options"):
            layout.currentIndex < 5?
@@ -36,13 +38,15 @@ OptionsPanel {
            layout.currentIndex < 6?
                qsTr("Streaming Platform Options"):
            layout.currentIndex < 7?
-               qsTr("Local Streaming Options"):
+               qsTr("Network Camera Options"):
                qsTr("%1 options").arg(effectOptions.effectDescription)
     edge: Qt.RightEdge
 
     signal openErrorDialog(string title, string message)
-    signal openVideoEffectsDialog()
+    signal openVideoEffectsDialog(int sourceId)
     signal openLocalStreamingAdvancedDialog()
+    signal openWindowsVirtualCameraDialog()
+    signal enterEditLayoutMode()
 
     function previousPage()
     {
@@ -52,6 +56,13 @@ OptionsPanel {
             item.closeOption()
         else
             close()
+    }
+
+    function openSourceOptions(sourceId)
+    {
+        closeAndOpen()
+        layout.currentIndex = 3
+        videoInputOptions.setInput(sourceId)
     }
 
     function openAudioSettings()
@@ -69,17 +80,6 @@ OptionsPanel {
     {
         let co = layout.currentIndex != 1
         layout.currentIndex = 1
-
-        if (co)
-            closeAndOpen()
-        else
-            open()
-    }
-
-    function openVideoEffects()
-    {
-        let co = layout.currentIndex != 2
-        layout.currentIndex = 2
 
         if (co)
             closeAndOpen()
@@ -112,17 +112,37 @@ OptionsPanel {
         VideoOptions {
             onOpenErrorDialog: (title, message) =>
                 panel.openErrorDialog(title, message)
+            onOpenVideoInputAddCameraDialog:
+                videoInputAddCamera.open()
             onOpenVideoInputAddScreenDialog:
                 videoInputAddScreen.open()
             onOpenVideoInputAddWindowDialog:
                 videoInputAddWindow.open()
             onOpenVideoInputAddFileDialog: {
                 videoInputAddEdit.mediaType = VideoInputAddEdit.MediaType.FileMedia
-                videoInputAddEdit.openOptions("")
+                videoInputAddEdit.openOptions(-1)
             }
             onOpenVideoInputAddUrlDialog: {
                 videoInputAddEdit.mediaType = VideoInputAddEdit.MediaType.UrlMedia
-                videoInputAddEdit.openOptions("")
+                videoInputAddEdit.openOptions(-1)
+            }
+            onOpenVideoInputAddTextDialog: {
+                let id = videoLayer.addTextSource("")
+
+                if (id >= 0) {
+                    closeAndOpen()
+                    layout.currentIndex = 3
+                    videoInputOptions.setInput(id)
+                }
+            }
+            onOpenVideoInputAddColorDialog: {
+                let id = videoLayer.addColorSource("")
+
+                if (id >= 0) {
+                    closeAndOpen()
+                    layout.currentIndex = 3
+                    videoInputOptions.setInput(id)
+                }
             }
             onOpenVideoOutputAddEditDialog: videoOutput =>
                 videoOutputAddEdit.openOptions(videoOutput)
@@ -130,6 +150,11 @@ OptionsPanel {
                 closeAndOpen()
                 layout.currentIndex = 3
                 videoInputOptions.setInput(videoInput)
+            }
+            onOpenCanvasVideoEffectsDialog: {
+                closeAndOpen()
+                videoEffectsList.sourceId = -1
+                layout.currentIndex = 2
             }
             onOpenVirtualCameraOptions: function (videoOutput) {
                 closeAndOpen()
@@ -147,13 +172,25 @@ OptionsPanel {
             }
             onOpenVCamDownloadDialog: vcamDownload.openDownloads()
             onOpenVCamManualDownloadDialog: vcamManualDownload.open()
+            onEnterEditLayoutMode: panel.enterEditLayoutMode()
         }
         VideoEffectsList {
-            onOpenVideoEffectsDialog: panel.openVideoEffectsDialog()
-            onOpenVideoEffectOptions: function (effectIndex) {
+            id: videoEffectsList
+
+            function closeOption()
+            {
+                closeAndOpen()
+                layout.currentIndex = sourceId < 0? 1: 3
+            }
+
+            onOpenVideoEffectsDialog: sourceId =>
+                panel.openVideoEffectsDialog(sourceId)
+            onOpenVideoEffectOptions: function (sourceId, effectIndex) {
                 closeAndOpen()
                 layout.currentIndex = 7
+                effectOptions.sourceId = sourceId
                 effectOptions.effectIndex = effectIndex
+                effectOptions.updateControls()
             }
         }
         VideoInputOptions {
@@ -168,6 +205,11 @@ OptionsPanel {
             onOpenVideoInputAddEditDialog: videoInput =>
                 videoInputAddEdit.openOptions(videoInput)
             onVideoInputRemoved: closeOption()
+            onOpenSourceVideoEffectsDialog: function (videoInput) {
+                closeAndOpen()
+                videoEffectsList.sourceId = videoInput
+                layout.currentIndex = 2
+            }
         }
         VirtualCameraOptions {
             id: virtualCameraOptions
@@ -208,6 +250,8 @@ OptionsPanel {
             onRemoved: closeOption()
             onOpenLocalStreamingAdvancedDialog:
                 panel.openLocalStreamingAdvancedDialog()
+            onOpenWindowsVirtualCameraDialog:
+                panel.openWindowsVirtualCameraDialog()
         }
         VideoEffectOptions {
             id: effectOptions
@@ -219,11 +263,18 @@ OptionsPanel {
             }
 
             onEffectRemoved: closeOption()
+            onOpenSourceOptions: function (sourceId) {
+                panel.openSourceOptions(sourceId)
+            }
         }
     }
 
     AudioInputAdd {
         id: audioInputAdd
+        anchors.centerIn: Overlay.overlay
+    }
+    VideoInputAddCamera {
+        id: videoInputAddCamera
         anchors.centerIn: Overlay.overlay
     }
     VideoInputAddScreen {
@@ -246,20 +297,7 @@ OptionsPanel {
 
         onOpenErrorDialog: (title, message) =>
             panel.openErrorDialog(title, message)
-        onOpenOutputFormatDialog: (index, caps) =>
-            addVideoFormat.openOptions(index, caps)
         onEdited: virtualCameraOptions.closeOption()
-    }
-    AddVideoFormat {
-        id:  addVideoFormat
-        anchors.centerIn: Overlay.overlay
-
-        onAddFormat: caps =>
-            videoOutputAddEdit.addFormat(caps)
-        onChangeFormat: (index, caps) =>
-            videoOutputAddEdit.changeFormat(index, caps)
-        onRemoveFormat: index =>
-            videoOutputAddEdit.removeFormat(index)
     }
     VideoOutputPicture {
         id: videoOutputPicture

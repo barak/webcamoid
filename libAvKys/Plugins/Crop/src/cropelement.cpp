@@ -17,35 +17,32 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <QPainter>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 #include <QQmlContext>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideoconverter.h>
-#include <akvideoformatspec.h>
-#include <akvideomixer.h>
-#include <akvideopacket.h>
 
 #include "cropelement.h"
 
 class CropElementPrivate
 {
     public:
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
         bool m_editMode {false};
         bool m_relative {false};
-        bool m_keepResolution {false};
         qreal m_left {0.0};
-        qreal m_right {639};
+        qreal m_right {639.0};
         qreal m_top {0.0};
-        qreal m_bottom {479};
+        qreal m_bottom {479.0};
         QRgb m_fillColor {qRgba(0, 0, 0, 0)};
         int m_frameWidth {640};
         int m_frameHeight {480};
-        AkVideoConverter m_videoConverter;
-        AkVideoMixer m_videoMixer;
 };
 
-CropElement::CropElement(): AkElement()
+CropElement::CropElement(): AkVideoEffect()
 {
     this->d = new CropElementPrivate;
 }
@@ -63,11 +60,6 @@ bool CropElement::editMode() const
 bool CropElement::relative() const
 {
     return this->d->m_relative;
-}
-
-bool CropElement::keepResolution() const
-{
-    return this->d->m_keepResolution;
 }
 
 qreal CropElement::left() const
@@ -105,43 +97,85 @@ int CropElement::frameHeight() const
     return this->d->m_frameHeight;
 }
 
-QString CropElement::controlInterfaceProvide(const QString &controlId) const
+bool CropElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
 {
-    Q_UNUSED(controlId)
+    this->d->m_shader = new QOpenGLShaderProgram;
 
-    return QString("qrc:/Crop/share/qml/main.qml");
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/Crop/share/shaders/crop.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/Crop/share/shaders/crop.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
 }
 
-void CropElement::controlInterfaceConfigure(QQmlContext *context,
-                                                const QString &controlId) const
+void CropElement::process(QOpenGLFramebufferObject *inputFbo,
+                          QOpenGLFramebufferObject *&outputFbo,
+                          qint64 streamId,
+                          qreal pts)
 {
-    Q_UNUSED(controlId)
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
 
-    context->setContextProperty("Crop", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
-    context->setContextProperty("controlId", this->objectName());
-}
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
 
-AkPacket CropElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (!packet)
-        return {};
+    const int width  = inputFbo->width();
+    const int height = inputFbo->height();
 
-    if (packet.caps().width() != this->d->m_frameWidth) {
-        this->d->m_frameWidth = packet.caps().width();
-        emit this->frameWidthChanged(this->d->m_frameWidth);
+    if (width <= 0 || height <= 0)
+        return;
+
+    // Update frame size properties
+    if (width != this->d->m_frameWidth) {
+        this->d->m_frameWidth = width;
+        emit this->frameWidthChanged(width);
     }
 
-    if (packet.caps().height() != this->d->m_frameHeight) {
-        this->d->m_frameHeight = packet.caps().height();
-        emit this->frameHeightChanged(this->d->m_frameHeight);
+    if (height != this->d->m_frameHeight) {
+        this->d->m_frameHeight = height;
+        emit this->frameHeightChanged(height);
     }
 
-    int rightMax = packet.caps().width() - 1;
+    // Compute crop rectangle
+    int rightMax = width - 1;
     int left = this->d->m_relative?
-                   qRound(rightMax * this->d->m_left / 100):
+                   qRound(rightMax * this->d->m_left / 100.0):
                    qRound(this->d->m_left);
     int right = this->d->m_relative?
-                    qRound(rightMax * this->d->m_right / 100):
+                    qRound(rightMax * this->d->m_right / 100.0):
                     qRound(this->d->m_right);
     left = qBound(0, left, rightMax);
     right = qBound(0, right, rightMax);
@@ -155,12 +189,12 @@ AkPacket CropElement::iVideoStream(const AkVideoPacket &packet)
         }
     }
 
-    int bottomMax = packet.caps().height() - 1;
+    int bottomMax = height - 1;
     int top = this->d->m_relative?
-                  qRound(bottomMax * this->d->m_top / 100):
+                  qRound(bottomMax * this->d->m_top / 100.0):
                   qRound(this->d->m_top);
     int bottom = this->d->m_relative?
-                     qRound(bottomMax * this->d->m_bottom / 100):
+                     qRound(bottomMax * this->d->m_bottom / 100.0):
                      qRound(this->d->m_bottom);
     top = qBound(0, top, bottomMax);
     bottom = qBound(0, bottom, bottomMax);
@@ -176,109 +210,105 @@ AkPacket CropElement::iVideoStream(const AkVideoPacket &packet)
 
     QRect srcRect(left, top, right - left + 1, bottom - top + 1);
 
-    if (this->d->m_editMode) {
-        QImage markImg(packet.caps().width(),
-                       packet.caps().height(),
-                       QImage::Format_ARGB32);
-        markImg.fill(qRgba(0, 0, 0, 0));
+    int srcW = srcRect.width();
+    int srcH = srcRect.height();
+    int dstW, dstH;
 
-        QPen pen;
-        pen.setColor(QColor(255, 0, 0));
-        pen.setWidth(3);
-        pen.setStyle(Qt::SolidLine);
-
-        QPainter painter;
-        painter.begin(&markImg);
-        painter.setPen(pen);
-        painter.drawRect(srcRect);
-        painter.end();
-
-        AkVideoPacket mark({AkVideoCaps::Format_argbpack,
-                            markImg.width(),
-                            markImg.height(),
-                            {}});
-        auto lineSize = qMin<size_t>(markImg.bytesPerLine(),
-                                     mark.lineSize(0));
-
-        for (int y = 0; y < markImg.height(); y++)
-            memcpy(mark.line(0, y),
-                   markImg.constScanLine(y),
-                   lineSize);
-
-        this->d->m_videoConverter.setOutputCaps({AkVideoCaps::Format_argbpack,
-                                                 0,
-                                                 0,
-                                                 {}});
-        this->d->m_videoConverter.setInputRect({});
-        this->d->m_videoConverter.begin();
-        auto dst = this->d->m_videoConverter.convert(packet);
-        this->d->m_videoConverter.end();
-        this->d->m_videoMixer.begin(&dst);
-        this->d->m_videoMixer.draw(mark);
-        this->d->m_videoMixer.end();
-
-        if (dst)
-            emit this->oStream(dst);
-
-        return dst;
-    }
-
-    QRect dstRect;
-
-    if (this->d->m_keepResolution) {
-        if (packet.caps().width() * srcRect.height() <= packet.caps().height() * srcRect.width()) {
-            int dstHeight = packet.caps().width() * srcRect.height() / srcRect.width();
-            dstRect = {0,
-                       (packet.caps().height() - dstHeight) / 2,
-                       packet.caps().width(),
-                       dstHeight};
-        } else {
-            int dstWidth = packet.caps().height() * srcRect.width() / srcRect.height();
-            dstRect = {(packet.caps().width() - dstWidth) / 2,
-                       0,
-                       dstWidth,
-                       packet.caps().height()};
-        }
+    if (width * srcH <= height * srcW) {
+        dstW = width;
+        dstH = qRound(float(width) * float(srcH) / float(srcW));
     } else {
-        dstRect = {0, 0, srcRect.width(), srcRect.height()};
+        dstH = height;
+        dstW = qRound(float(height) * float(srcW) / float(srcH));
     }
 
-    this->d->m_videoConverter.setInputRect(srcRect);
-    this->d->m_videoConverter.setOutputCaps({AkVideoCaps::Format_argbpack,
-                                             dstRect.width(),
-                                             dstRect.height(),
-                                             packet.caps().fps()});
-    this->d->m_videoConverter.begin();
-    auto cropped = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
+    int dstX = (width - dstW) / 2;
+    int dstY = (height - dstH) / 2;
 
-    if (!this->d->m_keepResolution) {
-        if (cropped)
-            emit this->oStream(cropped);
+    float srcCropX = float(srcRect.left()) / float(width);
+    float srcCropY = float(srcRect.top()) / float(height);
+    float srcCropW = float(srcRect.width()) / float(width);
+    float srcCropH = float(srcRect.height()) / float(height);
 
-        return cropped;
+    float dstCropX = float(dstX) / float(width);
+    float dstCropY = float(dstY) / float(height);
+    float dstCropW = float(dstW) / float(width);
+    float dstCropH = float(dstH) / float(height);
+
+    // Reallocate output FBO if size changed
+    if (!outputFbo
+        || outputFbo->width()  != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
     }
 
-    auto caps = packet.caps();
-    caps.setFormat(this->d->m_videoConverter.outputCaps().format());
+    float fillR = float(qRed(this->d->m_fillColor))   / 255.0f;
+    float fillG = float(qGreen(this->d->m_fillColor)) / 255.0f;
+    float fillB = float(qBlue(this->d->m_fillColor))  / 255.0f;
+    float fillA = float(qAlpha(this->d->m_fillColor)) / 255.0f;
 
-    if (!this->d->m_keepResolution) {
-        caps.setWidth(srcRect.width());
-        caps.setHeight(srcRect.height());
+    // Render
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    
+    this->m_gl->glClearColor(fillR, fillG, fillB, fillA);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    // Texture unit 0: source frame
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+    this->m_gl->glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+
+    this->d->m_shader->setUniformValue("uTex",       0);
+    this->d->m_shader->setUniformValue("uSrcCrop",   srcCropX, srcCropY, srcCropW, srcCropH);
+    this->d->m_shader->setUniformValue("uDstCrop",   dstCropX, dstCropY, dstCropW, dstCropH);
+    this->d->m_shader->setUniformValue("uFillColor", fillR, fillG, fillB, fillA);
+    this->d->m_shader->setUniformValue("uEditMode",  this->d->m_editMode ? 1.0f : 0.0f);
+    this->d->m_shader->setUniformValue("uEditColor", 1.0f, 0.0f, 0.0f, 1.0f); // Red
+    this->d->m_shader->setUniformValue("uWidth",     width);
+    this->d->m_shader->setUniformValue("uHeight",    height);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void CropElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
     }
+}
 
-    AkVideoPacket dst(caps);
-    dst.copyMetadata(packet);
-    dst.fill(this->d->m_fillColor);
+QString CropElement::controlInterfaceProvide(const QString &controlId) const
+{
+    Q_UNUSED(controlId)
 
-    this->d->m_videoMixer.begin(&dst);
-    this->d->m_videoMixer.draw(dstRect.x(), dstRect.y(), cropped);
-    this->d->m_videoMixer.end();
+    return QString("qrc:/Crop/share/qml/main.qml");
+}
 
-    if (dst)
-        emit this->oStream(dst);
+void CropElement::controlInterfaceConfigure(QQmlContext *context,
+                                            const QString &controlId) const
+{
+    Q_UNUSED(controlId)
 
-    return dst;
+    context->setContextProperty("Crop", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
+    context->setContextProperty("controlId", this->objectName());
 }
 
 void CropElement::setEditMode(bool editMode)
@@ -304,15 +334,15 @@ void CropElement::setRelative(bool relative)
     int bottomMax = qMax(this->d->m_frameHeight - 1, 1);
 
     if (relative) {
-        left = 100 * this->d->m_left / rightMax;
-        right = 100 * this->d->m_right / rightMax;
-        top = 100 * this->d->m_top / bottomMax;
-        bottom = 100 * this->d->m_bottom / bottomMax;
+        left = 100.0 * this->d->m_left / rightMax;
+        right = 100.0 * this->d->m_right / rightMax;
+        top = 100.0 * this->d->m_top / bottomMax;
+        bottom = 100.0 * this->d->m_bottom / bottomMax;
     } else {
-        left = this->d->m_left * rightMax / 100;
-        right = this->d->m_right * rightMax / 100;
-        top = this->d->m_top * bottomMax / 100;
-        bottom = this->d->m_bottom * bottomMax / 100;
+        left = this->d->m_left * rightMax / 100.0;
+        right = this->d->m_right * rightMax / 100.0;
+        top = this->d->m_top * bottomMax / 100.0;
+        bottom = this->d->m_bottom * bottomMax / 100.0;
     }
 
     emit this->relativeChanged(this->d->m_relative);
@@ -320,15 +350,6 @@ void CropElement::setRelative(bool relative)
     this->setRight(right);
     this->setTop(top);
     this->setBottom(bottom);
-}
-
-void CropElement::setKeepResolution(bool keepResolution)
-{
-    if (this->d->m_keepResolution == keepResolution)
-        return;
-
-    this->d->m_keepResolution = keepResolution;
-    emit this->keepResolutionChanged(this->d->m_keepResolution);
 }
 
 void CropElement::setLeft(qreal left)
@@ -386,11 +407,6 @@ void CropElement::resetRelative()
     this->setRelative(false);
 }
 
-void CropElement::resetKeepResolution()
-{
-    this->setKeepResolution(false);
-}
-
 void CropElement::resetLeft()
 {
     this->setLeft(0.0);
@@ -420,7 +436,6 @@ void CropElement::reset()
 {
     this->resetEditMode();
     this->resetRelative();
-    this->resetKeepResolution();
     this->resetLeft();
     this->resetRight();
     this->resetTop();

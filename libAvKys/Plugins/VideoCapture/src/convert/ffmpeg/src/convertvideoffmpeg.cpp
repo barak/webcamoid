@@ -447,8 +447,9 @@ void ConvertVideoFFmpegPrivate::dataLoop(ConvertVideoFFmpeg *stream)
 
 void ConvertVideoFFmpegPrivate::deleteFrame(AVFrame *frame)
 {
-    av_freep(&frame->data[0]);
-    frame->data[0] = nullptr;
+    if (!frame)
+        return;
+
     av_frame_unref(frame);
     av_frame_free(&frame);
 }
@@ -567,24 +568,34 @@ AkVideoPacket ConvertVideoFFmpegPrivate::convert(const AVFrame *frame)
               oFrame.linesize);
 
     // Create packet
-    auto nPlanes = av_pix_fmt_count_planes(AVPixelFormat(frame->format));
     AkVideoCaps caps(AkVideoCaps::Format_rgb24,
                      frame->width,
                      frame->height,
                      this->m_fps);
     AkVideoPacket oPacket(caps);
 
-    for (int plane = 0; plane < nPlanes; ++plane) {
+    // The planes to copy are the ones of the output format (RGB24), not the
+    // ones of the decoded frame (eg. 3 planes for YUV 4:2:2).
+    for (int plane = 0; plane < int(oPacket.planes()); ++plane) {
         auto planeData = oFrame.data[plane];
         auto oLineSize = oFrame.linesize[plane];
-        auto lineSize = qMin<size_t>(oPacket.lineSize(plane), oLineSize);
+        auto oPacketLineSize = oPacket.lineSize(plane);
         auto heightDiv = oPacket.heightDiv(plane);
+        auto height = frame->height >> heightDiv;
 
-        for (int y = 0; y < frame->height; ++y) {
-            auto ys = y >> heightDiv;
-            memcpy(oPacket.line(plane, y),
-                   planeData + ys * oLineSize,
-                   lineSize);
+        if (oPacketLineSize == oLineSize && heightDiv == 0) {
+            memcpy(oPacket.plane(plane),
+                   planeData,
+                   oPacketLineSize * height);
+        } else {
+            auto lineSize = qMin<size_t>(oPacketLineSize, oLineSize);
+
+            for (int y = 0; y < height; ++y) {
+                auto ys = y << heightDiv;
+                memcpy(oPacket.line(plane, y),
+                       planeData + ys * oLineSize,
+                       lineSize);
+            }
         }
     }
 
@@ -615,18 +626,17 @@ AkVideoPacket ConvertVideoFFmpegPrivate::convert(const AVFrame *frame)
 AVFrame *ConvertVideoFFmpegPrivate::copyFrame(AVFrame *frame) const
 {
     auto oFrame = av_frame_alloc();
-    oFrame->width = frame->width;
-    oFrame->height = frame->height;
-    oFrame->format = frame->format;
+
+    if (!oFrame)
+        return nullptr;
+
+    if (av_frame_ref(oFrame, frame) < 0) {
+        av_frame_free(&oFrame);
+
+        return nullptr;
+    }
+
     oFrame->pts = frame->pts;
-    av_image_alloc(oFrame->data,
-                   oFrame->linesize,
-                   oFrame->width,
-                   oFrame->height,
-                   AVPixelFormat(oFrame->format),
-                   1);
-    av_frame_copy(oFrame, frame);
-    av_frame_copy_props(oFrame, frame);
 
     return oFrame;
 }

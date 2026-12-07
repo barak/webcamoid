@@ -20,11 +20,11 @@
 #ifndef GAMMAELEMENT_H
 #define GAMMAELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class GammaElementPrivate;
 
-class GammaElement: public AkElement
+class GammaElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(int gamma
@@ -38,6 +38,13 @@ class GammaElement: public AkElement
         ~GammaElement();
 
         Q_INVOKABLE int gamma() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         GammaElementPrivate *d;
@@ -46,7 +53,6 @@ class GammaElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void gammaChanged(int gamma);
@@ -54,6 +60,7 @@ class GammaElement: public AkElement
     public slots:
         void setGamma(int gamma);
         void resetGamma();
+        void reset() override;
 };
 
 #endif // GAMMAELEMENT_H

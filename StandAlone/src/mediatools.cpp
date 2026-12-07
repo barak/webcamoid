@@ -17,49 +17,60 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <iostream>
 #include <QApplication>
 #include <QDateTime>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFileInfo>
+#include <QLockFile>
 #include <QMutex>
 #include <QProcess>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
+#include <QQuickWindow>
 #include <QRegularExpression>
 #include <QSettings>
-#include <QSharedMemory>
 #include <QStandardPaths>
 #include <QThread>
+#include <QTranslator>
 #include <QtConcurrent>
+#include <algorithm>
+#include <iostream>
 #include <ak.h>
 #include <akaudiocaps.h>
 #include <akcaps.h>
+#include <akfrac.h>
+#include <akglcompositor.h>
 #include <akpacket.h>
 #include <akpluginmanager.h>
 #include <akvideocaps.h>
 
 #ifdef Q_OS_ANDROID
-#include <QJniEnvironment>
-#include <QJniObject>
-#include <QtCore/private/qandroidextras_p.h>
 #include <android/log.h>
 
-#define FLAG_GRANT_READ_URI_PERMISSION 0x1
+    #ifdef USE_JNI
+        #include <QJniEnvironment>
+        #include <QJniObject>
+        #include <QtCore/private/qandroidextras_p.h>
+
+        #define FLAG_GRANT_READ_URI_PERMISSION 0x1
+    #endif
 #endif
 
 #include "mediatools.h"
 #include "audioinputs.h"
 #include "audiooutputs.h"
 #include "clioptions.h"
+#include "dailybuilds.h"
 #include "downloadmanager.h"
+#include "encoding.h"
 #include "iconsprovider.h"
 #include "localstreaming.h"
 #include "pluginconfigs.h"
 #include "recording.h"
 #include "streaming.h"
+#include "thumbnailsprovider.h"
 #include "updates.h"
 #include "videodisplay.h"
 #include "videoeffects.h"
@@ -100,7 +111,7 @@ struct MediaToolsLogger
 
 static MediaToolsLogger globalMediaToolsLogger;
 
-#if defined(Q_OS_ANDROID) && defined(ENABLE_ANDROID_ADS)
+#if defined(Q_OS_ANDROID) && defined(USE_JNI) && defined(ENABLE_ANDROID_ADS)
 struct AdUnit
 {
     MediaTools::AdType type;
@@ -114,22 +125,24 @@ class MediaToolsPrivate
     public:
         MediaTools *self;
         bool m_singleInstance {true};
-
-#if QT_CONFIG(sharedmemory)
-        QSharedMemory m_singleInstanceSM {
-            QString("%1.%2.%3").arg(QApplication::applicationName(),
-                                    QApplication::organizationName(),
-                                    QApplication::organizationDomain())
+        bool m_firstRun {true};
+        QLockFile m_singleInstanceLock {
+            QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation))
+            .filePath(QString("%1.%2.%3.lock")
+            .arg(QApplication::applicationName(),
+                 QApplication::organizationName(),
+                 QApplication::organizationDomain()))
         };
-#endif
         QQmlApplicationEngine *m_engine {nullptr};
         AudioInputsPtr m_audioInputs;
         AudioOutputsPtr m_audioOutputs;
         PluginConfigsPtr m_pluginConfigs;
+        EncodingPtr m_encoding;
         RecordingPtr m_recording;
         StreamingPtr m_streaming;
         LocalStreamingPtr m_localStreaming;
         UpdatesPtr m_updates;
+        DailyBuildsPtr m_dailyBuilds;
         VideoEffectsPtr m_videoEffects;
         VideoLayerPtr m_videoLayer;
         VirtualCamerasPtr m_virtualCameras;
@@ -140,13 +153,34 @@ class MediaToolsPrivate
         int m_adBannerHeight {0};
         QTime m_lastTimeAdShow;
         bool m_hideControlsOnPointerOut {false};
-        QString m_videoSourceDevice;
-        qint64 m_videoSourceStreamId {-1};
+        bool m_showFps {false};
+        QTranslator m_translator;
+        QString m_language; // Empty means the system language.
+        QMap<qint64, qint64> m_videoSourceAudioIds;
+        QMap<qint64, QString> m_videoSourceAudioDevices;
+
+        // Audio input associated to each video source, to feed the audio to
+        // the effects of the source. It is also read from the audio threads.
+        QMutex m_audioAssociationsMutex;
+        QMap<qint64, QString> m_audioAssociations;
+        bool m_associatedAudioRef {false};
+
+        // The audio mix of all the audio inputs is captured and sent to the
+        // effects applied to the canvas, only while any of them can process
+        // audio and there is a video source playing.
+        bool m_canvasAudioRef {false};
+
+        void setAudioAssociation(qint64 id, const QString &device);
+        void updateAssociatedAudioRef();
+        void updateCanvasAudioRef();
+        void sendAudioToAssociatedSources(const QString &input,
+                                          const AkPacket &packet);
+        bool m_localStreamingPacketReaderActive {false};
 
         // Show interstitial ads every 1 minute
         int m_adTimeDiff {1 * 60};
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
         QMutex m_mutex;
         QJniObject m_callbacks;
         QJniObject m_adManager;
@@ -158,6 +192,7 @@ class MediaToolsPrivate
         int m_windowHeight {0};
 
         explicit MediaToolsPrivate(MediaTools *self);
+        ~MediaToolsPrivate();
         void registerTypes() const;
         void registerNatives();
         bool isSecondInstance();
@@ -165,8 +200,10 @@ class MediaToolsPrivate
         void loadLinks();
         void saveLinks(const AkPluginLinks &links);
         bool setupAds();
+        QString translationsPath() const;
+        void applyLanguage();
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
     #ifdef ENABLE_ANDROID_ADS
         QVector<AdUnit> m_adUnits;
     #endif
@@ -182,7 +219,7 @@ class MediaToolsPrivate
                                   jobject path,
                                   jobject uri);
         QJniObject getUriForFile(const QString &filePath);
-        QString copyUrlToLocal(const QString &urlOrFile) const;
+        QString copyUrlToLocal(const QString &url) const;
 #endif
 };
 
@@ -190,6 +227,7 @@ MediaTools::MediaTools(QObject *parent):
     QObject(parent)
 {
     this->d = new MediaToolsPrivate(this);
+    this->d->applyLanguage();
 }
 
 MediaTools::~MediaTools()
@@ -202,6 +240,11 @@ MediaTools::~MediaTools()
     globalMediaToolsLogger.close();
 
     delete this->d;
+}
+
+bool MediaTools::firstRun() const
+{
+    return this->d->m_firstRun;
 }
 
 int MediaTools::windowWidth() const
@@ -368,7 +411,7 @@ QString MediaTools::readFile(const QString &fileName)
 
 bool MediaTools::sendFile(const QString &fileName, const QString &subject)
 {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
     auto uri = this->d->getUriForFile(fileName);
 
     if (!uri.isValid()) {
@@ -440,7 +483,7 @@ bool MediaTools::sendFile(const QString &fileName, const QString &subject)
 
 QString MediaTools::urlToLocalFile(const QString &urlOrFile) const
 {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
     if (urlOrFile.startsWith("content://"))
         return this->d->copyUrlToLocal(urlOrFile);
 #endif
@@ -553,37 +596,37 @@ void MediaTools::messageHandler(QtMsgType type,
     {
         QtMsgType type;
         const char *str;
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
         int atype;
 #endif
     } mediaToolsLogTypeMap [] = {
         {QtWarningMsg,
          "warning"
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
          , ANDROID_LOG_WARN
 #endif
         },
         {QtCriticalMsg,
          "critical"
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
          , ANDROID_LOG_ERROR
 #endif
         },
         {QtFatalMsg,
          "fatal"
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
          , ANDROID_LOG_FATAL
 #endif
         },
         {QtInfoMsg,
          "info"
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
          , ANDROID_LOG_INFO
 #endif
         },
         {QtDebugMsg,
          "debug"
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
          , ANDROID_LOG_DEBUG
 #endif
         },
@@ -591,7 +634,7 @@ void MediaTools::messageHandler(QtMsgType type,
 
     const char *msgTypeStr = "debug";
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
     int aMsgType = ANDROID_LOG_DEBUG;
 #endif
 
@@ -599,7 +642,7 @@ void MediaTools::messageHandler(QtMsgType type,
         if (it->type == type) {
             msgTypeStr = it->str;
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
             aMsgType = it->atype;
 #endif
 
@@ -612,7 +655,14 @@ void MediaTools::messageHandler(QtMsgType type,
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
 
     auto nowC = std::chrono::system_clock::to_time_t(now);
-    auto localTm = *std::localtime(&nowC);
+    tm localTm;
+    memset(&localTm, 0, sizeof(tm));
+
+#ifdef Q_OS_WIN32
+    localtime_s(&localTm, &nowC);
+#else
+    localtime_r(&nowC, &localTm);
+#endif
 
     char dateTime[1024];
     std::snprintf(dateTime,
@@ -659,13 +709,14 @@ void MediaTools::messageHandler(QtMsgType type,
                        msgTypeStr,
                        qUtf8Printable(msg));
     auto logStr = QString::fromUtf8(log, len);
+    auto mediaTools = globalMediaToolsLogger.m_mediaTools;
 
-    if (globalMediaToolsLogger.m_mediaTools)
-        globalMediaToolsLogger.m_mediaTools->d->m_logMutex.lock();
+    if (mediaTools)
+        mediaTools->d->m_logMutex.lock();
 
     // Print the log to the terminal
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID)
     __android_log_print(aMsgType,
                         COMMONS_APPNAME,
                         "[%p, %s (%d)]: %s",
@@ -681,15 +732,12 @@ void MediaTools::messageHandler(QtMsgType type,
     delete [] log;
 
     // Write the log to a file
-
     globalMediaToolsLogger.writeLine(logStr);
 
     // Emit the last message
-
-    if (globalMediaToolsLogger.m_mediaTools) {
-        globalMediaToolsLogger.m_mediaTools->d->m_logMutex.unlock();
-
-        emit globalMediaToolsLogger.m_mediaTools->logUpdated(msgTypeStr, logStr);
+    if (mediaTools) {
+        mediaTools->d->m_logMutex.unlock();
+        emit mediaTools->logUpdated(msgTypeStr, logStr);
     }
 }
 
@@ -732,11 +780,70 @@ bool MediaTools::hideControlsOnPointerOut() const
     return this->d->m_hideControlsOnPointerOut;
 }
 
+bool MediaTools::showFps() const
+{
+    return this->d->m_showFps;
+}
+
+QString MediaTools::language() const
+{
+    return this->d->m_language;
+}
+
+QVariantList MediaTools::availableLanguages() const
+{
+    QStringList codes;
+    auto path = this->d->translationsPath();
+
+    if (!path.isEmpty())
+        for (auto &fileName: QDir(path).entryList({"*.qm"}, QDir::Files))
+            codes << QFileInfo(fileName).completeBaseName();
+
+    // The source strings are in English, so there is no en.qm file.
+    if (!codes.contains("en"))
+        codes << "en";
+
+    QList<QPair<QString, QString>> languages; // code, native name
+
+    for (auto &code: codes) {
+        QLocale locale(code);
+        auto name = locale.language() == QLocale::C?
+                        code:
+                        locale.nativeLanguageName();
+
+        if (code.contains('_') && locale.language() != QLocale::C) {
+            auto territory = locale.nativeTerritoryName();
+
+            if (!territory.isEmpty())
+                name += QString(" (%1)").arg(territory);
+        }
+
+        languages << qMakePair(code, name);
+    }
+
+    std::sort(languages.begin(),
+              languages.end(),
+              [] (const QPair<QString, QString> &a,
+                  const QPair<QString, QString> &b) {
+        return a.second.localeAwareCompare(b.second) < 0;
+    });
+
+    QVariantList result;
+
+    for (auto &language: languages)
+        result << QVariantMap {
+            {"code", language.first },
+            {"name", language.second},
+        };
+
+    return result;
+}
+
 bool MediaTools::init(const CliOptions &cliOptions)
 {
     if (!globalMediaToolsLogger.m_mediaTools) {
         auto logPath =
-                QStandardPaths::writableLocation(QStandardPaths::DownloadLocation);
+                QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
         auto logFile = QDir(logPath).absoluteFilePath("log.txt");
         globalMediaToolsLogger.setMediaTools(this);
         globalMediaToolsLogger.setFileName(logFile);
@@ -753,7 +860,7 @@ bool MediaTools::init(const CliOptions &cliOptions)
     this->d->registerTypes();
     VideoDisplay::registerTypes();
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
     this->d->registerNatives();
 
 #ifdef ENABLE_ANDROID_ADS
@@ -797,6 +904,8 @@ bool MediaTools::init(const CliOptions &cliOptions)
 
     this->d->m_engine->addImageProvider(QLatin1String("icons"),
                                         new IconsProvider);
+    this->d->m_engine->addImageProvider(QLatin1String("thumbnails"),
+                                        new ThumbnailsProvider);
     Ak::setQmlEngine(this->d->m_engine);
     this->d->m_pluginConfigs =
             PluginConfigsPtr(new PluginConfigs(cliOptions, this->d->m_engine));
@@ -806,11 +915,15 @@ bool MediaTools::init(const CliOptions &cliOptions)
     this->d->m_audioOutputs = AudioOutputsPtr(new AudioOutputs(this->d->m_engine));
     this->d->m_videoEffects =
             VideoEffectsPtr(new VideoEffects(this->d->m_engine));
-    this->d->m_recording = RecordingPtr(new Recording(this->d->m_engine));
-    this->d->m_streaming = StreamingPtr(new Streaming(this->d->m_engine));
-    this->d->m_localStreaming = LocalStreamingPtr(new LocalStreaming(this->d->m_engine));
+    this->d->m_encoding = EncodingPtr(new Encoding(this->d->m_engine));
+    this->d->m_recording = RecordingPtr(new Recording(this->d->m_encoding, this->d->m_engine));
+    this->d->m_streaming = StreamingPtr(new Streaming(this->d->m_encoding, this->d->m_engine));
+    this->d->m_localStreaming = LocalStreamingPtr(new LocalStreaming(this->d->m_encoding, this->d->m_engine));
     this->d->m_virtualCameras = VirtualCamerasPtr(new VirtualCameras(this->d->m_engine));
     this->d->m_updates = UpdatesPtr(new Updates(this->d->m_engine));
+    this->d->m_dailyBuilds =
+            DailyBuildsPtr(new DailyBuilds(this->d->m_updates.data(),
+                                           this->d->m_engine));
     this->d->m_downloadManager =
             DownloadManagerPtr(new DownloadManager(this->d->m_engine));
 
@@ -835,19 +948,81 @@ bool MediaTools::init(const CliOptions &cliOptions)
     AkElement::link(this->d->m_videoLayer.data(),
                     this->d->m_videoEffects.data(),
                     Qt::DirectConnection);
+
+    // Multi-source audio routing: each VideoLayer source may carry its own audio.
     QObject::connect(this->d->m_videoLayer.data(),
                      &VideoLayer::oStream,
                      this->d->m_audioInputs.data(),
                      [this] (const AkPacket &packet) {
-                         if (packet.type() != AkPacket::PacketAudio
-                             || this->d->m_videoSourceStreamId < 0)
+                         if (packet.type() != AkPacket::PacketAudio)
+                             return;
+
+                         auto sourceId = packet.id();
+
+                         if (!this->d->m_videoSourceAudioIds.contains(sourceId))
                              return;
 
                          auto pkt = packet;
-                         pkt.setId(this->d->m_videoSourceStreamId);
+                         pkt.setId(this->d->m_videoSourceAudioIds[sourceId]);
                          this->d->m_audioInputs->iStream(pkt);
                      },
                      Qt::DirectConnection);
+
+    // Synchronize VideoEffects sources and audio inputs when VideoLayer adds/removes.
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceAdded,
+                     this,
+                     [this] (qint64 id, const QString &device) {
+                        // The source is registered even if it is disabled, so
+                        // its effects can be edited.
+                        this->d->m_videoEffects->addSource(id, device);
+                        auto rect = this->d->m_videoLayer->sourceRect(id);
+                        auto zorder = this->d->m_videoLayer->sourceZOrder(id);
+                        auto opacity = this->d->m_videoLayer->sourceOpacity(id);
+                        auto rotation = this->d->m_videoLayer->sourceRotation(id);
+                        auto aspectRatioMode = this->d->m_videoLayer->sourceAspectRatioMode(id);
+                        this->d->m_videoEffects->setSourceRect(id, rect);
+                        this->d->m_videoEffects->setSourceZOrder(id, zorder);
+                        this->d->m_videoEffects->setSourceOpacity(id, opacity);
+                        this->d->m_videoEffects->setSourceRotation(id, rotation);
+                        this->d->m_videoEffects->setSourceAspectRatioMode(id, aspectRatioMode);
+                        this->d->m_videoEffects->setSourceEnabled(id, this->d->m_videoLayer->sourceEnabled(id));
+
+                         if (this->d->m_videoLayer->deviceType(device) == VideoLayer::InputStream) {
+                             auto description = this->d->m_videoLayer->description(device);
+                             auto streamId = this->d->m_audioInputs->addInput(device, description);
+                             this->d->m_audioOutputs->addSource(id, description);
+                             this->d->m_videoSourceAudioIds[id] = streamId;
+                             this->d->m_videoSourceAudioDevices[id] = device;
+                         }
+                     },
+                     Qt::DirectConnection);
+
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceRemoved,
+                     this,
+                     [this] (qint64 id) {
+                         this->d->m_videoEffects->removeSource(id);
+
+                         if (this->d->m_videoSourceAudioIds.contains(id)) {
+                             auto device = this->d->m_videoSourceAudioDevices.take(id);
+                             this->d->m_audioInputs->removeInput(device);
+                             this->d->m_audioOutputs->removeSource(id);
+                             this->d->m_videoSourceAudioIds.remove(id);
+                         }
+                     },
+                     Qt::DirectConnection);
+
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceEnabledChanged,
+                     this,
+                     [this] (qint64 id, bool enabled) {
+                         // The source stays registered, with its effects, and
+                         // it is only excluded from the composition.
+                         this->d->m_videoEffects->setSourceEnabled(id, enabled);
+                     },
+                     Qt::DirectConnection);
+
     AkElement::link(this->d->m_videoLayer.data(),
                     this->d->m_audioOutputs.data(),
                     Qt::DirectConnection);
@@ -863,6 +1038,46 @@ bool MediaTools::init(const CliOptions &cliOptions)
     AkElement::link(this->d->m_videoEffects.data(),
                     this->d->m_localStreaming.data(),
                     Qt::DirectConnection);
+
+    // All the outputs share the same resolution and frame rate, which are
+    // derived from the composition settings. Each output scales the frames
+    // by itself, so we only need to give them their caps, preserving the
+    // pixel format configured for each one.
+    auto updateOutputsCaps = [this] () {
+        auto caps = this->d->m_videoEffects->outputCaps();
+
+        if (caps.width() < 1 || caps.height() < 1)
+            return;
+
+        auto applyCaps = [&caps] (const AkVideoCaps &current) -> AkVideoCaps {
+            auto format = current.format() != AkVideoCaps::Format_none?
+                              current.format():
+                              AkVideoCaps::Format_yuv420p;
+
+            return {format, caps.width(), caps.height(), caps.fps()};
+        };
+
+        this->d->m_recording->setVideoCaps(applyCaps(this->d->m_recording->videoCaps()));
+        this->d->m_streaming->setVideoCaps(applyCaps(this->d->m_streaming->videoCaps()));
+        this->d->m_localStreaming->setVideoCaps(applyCaps(this->d->m_localStreaming->videoCaps()));
+
+        // The virtual camera format is chosen by the user when the device is
+        // created, don't touch it until then.
+        auto vcamCaps = this->d->m_virtualCameras->outputCaps();
+
+        if (vcamCaps.format() != AkVideoCaps::Format_none)
+            this->d->m_virtualCameras->setOutputCaps(applyCaps(vcamCaps));
+    };
+
+    QObject::connect(this->d->m_videoEffects.data(),
+                     &VideoEffects::outputCapsChanged,
+                     this,
+                     updateOutputsCaps);
+    updateOutputsCaps();
+    QObject::connect(this->d->m_videoEffects.data(),
+                     &VideoEffects::frameCaptured,
+                     this->d->m_recording.data(),
+                     &Recording::setPhotoFrame);
     AkElement::link(this->d->m_audioInputs.data(),
                     this->d->m_recording.data(),
                     Qt::DirectConnection);
@@ -872,18 +1087,112 @@ bool MediaTools::init(const CliOptions &cliOptions)
     AkElement::link(this->d->m_audioInputs.data(),
                     this->d->m_localStreaming.data(),
                     Qt::DirectConnection);
+
+    // The effects applied to the canvas receive the audio mix of all the
+    // audio inputs, called from the audio thread.
+    QObject::connect(this->d->m_audioInputs.data(),
+                     &AudioInputs::oStream,
+                     this->d->m_videoEffects.data(),
+                     [this] (const AkPacket &packet) {
+                         if (packet.type() != AkPacket::PacketAudio)
+                             return;
+
+                         auto pkt = packet;
+                         pkt.setId(AkGLCompositor::CanvasAudioId);
+                         this->d->m_videoEffects->iStream(pkt);
+                     },
+                     Qt::DirectConnection);
+
+    auto updateCanvasAudio = [this] () {
+        this->d->updateCanvasAudioRef();
+    };
+    QObject::connect(this->d->m_videoEffects.data(),
+                     &VideoEffects::effectsChanged,
+                     this,
+                     updateCanvasAudio);
+    QObject::connect(this->d->m_videoEffects.data(),
+                     &VideoEffects::previewChanged,
+                     this,
+                     updateCanvasAudio);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::stateChanged,
+                     this,
+                     updateCanvasAudio);
+    updateCanvasAudio();
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceRectChanged,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::setSourceRect);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceZOrderChanged,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::setSourceZOrder);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceOpacityChanged,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::setSourceOpacity);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceRotationChanged,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::setSourceRotation);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceAspectRatioModeChanged,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::setSourceAspectRatioMode);
+    // Audio input associated to a video source: its audio is sent to the
+    // effects of the source, tagged with the id of the source.
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceAudioDeviceChanged,
+                     this,
+                     [this] (qint64 id, const QString &device) {
+                         this->d->setAudioAssociation(id, device);
+                     },
+                     Qt::DirectConnection);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceRemoved,
+                     this,
+                     [this] (qint64 id) {
+                         this->d->setAudioAssociation(id, {});
+                     },
+                     Qt::DirectConnection);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::sourceEnabledChanged,
+                     this,
+                     [this] (qint64 id, bool enabled) {
+                         Q_UNUSED(id)
+                         Q_UNUSED(enabled)
+                         this->d->updateAssociatedAudioRef();
+                     },
+                     Qt::DirectConnection);
+    QObject::connect(this->d->m_videoLayer.data(),
+                     &VideoLayer::stateChanged,
+                     this,
+                     [this] (AkElement::ElementState state) {
+                         Q_UNUSED(state)
+                         this->d->updateAssociatedAudioRef();
+                     },
+                     Qt::DirectConnection);
+    QObject::connect(this->d->m_audioInputs.data(),
+                     &AudioInputs::inputStream,
+                     this,
+                     [this] (const QString &input, const AkPacket &packet) {
+                         this->d->sendAudioToAssociatedSources(input, packet);
+                     },
+                     Qt::DirectConnection);
     QObject::connect(this->d->m_videoLayer.data(),
                      &VideoLayer::stateChanged,
                      this->d->m_videoEffects.data(),
                      &VideoEffects::setState);
     QObject::connect(this->d->m_videoLayer.data(),
                      &VideoLayer::stateChanged,
-                     this->d->m_virtualCameras.data(),
-                     &VirtualCameras::setState);
-    QObject::connect(this->d->m_videoLayer.data(),
-                     &VideoLayer::stateChanged,
-                     this->d->m_localStreaming.data(),
-                     &LocalStreaming::setState);
+                     this,
+                     [this] (AkElement::ElementState state) {
+                         if (!this->d->m_virtualCameras->output().isEmpty())
+                            this->d->m_virtualCameras->setState(state);
+
+                         if (!this->d->m_localStreaming->location().isEmpty())
+                            this->d->m_localStreaming->setState(state);
+                     });
     QObject::connect(this->d->m_videoLayer.data(),
                      &VideoLayer::stateChanged,
                      this->d->m_audioOutputs.data(),
@@ -892,18 +1201,18 @@ bool MediaTools::init(const CliOptions &cliOptions)
                      &Recording::stateChanged,
                      this->d->m_audioInputs.data(),
                      &AudioInputs::setInputState);
-    QObject::connect(this->d->m_streaming.data(),
-                     &Streaming::stateChanged,
-                     this->d->m_audioInputs.data(),
-                     &AudioInputs::setInputState);
-    QObject::connect(this->d->m_localStreaming.data(),
-                     &LocalStreaming::stateChanged,
-                     this->d->m_audioInputs.data(),
-                     &AudioInputs::setInputState);
     QObject::connect(this->d->m_recording.data(),
                      &Recording::stateChanged,
                      this->d->m_audioInputs.data(),
                      &AudioInputs::setOutputState);
+    QObject::connect(this->d->m_recording.data(),
+                     &Recording::requestPhotoFrame,
+                     this->d->m_videoEffects.data(),
+                     &VideoEffects::captureFrame);
+    QObject::connect(this->d->m_streaming.data(),
+                     &Streaming::stateChanged,
+                     this->d->m_audioInputs.data(),
+                     &AudioInputs::setInputState);
     QObject::connect(this->d->m_streaming.data(),
                      &Streaming::stateChanged,
                      this->d->m_audioInputs.data(),
@@ -911,7 +1220,74 @@ bool MediaTools::init(const CliOptions &cliOptions)
     QObject::connect(this->d->m_localStreaming.data(),
                      &LocalStreaming::stateChanged,
                      this->d->m_audioInputs.data(),
+                     &AudioInputs::setInputState);
+    QObject::connect(this->d->m_localStreaming.data(),
+                     &LocalStreaming::stateChanged,
+                     this->d->m_audioInputs.data(),
                      &AudioInputs::setOutputState);
+    QObject::connect(this->d->m_localStreaming.data(),
+                     &LocalStreaming::locationChanged,
+                     this,
+                     [this] (const QString &location) {
+        if (location.isEmpty())
+            this->d->m_localStreaming->setState(AkElement::ElementStateNull);
+        else
+            this->d->m_localStreaming->setState(this->d->m_videoLayer->state());
+    });
+
+    auto updatePacketReaders = [this](AkElement::ElementState state) {
+        if (state == AkElement::ElementStatePlaying)
+            this->d->m_videoEffects->addPacketReader();
+        else if (state == AkElement::ElementStateNull)
+            this->d->m_videoEffects->removePacketReader();
+    };
+
+    QObject::connect(this->d->m_recording.data(),
+                     &Recording::stateChanged,
+                     this,
+                     updatePacketReaders);
+    QObject::connect(this->d->m_streaming.data(),
+                     &Streaming::stateChanged,
+                     this,
+                     updatePacketReaders);
+    QObject::connect(this->d->m_virtualCameras.data(),
+                     &VirtualCameras::stateChanged,
+                     this,
+                     updatePacketReaders);
+
+    auto updateLocalStreamingPacketReader = [this] {
+        bool shouldBeActive =
+        this->d->m_localStreaming->state() == AkElement::ElementStatePlaying
+        && this->d->m_localStreaming->hasActiveClients();
+
+        if (shouldBeActive == this->d->m_localStreamingPacketReaderActive)
+            return;
+
+        this->d->m_localStreamingPacketReaderActive = shouldBeActive;
+
+        if (shouldBeActive)
+            this->d->m_videoEffects->addPacketReader();
+        else
+            this->d->m_videoEffects->removePacketReader();
+    };
+
+    QObject::connect(this->d->m_localStreaming.data(),
+                     &LocalStreaming::stateChanged,
+                     this,
+                     updateLocalStreamingPacketReader);
+    QObject::connect(this->d->m_localStreaming.data(),
+                     &LocalStreaming::hasActiveClientsChanged,
+                     this,
+                     updateLocalStreamingPacketReader);
+    QObject::connect(this->d->m_virtualCameras.data(),
+                     &VirtualCameras::outputChanged,
+                     this,
+                     [this] (const QString &output) {
+        if (output.isEmpty())
+            this->d->m_virtualCameras->setState(AkElement::ElementStateNull);
+        else
+            this->d->m_virtualCameras->setState(this->d->m_videoLayer->state());
+    });
     QObject::connect(this->d->m_virtualCameras.data(),
                      &VirtualCameras::startVCamDownload,
                      this,
@@ -921,49 +1297,6 @@ bool MediaTools::init(const CliOptions &cliOptions)
         this->d->m_downloadManager->clear();
         this->d->m_downloadManager->enqueue(title, fromUrl, toFile);
     });
-    QObject::connect(this->d->m_videoLayer.data(),
-                     &VideoLayer::inputAudioCapsChanged,
-                     this->d->m_audioInputs.data(),
-                     [this] (const AkAudioCaps &audioCaps)
-                     {
-                        Q_UNUSED(audioCaps)
-                        auto stream = this->d->m_videoLayer->videoInput();
-
-                        if (stream.isEmpty()) {
-                            if (!this->d->m_videoSourceDevice.isEmpty()) {
-                                this->d->m_audioInputs->removeInput(this->d->m_videoSourceDevice);
-                                this->d->m_videoSourceDevice.clear();
-                                this->d->m_videoSourceStreamId = -1;
-                            }
-                        } else {
-                            if (this->d->m_videoLayer->deviceType(stream) == VideoLayer::InputStream) {
-                                this->d->m_videoSourceStreamId =
-                                this->d->m_audioInputs->addInput(stream,
-                                                                 this->d->m_videoLayer->description(stream));
-                                this->d->m_videoSourceDevice = stream;
-                            }
-                        }
-                     });
-    QObject::connect(this->d->m_videoLayer.data(),
-                     &VideoLayer::videoInputChanged,
-                     this->d->m_audioInputs.data(),
-                     [this] (const QString &stream)
-                     {
-                        if (stream.isEmpty()) {
-                            if (!this->d->m_videoSourceDevice.isEmpty()) {
-                                this->d->m_audioInputs->removeInput(this->d->m_videoSourceDevice);
-                                this->d->m_videoSourceDevice.clear();
-                                this->d->m_videoSourceStreamId = -1;
-                            }
-                        } else {
-                            if (this->d->m_videoLayer->deviceType(stream) == VideoLayer::InputStream) {
-                                this->d->m_videoSourceStreamId =
-                                this->d->m_audioInputs->addInput(stream,
-                                                                 this->d->m_videoLayer->description(stream));
-                                this->d->m_videoSourceDevice = stream;
-                            }
-                        }
-                     });
     QObject::connect(akPluginManager,
                      &AkPluginManager::pluginsChanged,
                      this->d->m_videoEffects.data(),
@@ -994,17 +1327,41 @@ bool MediaTools::init(const CliOptions &cliOptions)
     });
 
     this->loadConfigs();
-    auto stream = this->d->m_videoLayer->videoInput();
 
-    if (!stream.isEmpty()) {
-        this->d->m_videoSourceStreamId =
-            this->d->m_audioInputs->addInput(stream,
-                                             this->d->m_videoLayer->description(stream));
-        this->d->m_videoSourceDevice = stream;
+    // Synchronize already-loaded sources
+    for (const auto &idVariant: this->d->m_videoLayer->sourceIds()) {
+        auto id = idVariant.toLongLong();
+        auto device = this->d->m_videoLayer->sourceDevice(id);
+
+        // Register the source even if it is disabled, so its effects can be
+        // edited.
+        this->d->m_videoEffects->addSource(id, device);
+        auto rect = this->d->m_videoLayer->sourceRect(id);
+        auto zorder = this->d->m_videoLayer->sourceZOrder(id);
+        auto opacity = this->d->m_videoLayer->sourceOpacity(id);
+        auto rotation = this->d->m_videoLayer->sourceRotation(id);
+        auto aspectRatioMode = this->d->m_videoLayer->sourceAspectRatioMode(id);
+        this->d->m_videoEffects->setSourceRect(id, rect);
+        this->d->m_videoEffects->setSourceZOrder(id, zorder);
+        this->d->m_videoEffects->setSourceOpacity(id, opacity);
+        this->d->m_videoEffects->setSourceRotation(id, rotation);
+        this->d->m_videoEffects->setSourceAspectRatioMode(id, aspectRatioMode);
+        this->d->m_videoEffects->setSourceEnabled(id, this->d->m_videoLayer->sourceEnabled(id));
+
+        if (this->d->m_videoLayer->deviceType(device) == VideoLayer::InputStream) {
+            auto description = this->d->m_videoLayer->description(device);
+            auto streamId = this->d->m_audioInputs->addInput(device, description);
+            this->d->m_audioOutputs->addSource(id, description);
+            this->d->m_videoSourceAudioIds[id] = streamId;
+            this->d->m_videoSourceAudioDevices[id] = device;
+        }
+
+        this->d->setAudioAssociation(id, this->d->m_videoLayer->sourceAudioDevice(id));
     }
 
     this->d->m_virtualCameras->setLatestVCamVersion(this->d->m_updates->latestVersion("VirtualCamera"));
     this->d->m_updates->start();
+    this->d->m_dailyBuilds->start();
 
     return true;
 }
@@ -1068,6 +1425,42 @@ void MediaTools::setHideControlsOnPointerOut(bool hideControlsOnPointerOut)
     emit this->hideControlsOnPointerOutChanged(this->d->m_hideControlsOnPointerOut);
 }
 
+void MediaTools::setShowFps(bool showFps)
+{
+    if (this->d->m_showFps == showFps)
+        return;
+
+    this->d->m_showFps = showFps;
+
+    QSettings config;
+    config.beginGroup("GeneralConfigs");
+    config.setValue("showFps", this->d->m_showFps);
+    config.endGroup();
+
+    emit this->showFpsChanged(this->d->m_showFps);
+}
+
+void MediaTools::setLanguage(const QString &language)
+{
+    if (this->d->m_language == language)
+        return;
+
+    this->d->m_language = language;
+
+    QSettings config;
+    config.beginGroup("GeneralConfigs");
+    config.setValue("language", this->d->m_language);
+    config.endGroup();
+
+    this->d->applyLanguage();
+
+    // Re-evaluate every qsTr() binding in the interface.
+    if (this->d->m_engine)
+        this->d->m_engine->retranslate();
+
+    emit this->languageChanged(this->d->m_language);
+}
+
 void MediaTools::resetWindowWidth()
 {
     this->setWindowWidth(0);
@@ -1099,6 +1492,16 @@ void MediaTools::resetHideControlsOnPointerOut()
     this->setHideControlsOnPointerOut(false);
 }
 
+void MediaTools::resetShowFps()
+{
+    this->setShowFps(false);
+}
+
+void MediaTools::resetLanguage()
+{
+    this->setLanguage({});
+}
+
 void MediaTools::loadConfigs()
 {
     QSettings config;
@@ -1109,6 +1512,7 @@ void MediaTools::loadConfigs()
     this->d->m_windowHeight = qMax(windowSize.height(), 480);
     this->d->m_hideControlsOnPointerOut =
             config.value("hideControlsOnPointerOut", false).toBool();
+    this->d->m_showFps = config.value("showFps", false).toBool();
     config.endGroup();
 }
 
@@ -1133,9 +1537,21 @@ void MediaTools::show()
         if (!videoDisplay)
             continue;
 
-        AkElement::link(this->d->m_videoEffects.data(),
-                        videoDisplay,
-                        Qt::DirectConnection);
+        auto window = qobject_cast<QQuickWindow *>(obj);
+
+        if (window) {
+            this->d->m_videoEffects->attachToWindow(window);
+
+            QObject::connect(this->d->m_videoEffects.data(),
+                             &VideoEffects::outputTextureReady,
+                             videoDisplay,
+                             &VideoDisplay::iStreamGL,
+                             Qt::DirectConnection);
+        } else {
+            AkElement::link(this->d->m_videoEffects.data(),
+                            videoDisplay,
+                            Qt::DirectConnection);
+        }
 
         break;
     }
@@ -1146,7 +1562,7 @@ void MediaTools::show()
 
 bool MediaTools::showAd(AdType adType)
 {
-#if defined(Q_OS_ANDROID) && defined(ENABLE_ANDROID_ADS)
+#if defined(Q_OS_ANDROID) && defined(USE_JNI) && defined(ENABLE_ANDROID_ADS)
     auto msTimeDiff = this->d->m_lastTimeAdShow.msecsTo(QTime::currentTime()) / 1000;
 
     if (this->d->m_lastTimeAdShow.isValid()
@@ -1255,7 +1671,62 @@ MediaToolsPrivate::MediaToolsPrivate(MediaTools *self):
     QSettings config;
     config.beginGroup("GeneralConfigs");
     this->m_singleInstance = config.value("singleInstance", true).toBool();
+    this->m_firstRun = config.value("firstRun", true).toBool();
+    this->m_language = config.value("language").toString();
     config.endGroup();
+}
+
+QString MediaToolsPrivate::translationsPath() const
+{
+#ifdef Q_OS_ANDROID
+    auto dataRootDir = QDir(DATAROOTDIR).absolutePath();
+    auto translationsDir = QDir(TRANSLATIONSDIR).absolutePath();
+    auto relTranslationsDir = QDir(dataRootDir).relativeFilePath(translationsDir);
+
+    return QString("assets:/%1").arg(relTranslationsDir);
+#else
+    auto binDir = QDir(BINDIR).absolutePath();
+    auto translationsDir = QDir(TRANSLATIONSDIR).absolutePath();
+    auto relTranslationsDir = QDir(binDir).relativeFilePath(translationsDir);
+    QDir appDir = QCoreApplication::applicationDirPath();
+
+    if (!appDir.cd(relTranslationsDir))
+        return {};
+
+    auto path = appDir.absolutePath();
+    path.replace("/", QDir::separator());
+
+    return QFileInfo::exists(path)? path: QString();
+#endif
+}
+
+void MediaToolsPrivate::applyLanguage()
+{
+    QCoreApplication::removeTranslator(&this->m_translator);
+
+    auto locale = this->m_language.isEmpty()?
+                      QLocale::system():
+                      QLocale(this->m_language);
+    auto path = this->translationsPath();
+    bool loaded = false;
+
+    // English is the source language, so it has no translation file.
+    if (this->m_language != "en"
+        && !path.isEmpty()
+        && this->m_translator.load(locale.name(), path)) {
+        QCoreApplication::installTranslator(&this->m_translator);
+        loaded = true;
+    }
+
+    auto direction =
+            (loaded || this->m_language.isEmpty())?
+                locale.textDirection():
+                Qt::LeftToRight;
+    qApp->setLayoutDirection(direction);
+}
+
+MediaToolsPrivate::~MediaToolsPrivate()
+{
 }
 
 void MediaToolsPrivate::registerTypes() const
@@ -1273,7 +1744,7 @@ void MediaToolsPrivate::registerTypes() const
 
 void MediaToolsPrivate::registerNatives()
 {
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
     static bool ready = false;
 
     if (ready)
@@ -1309,12 +1780,9 @@ void MediaToolsPrivate::registerNatives()
 
 bool MediaToolsPrivate::isSecondInstance()
 {
-#if QT_CONFIG(sharedmemory)
-    return !this->m_singleInstanceSM.create(1024)
-           && this->m_singleInstanceSM.error() == QSharedMemory::AlreadyExists;
-#else
-    return false;
-#endif
+    this->m_singleInstanceLock.setStaleLockTime(0);
+
+    return !this->m_singleInstanceLock.tryLock();
 }
 
 void MediaToolsPrivate::hasNewInstance()
@@ -1367,7 +1835,7 @@ bool MediaToolsPrivate::setupAds()
 {
     bool result = false;
 
-#if defined(Q_OS_ANDROID) && defined(ENABLE_ANDROID_ADS)
+#if defined(Q_OS_ANDROID) && defined(USE_JNI) && defined(ENABLE_ANDROID_ADS)
     QJniObject adUnitIDMap("java/util/HashMap", "()V");
 
     for (auto &unit: this->m_adUnits) {
@@ -1399,7 +1867,7 @@ bool MediaToolsPrivate::setupAds()
     return result;
 }
 
-#ifdef Q_OS_ANDROID
+#if defined(Q_OS_ANDROID) && defined(USE_JNI)
 void MediaToolsPrivate::adBannerSizeChanged(JNIEnv *env,
                                             jobject obj,
                                             jlong userPtr,
@@ -1641,7 +2109,7 @@ bool MediaToolsLogger::writeLine(const QString &msg)
 
 void MediaToolsLogger::close()
 {
-    if (this->m_logFile)
+    if (!this->m_logFile)
         return;
 
     delete this->m_logFile;
@@ -1672,6 +2140,107 @@ QString MediaToolsLogger::readLog(quint64 lineStart) const
     }
 
     return QString::fromUtf8(logStr);
+}
+
+void MediaToolsPrivate::setAudioAssociation(qint64 id, const QString &device)
+{
+    {
+        QMutexLocker locker(&this->m_audioAssociationsMutex);
+
+        if (device.isEmpty())
+            this->m_audioAssociations.remove(id);
+        else
+            this->m_audioAssociations[id] = device;
+    }
+
+    this->updateAssociatedAudioRef();
+}
+
+void MediaToolsPrivate::updateAssociatedAudioRef()
+{
+    // The inputs associated to the enabled video sources are captured for
+    // their effects, whether they are in the audio mix or not.
+    QStringList devices;
+
+    {
+        QMutexLocker locker(&this->m_audioAssociationsMutex);
+
+        for (auto it = this->m_audioAssociations.cbegin();
+             it != this->m_audioAssociations.cend();
+             ++it)
+            if (this->m_videoLayer->sourceEnabled(it.key())
+                && !devices.contains(it.value()))
+                devices << it.value();
+    }
+
+    // This is done without holding the lock, because the capture threads
+    // are stopped while the inputs are rebuilt and they need it.
+    devices.sort();
+    this->m_audioInputs->setMonitoredInputs(devices);
+
+    // The audio inputs are only opened while there is a video source playing
+    // that has an audio input associated, so the microphone is not kept open
+    // for nothing. The reference is taken only once.
+    bool wanted = !devices.isEmpty()
+                  && this->m_videoLayer->state() == AkElement::ElementStatePlaying;
+
+    if (wanted == this->m_associatedAudioRef)
+        return;
+
+    this->m_associatedAudioRef = wanted;
+    this->m_audioInputs->setInputState(wanted?
+                                           AkElement::ElementStatePlaying:
+                                           AkElement::ElementStateNull);
+}
+
+void MediaToolsPrivate::updateCanvasAudioRef()
+{
+    // The audio inputs are only opened while there is a video source playing
+    // and at least one effect applied to the canvas can process audio, so the
+    // microphone is not kept open for nothing. Both the capture and the mixer
+    // output are needed, since the mixer only produces audio while its output
+    // is running. The references are taken only once.
+    bool wanted = false;
+
+    if (this->m_videoLayer->state() == AkElement::ElementStatePlaying) {
+        wanted = this->m_videoEffects->previewCanProcessAudio();
+
+        for (int i = 0; !wanted && i < this->m_videoEffects->effects().size(); i++)
+            wanted = this->m_videoEffects->effectCanProcessAudio(i);
+    }
+
+    if (wanted == this->m_canvasAudioRef)
+        return;
+
+    this->m_canvasAudioRef = wanted;
+    auto state = wanted?
+                     AkElement::ElementStatePlaying:
+                     AkElement::ElementStateNull;
+    this->m_audioInputs->setInputState(state);
+    this->m_audioInputs->setOutputState(state);
+}
+
+// Called from the audio capture threads.
+void MediaToolsPrivate::sendAudioToAssociatedSources(const QString &input,
+                                                     const AkPacket &packet)
+{
+    QVector<qint64> ids;
+
+    {
+        QMutexLocker locker(&this->m_audioAssociationsMutex);
+
+        for (auto it = this->m_audioAssociations.cbegin();
+             it != this->m_audioAssociations.cend();
+             ++it)
+            if (it.value() == input)
+                ids << it.key();
+    }
+
+    for (auto id: ids) {
+        auto pkt = packet;
+        pkt.setId(id);
+        this->m_videoEffects->iStream(pkt);
+    }
 }
 
 #include "moc_mediatools.cpp"

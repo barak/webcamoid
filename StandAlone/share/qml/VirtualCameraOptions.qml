@@ -21,6 +21,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Ak
+import AkControls as AK
 import Webcamoid
 
 ScrollView {
@@ -39,16 +40,28 @@ ScrollView {
     {
         view.videoOutput = videoOutput
         deviceInfo.text =
-                "<b>" + virtualCameras.description(videoOutput) + "</b><br/>"
+                "<b>" + virtualCameras.outputDescription + "</b><br/>"
                 + "<i>" + videoOutput + "</i>"
-        virtualCameras.removeInterface("itmVirtualCameraOptions")
-        virtualCameras.embedOutputControls("itmVirtualCameraOptions", videoOutput)
+    }
+
+    Connections {
+        target: virtualCameras
+
+        function onOutputRemoved(ok, error) {
+            view.videoOutputRemoved()
+
+            if (!ok) {
+                let title = qsTr("Error removing the virtual camera")
+                view.openErrorDialog(title, error)
+            }
+        }
     }
 
     ColumnLayout {
         width: view.width
         spacing: AkUnit.create(16 * AkTheme.controlScale, "dp").pixels
         layoutDirection: view.rtl? Qt.RightToLeft: Qt.LeftToRight
+        clip: true
 
         Label {
             id: deviceInfo
@@ -102,29 +115,13 @@ ScrollView {
 
             onClicked: {
                 if (virtualCameras.clientsPids.length < 1) {
-                    virtualCameras.removeInterface("itmVirtualCameraOptions")
-                    let ok = virtualCameras.removeOutput(view.videoOutput)
-                    view.videoOutputRemoved()
-
-                    if (!ok) {
-                        let title = qsTr("Error removing the virtual camera")
-                        view.openErrorDialog(title, virtualCameras.outputError)
-                    }
+                    virtualCameras.removeOutput()
                 } else {
                     let title = qsTr("Can't Remove The Virtual Camera")
                     let message = Commons.vcamDriverBusyMessage()
                     view.openErrorDialog(title, message)
                 }
             }
-        }
-        ColumnLayout {
-            id: itmVirtualCameraOptions
-            objectName: "itmVirtualCameraOptions"
-            width: view.width
-            Layout.leftMargin:
-                AkUnit.create(16 * AkTheme.controlScale, "dp").pixels
-            Layout.rightMargin:
-                AkUnit.create(16 * AkTheme.controlScale, "dp").pixels
         }
     }
 }

@@ -33,7 +33,8 @@ ColumnLayout {
         id: sldRadius
         value: Blur.radius
         stepSize: 1
-        to: 128
+        to: 16
+        snapMode: Slider.SnapAlways
         Layout.fillWidth: true
         Accessible.name: lblRadius.text
 

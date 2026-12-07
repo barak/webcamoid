@@ -31,10 +31,8 @@
 #include <akcaps.h>
 #include <akfrac.h>
 #include <akpacket.h>
-#include <akpluginmanager.h>
 #include <akvideoformatspec.h>
 #include <akvideopacket.h>
-#include <iak/akelement.h>
 
 #if QT_VERSION >= QT_VERSION_CHECK(6, 5, 0)
 #include <QPermissions>
@@ -444,7 +442,6 @@ class CaptureAndroidCameraPrivate
         bool m_permissionResultReady {false};
 #endif
 
-        AkElementPtr m_rotate {akPluginManager->create<AkElement>("VideoFilter/Rotate")};
         Capture::TorchMode m_torchMode {Capture::Torch_Off};
 
         explicit CaptureAndroidCameraPrivate(CaptureAndroidCamera *self);
@@ -569,6 +566,8 @@ CaptureAndroidCamera::CaptureAndroidCamera(QObject *parent):
 
             if (eventDispatcher)
                 eventDispatcher->processEvents(QEventLoop::AllEvents);
+
+            QThread::msleep(1);
         }
     }
 #endif
@@ -800,13 +799,7 @@ AkPacket CaptureAndroidCamera::readFrame()
     this->d->m_curPacket = {};
     this->d->m_mutex.unlock();
 
-    if (!this->d->m_rotate)
-        return packet;
-
-    auto angle = this->d->cameraRotation(this->d->m_curDeviceId);
-    this->d->m_rotate->setProperty("angle", angle);
-
-    return this->d->m_rotate->iStream(packet);
+    return packet;
 }
 
 bool CaptureAndroidCamera::isTorchSupported() const
@@ -1053,6 +1046,11 @@ void CaptureAndroidCamera::reset()
     this->resetStreams();
     this->resetImageControls();
     this->resetCameraControls();
+}
+
+void CaptureAndroidCamera::updateDevices()
+{
+    this->d->updateDevices();
 }
 
 CaptureAndroidCameraPrivate::CaptureAndroidCameraPrivate(CaptureAndroidCamera *self):
@@ -1902,7 +1900,8 @@ void CaptureAndroidCameraPrivate::imageAvailable(JNIEnv *env,
             continue;
 
         auto pixelSize = packet.pixelSize(i);
-        auto lineSize = qMin<size_t>(iLineSize, packet.lineSize(i));
+        auto oLineSize = packet.lineSize(i);
+        auto lineSize = qMin<size_t>(iLineSize, oLineSize);
 
         if (lineSize < 1)
             continue;
@@ -1922,31 +1921,37 @@ void CaptureAndroidCameraPrivate::imageAvailable(JNIEnv *env,
         auto widthDiv = packet.widthDiv(i);
         auto heightDiv = packet.heightDiv(i);
 
-        if (pixelStride == pixelSize)
-            for (int y = 0; y < packet.caps().height(); ++y) {
-                int ys = y >> heightDiv;
-                auto srcLine = planeData + ys * iLineSize;
-                auto dstLine = packet.line(i, y);
-                memcpy(dstLine, srcLine, lineSize);
+        if (pixelStride == pixelSize) {
+            if (iLineSize == oLineSize && heightDiv == 0) {
+                memcpy(packet.plane(i),
+                       planeData,
+                       oLineSize * height);
+            } else {
+                for (int y = 0; y < height; ++y) {
+                    int ys = y >> heightDiv;
+                    auto srcLine = planeData + ys * iLineSize;
+                    auto dstLine = packet.line(i, y);
+                    memcpy(dstLine, srcLine, lineSize);
+                }
             }
-        else if (pixelSize == 1)
-            for (int y = 0; y < packet.caps().height(); ++y) {
+        } else if (pixelSize == 1) {
+            for (int y = 0; y < height; ++y) {
                 int ys = y >> heightDiv;
                 auto srcLine = planeData + ys * iLineSize;
                 auto dstLine = packet.line(i, y);
 
-                for (int x = 0; x < packet.caps().width(); ++x) {
+                for (int x = 0; x < width; ++x) {
                     int xs = x >> widthDiv;
                     dstLine[xs] = srcLine[xs * pixelStride];
                 }
             }
-        else
-            for (int y = 0; y < packet.caps().height(); ++y) {
+        } else {
+            for (int y = 0; y < height; ++y) {
                 int ys = y >> heightDiv;
                 auto srcLine = planeData + ys * iLineSize;
                 auto dstLine = packet.line(i, y);
 
-                for (int x = 0; x < packet.caps().width(); ++x) {
+                for (int x = 0; x < width; ++x) {
                     int xs = x >> widthDiv;
                     auto iPixel = srcLine + xs * pixelStride;
                     auto oPixel = dstLine + xs * pixelSize;
@@ -1955,6 +1960,7 @@ void CaptureAndroidCameraPrivate::imageAvailable(JNIEnv *env,
                         oPixel[i] = iPixel[i];
                 }
             }
+        }
     }
 
 #if 1
@@ -1965,6 +1971,7 @@ void CaptureAndroidCameraPrivate::imageAvailable(JNIEnv *env,
     auto pts = qint64(timestampNs * self->m_fps.value() / 1e9);
 #endif
 
+    packet.setRotation(self->cameraRotation(self->m_curDeviceId));
     packet.setPts(pts);
     packet.setDuration(1);
     packet.setTimeBase(self->m_fps.invert());

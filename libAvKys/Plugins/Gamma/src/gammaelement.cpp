@@ -18,13 +18,11 @@
  */
 
 #include <QQmlContext>
-#include <QtMath>
-#include <qrgb.h>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 
 #include "gammaelement.h"
 
@@ -32,30 +30,124 @@ class GammaElementPrivate
 {
     public:
         int m_gamma {0};
-        quint8 *m_gammaTable {nullptr};
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
-
-        inline void initGammaTable();
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
 };
 
-GammaElement::GammaElement():
-    AkElement()
+GammaElement::GammaElement(): AkVideoEffect()
 {
     this->d = new GammaElementPrivate;
-    this->d->initGammaTable();
 }
 
 GammaElement::~GammaElement()
 {
-    if (this->d->m_gammaTable)
-        delete [] this->d->m_gammaTable;
-
     delete this->d;
 }
 
 int GammaElement::gamma() const
 {
     return this->d->m_gamma;
+}
+
+bool GammaElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/Gamma/share/shaders/gamma.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/Gamma/share/shaders/gamma.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void GammaElement::process(QOpenGLFramebufferObject *inputFbo,
+                           QOpenGLFramebufferObject *&outputFbo,
+                           qint64 streamId,
+                           qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo
+        || outputFbo->width() != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    // Convert gamma from [-255, 255] to [-1, 1] for the shader
+    int gamma = qBound(-255, this->d->m_gamma, 255);
+    this->d->m_shader->setUniformValue("uGamma", float(gamma) / 255.0f);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void GammaElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
 }
 
 QString GammaElement::controlInterfaceProvide(const QString &controlId) const
@@ -66,57 +158,11 @@ QString GammaElement::controlInterfaceProvide(const QString &controlId) const
 }
 
 void GammaElement::controlInterfaceConfigure(QQmlContext *context,
-                                            const QString &controlId) const
+                                             const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     context->setContextProperty("Gamma", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
     context->setContextProperty("controlId", this->objectName());
-}
-
-AkPacket GammaElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (this->d->m_gamma == 0) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-
-    auto gamma = qBound(-255, this->d->m_gamma, 255);
-    size_t gammaOffset = size_t(gamma + 255) << 8;
-
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto dstLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto &pixel = srcLine[x];
-            auto &r = this->d->m_gammaTable[gammaOffset | qRed(pixel)];
-            auto &g = this->d->m_gammaTable[gammaOffset | qGreen(pixel)];
-            auto &b = this->d->m_gammaTable[gammaOffset | qBlue(pixel)];
-            dstLine[x] = qRgba(r, g, b, qAlpha(pixel));
-        }
-    }
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
 }
 
 void GammaElement::setGamma(int gamma)
@@ -133,29 +179,9 @@ void GammaElement::resetGamma()
     this->setGamma(0);
 }
 
-void GammaElementPrivate::initGammaTable()
+void GammaElement::reset()
 {
-    static const int grayLevels = 256;
-    static const int minGamma = -254;
-    static const int maxGamma = 256;
-    this->m_gammaTable = new quint8 [grayLevels * (maxGamma - minGamma + 1)];
-    size_t j = 0;
-
-    for (int i = 0; i < grayLevels; i++) {
-        auto ig = uint8_t(255. * qPow(i / 255., 255));
-        this->m_gammaTable[j] = ig;
-        j++;
-    }
-
-    for (int gamma = minGamma; gamma < maxGamma; gamma++) {
-        double k = 255. / (gamma + 255);
-
-        for (int i = 0; i < grayLevels; i++) {
-            auto ig = uint8_t(255. * qPow(i / 255., k));
-            this->m_gammaTable[j] = ig;
-            j++;
-        }
-    }
+    this->resetGamma();
 }
 
 #include "moc_gammaelement.cpp"

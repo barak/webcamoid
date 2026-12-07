@@ -20,11 +20,11 @@
 #ifndef ADJUSTHSLELEMENT_H
 #define ADJUSTHSLELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class AdjustHSLElementPrivate;
 
-class AdjustHSLElement: public AkElement
+class AdjustHSLElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(int hue
@@ -50,6 +50,13 @@ class AdjustHSLElement: public AkElement
         Q_INVOKABLE int hue() const;
         Q_INVOKABLE int saturation() const;
         Q_INVOKABLE int luminance() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         AdjustHSLElementPrivate *d;
@@ -58,7 +65,6 @@ class AdjustHSLElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void hueChanged(int hue);
@@ -72,6 +78,7 @@ class AdjustHSLElement: public AkElement
         void resetHue();
         void resetSaturation();
         void resetLuminance();
+        void reset() override;
 };
 
 #endif // ADJUSTHSLELEMENT_H

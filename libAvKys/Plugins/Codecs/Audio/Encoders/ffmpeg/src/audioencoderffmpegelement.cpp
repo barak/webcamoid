@@ -423,6 +423,14 @@ AudioEncoderFFmpegElementPrivate::AudioEncoderFFmpegElementPrivate(AudioEncoderF
                          });
 
     QObject::connect(self,
+                     &AkAudioEncoder::startTimeChanged,
+                     [this] (qint64 startTime) {
+                         if (this->m_fillAudioGaps)
+                             this->m_fillAudioGaps->setProperty("startTime",
+                                                                startTime);
+                     });
+
+    QObject::connect(self,
                      &AkAudioEncoder::inputCapsChanged,
                      [this] (const AkAudioCaps &inputCaps) {
                         Q_UNUSED(inputCaps)
@@ -708,7 +716,7 @@ void AudioEncoderFFmpegElementPrivate::listCodecs()
     qInfo() << "Audio codecs found:";
 
     for (auto &info: this->m_codecs)
-        qInfo() << "    " << info.name;
+        qInfo() << QString("    %1 (%2)").arg(info.name).arg(info.description).toStdString().c_str();
 }
 
 void AudioEncoderFFmpegElementPrivate::adjustDefaults()
@@ -877,6 +885,7 @@ bool AudioEncoderFFmpegElementPrivate::init()
 
     if (this->m_fillAudioGaps) {
         this->m_fillAudioGaps->setProperty("fillGaps", self->fillGaps());
+        this->m_fillAudioGaps->setProperty("startTime", self->startTime());
         this->m_fillAudioGaps->setProperty("outputSamples",
                                            this->m_context->frame_size);
         this->m_fillAudioGaps->setState(AkElement::ElementStatePlaying);
@@ -1077,7 +1086,10 @@ void AudioEncoderFFmpegElementPrivate::encodeFrame(const AkAudioPacket &src)
 void AudioEncoderFFmpegElementPrivate::sendFrame(const AVPacket *avPacket) const
 {
     AkCompressedAudioPacket packet(this->m_outputCaps, avPacket->size);
-    memcpy(packet.data(), avPacket->data, packet.size());
+
+    if (packet.size() > 0)
+        memcpy(packet.data(), avPacket->data, packet.size());
+
     packet.setFlags(avPacket->flags & AV_PKT_FLAG_KEY?
                         AkCompressedAudioPacket::AudioPacketTypeFlag_KeyFrame:
                         AkCompressedAudioPacket::AudioPacketTypeFlag_None);

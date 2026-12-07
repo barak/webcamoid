@@ -181,9 +181,11 @@ void FFmpegDev::setFps(const AkFrac &fps)
     if (this->d->m_fps == fps)
         return;
 
-    this->d->m_mutex.lock();
-    this->d->m_fps = fps;
-    this->d->m_mutex.unlock();
+    {
+        QMutexLocker locker(&this->d->m_mutex);
+        this->d->m_fps = fps;
+    }
+
     emit this->fpsChanged(fps);
 }
 
@@ -225,10 +227,18 @@ void FFmpegDev::resetMedia()
     QString defaultMedia;
 
 #ifdef Q_OS_WIN32
-    auto screenSize = this->d->screenSize("gdigrab", "desktop");
+    QString format = "ddagrab";
+    QString input = "0";
+
+    if (!av_find_input_format("ddagrab")) {
+        format = "gdigrab";
+        input = "desktop";
+    }
+
+    auto screenSize = this->d->screenSize(format, input);
 
     if (!screenSize.isEmpty())
-        defaultMedia = "screen://desktop";
+        defaultMedia = QString("screen://%1").arg(input);
 #elif defined(Q_OS_MACOS)
     auto devices = this->d->listAVFoundationDevices();
 
@@ -272,7 +282,10 @@ bool FFmpegDev::init()
 #endif
 
 #ifdef Q_OS_WIN32
-    auto inputFormat = av_find_input_format("gdigrab");
+    auto inputFormat = av_find_input_format("ddagrab");
+
+    if (!inputFormat)
+        inputFormat = av_find_input_format("gdigrab");
 #elif defined(Q_OS_MACOS)
     auto inputFormat = av_find_input_format("avfoundation");
 #elif defined(Q_OS_UNIX)
@@ -286,10 +299,11 @@ bool FFmpegDev::init()
 
     AVDictionary *inputOptions = nullptr;
 
-    this->d->m_mutex.lock();
-    auto fps = this->d->m_fps;
-    this->d->m_mutex.unlock();
-    av_dict_set(&inputOptions, "framerate", fps.toString().toStdString().c_str(), 0);
+    {
+        QMutexLocker locker(&this->d->m_mutex);
+        auto fps = this->d->m_fps;
+        av_dict_set(&inputOptions, "framerate", fps.toString().toStdString().c_str(), 0);
+    }
 
     char showCursorStr[8];
 
@@ -572,15 +586,24 @@ AkVideoPacket FFmpegDevPrivate::convert(AVFrame *iFrame)
 
     for (int plane = 0; plane < nPlanes; ++plane) {
         auto planeData = oFrame.data[plane];
+        auto oPacketLineSize = oPacket.lineSize(plane);
         auto oLineSize = oFrame.linesize[plane];
-        auto lineSize = qMin<size_t>(oPacket.lineSize(plane), oLineSize);
         auto heightDiv = oPacket.heightDiv(plane);
+        auto height = iFrame->height >> heightDiv;
 
-        for (int y = 0; y < iFrame->height; ++y) {
-            auto ys = y >> heightDiv;
-            memcpy(oPacket.line(plane, y),
-                   planeData + ys * oLineSize,
-                   lineSize);
+        if (heightDiv == 0 && oPacketLineSize == oLineSize) {
+            memcpy(oPacket.plane(plane),
+                   planeData,
+                   oPacketLineSize * height);
+        } else {
+            auto lineSize = qMin<size_t>(oPacketLineSize, oLineSize);
+
+            for (int y = 0; y < height; ++y) {
+                auto ys = y >> heightDiv;
+                memcpy(oPacket.line(plane, y),
+                       planeData + ys * oLineSize,
+                       lineSize);
+            }
         }
     }
 
@@ -622,7 +645,10 @@ void FFmpegDevPrivate::readPacket()
 
                 if (this->m_threadedRead) {
                     if (!this->m_threadStatus.isRunning()) {
-                        this->m_curPacket = packet;
+                        {
+                            QMutexLocker locker(&this->m_mutex);
+                            this->m_curPacket = packet;
+                        }
 
                         this->m_threadStatus =
                             QtConcurrent::run(&this->m_threadPool,
@@ -659,10 +685,18 @@ void FFmpegDevPrivate::updateDevices()
     decltype(this->m_devicesCaps) devicesCaps;
 
 #ifdef Q_OS_WIN32
-    auto screenSize = this->screenSize("gdigrab", "desktop");
+    QString format = "ddagrab";
+    QString input = "0";
+
+    if (!av_find_input_format("ddagrab")) {
+        format = "gdigrab";
+        input = "desktop";
+    }
+
+    auto screenSize = this->screenSize(format, input);
 
     if (!screenSize.isEmpty()) {
-        auto deviceId = "screen://desktop";
+        auto deviceId = QString("screen://%1").arg(input);
         devices << deviceId;
         device = deviceId;
         descriptions[deviceId] = QString("Screen 0");

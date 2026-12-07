@@ -25,17 +25,22 @@ ColumnLayout {
     id: videoOptions
 
     signal openErrorDialog(string title, string message)
+    signal openVideoInputAddCameraDialog()
     signal openVideoInputAddScreenDialog()
     signal openVideoInputAddWindowDialog()
     signal openVideoInputAddFileDialog()
     signal openVideoInputAddUrlDialog()
+    signal openVideoInputAddTextDialog()
+    signal openVideoInputAddColorDialog()
     signal openVideoOutputAddEditDialog(string videoOutput)
-    signal openVideoInputOptions(string videoInput)
+    signal openVideoInputOptions(int sourceId)
+    signal openCanvasVideoEffectsDialog()
     signal openVirtualCameraOptions(string videoOutput)
     signal openStreamingPlatformOptions(string videoOutput)
     signal openLocalStreamingOptions()
     signal openVCamDownloadDialog()
     signal openVCamManualDownloadDialog()
+    signal enterEditLayoutMode()
 
     TabBar {
         id: tabBar
@@ -58,6 +63,8 @@ ColumnLayout {
         clip: true
 
         VideoInputs {
+            onOpenVideoInputAddCameraDialog:
+                videoOptions.openVideoInputAddCameraDialog()
             onOpenVideoInputAddScreenDialog:
                 videoOptions.openVideoInputAddScreenDialog()
             onOpenVideoInputAddWindowDialog:
@@ -66,8 +73,16 @@ ColumnLayout {
                 videoOptions.openVideoInputAddFileDialog()
             onOpenVideoInputAddUrlDialog:
                 videoOptions.openVideoInputAddUrlDialog()
-            onOpenVideoInputOptions: videoInput =>
-                videoOptions.openVideoInputOptions(videoInput)
+            onOpenVideoInputAddTextDialog:
+                videoOptions.openVideoInputAddTextDialog()
+            onOpenVideoInputAddColorDialog:
+                videoOptions.openVideoInputAddColorDialog()
+            onOpenVideoInputOptions: sourceId =>
+                videoOptions.openVideoInputOptions(sourceId)
+            onOpenCanvasVideoEffectsDialog:
+                videoOptions.openCanvasVideoEffectsDialog()
+            onEnterEditLayoutMode:
+                videoOptions.enterEditLayoutMode()
         }
         VideoOutputs {
             onOpenErrorDialog: (title, message) =>

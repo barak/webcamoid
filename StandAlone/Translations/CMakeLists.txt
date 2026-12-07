@@ -37,7 +37,10 @@ set(LANGUAGES
     da
     de
     el
+    en
     es
+    es_AR
+    es_MX
     et
     eu
     fa
@@ -64,6 +67,7 @@ set(LANGUAGES
     ky
     ms
     my
+    nb
     nb_NO
     nl
     oc
@@ -173,6 +177,11 @@ if (LRELEASE_TOOL_BIN)
         add_custom_target(translation_${LANG}_qm ALL
                           DEPENDS "${CMAKE_BINARY_DIR}/${BUILDDIR}/${TRANSLATIONSDIR}/${LANG}.qm"
                           VERBATIM)
+
+        if (UPDATE_TRANSLATIONS AND LUPDATE_TOOL_BIN)
+            add_dependencies(translation_${LANG}_qm translation_${LANG}_ts)
+        endif ()
+
         add_dependencies(translations_qm translation_${LANG}_qm)
 
         install(FILES "${CMAKE_BINARY_DIR}/${BUILDDIR}/${TRANSLATIONSDIR}/${LANG}.qm"

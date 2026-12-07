@@ -32,6 +32,8 @@ class AkVideoFormatSpec;
 
 using AkVideoCapsList = QList<AkVideoCaps>;
 
+AKCOMMONS_EXPORT bool operator <(const AkVideoCaps &caps1, const AkVideoCaps &caps2);
+
 class AKCOMMONS_EXPORT AkVideoCaps: public QObject
 {
     Q_OBJECT
@@ -635,7 +637,7 @@ class AKCOMMONS_EXPORT AkVideoCaps: public QObject
 
         Q_INVOKABLE AkVideoCaps nearest(const AkVideoCapsList &caps) const;
         Q_INVOKABLE bool isSameFormat(const AkVideoCaps &other) const;
-        Q_INVOKABLE size_t dataSize() const;
+        Q_INVOKABLE size_t dataSize(int align=0) const;
 
         Q_INVOKABLE static int bitsPerPixel(AkVideoCaps::PixelFormat pixelFormat);
         Q_INVOKABLE static QString pixelFormatToString(AkVideoCaps::PixelFormat pixelFormat);
@@ -671,7 +673,6 @@ AKCOMMONS_EXPORT QDebug operator <<(QDebug debug, const AkVideoCaps &caps);
 AKCOMMONS_EXPORT QDebug operator <<(QDebug debug, AkVideoCaps::PixelFormat format);
 AKCOMMONS_EXPORT QDataStream &operator >>(QDataStream &istream, AkVideoCaps &caps);
 AKCOMMONS_EXPORT QDataStream &operator <<(QDataStream &ostream, const AkVideoCaps &caps);
-AKCOMMONS_EXPORT bool operator <(const AkVideoCaps &caps1, const AkVideoCaps &caps2);
 
 Q_DECLARE_METATYPE(AkVideoCaps)
 Q_DECLARE_METATYPE(AkVideoCapsList)

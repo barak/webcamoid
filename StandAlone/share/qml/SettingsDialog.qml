@@ -47,13 +47,15 @@ Dialog {
         id: options
         anchors.fill: parent
 
+        CompositionConfig { }
         ImageCapture { }
+        EncodingConfig { }
         VideoRecording { }
         Streaming { optionVisible: streaming.isStreamingSupported }
         ColorSchemes { }
         GeneralConfig { }
         PluginConfig { }
-        UpdatesConfig { }
+        UpdatesConfig { optionVisible: updates.isEnabled }
         DebugLog { }
     }
 }

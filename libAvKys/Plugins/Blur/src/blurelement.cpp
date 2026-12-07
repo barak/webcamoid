@@ -17,27 +17,38 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
+#include <QtMath>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 #include <QQmlContext>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
 
 #include "blurelement.h"
-#include "pixel.h"
+
+#define MAX_RADIUS 16
 
 class BlurElementPrivate
 {
     public:
-        int m_radius {5};
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
+        QOpenGLShaderProgram *m_shaderH {nullptr};    // Horizontal pass
+        QOpenGLShaderProgram *m_shaderV {nullptr};    // Vertical pass
+        QOpenGLShaderProgram *m_shaderCopy {nullptr}; // radius == 0 fast path
+        QOpenGLVertexArrayObject m_vao;
 
-        void integralImage(const AkVideoPacket &src, PixelU32 *integral);
+        // Intermediate FBO that holds the result of the horizontal pass
+        // before the vertical pass consumes it.
+        QOpenGLFramebufferObject *m_intermediateFbo {nullptr};
+
+        int m_radius {8};
+
+        void setupAttributes(QOpenGLShaderProgram *shader,
+                             QOpenGLBuffer *vbo,
+                             QOpenGLBuffer *ibo) const;
 };
 
-BlurElement::BlurElement():
-    AkElement()
+BlurElement::BlurElement(): AkVideoEffect()
 {
     this->d = new BlurElementPrivate;
 }
@@ -50,6 +61,217 @@ BlurElement::~BlurElement()
 int BlurElement::radius() const
 {
     return this->d->m_radius;
+}
+
+bool BlurElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shaderH = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shaderH->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                     ":/Blur/share/shaders/blur.vert"))
+        return false;
+
+    if (!this->d->m_shaderH->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                     ":/Blur/share/shaders/blurh.frag"))
+        return false;
+
+    // Pin attribute locations so they match the vertical-pass program below;
+    // a single VAO is reused for both draw calls, and the driver is not
+    // required to assign the same locations to two separately linked
+    // programs unless we fix them explicitly.
+    this->d->m_shaderH->bindAttributeLocation("aPos", 0);
+    this->d->m_shaderH->bindAttributeLocation("aTexCoord", 1);
+
+    if (!this->d->m_shaderH->link())
+        return false;
+
+    this->d->m_shaderV = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shaderV->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                     ":/Blur/share/shaders/blur.vert"))
+        return false;
+
+    if (!this->d->m_shaderV->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                     ":/Blur/share/shaders/blurv.frag"))
+        return false;
+
+    this->d->m_shaderV->bindAttributeLocation("aPos", 0);
+    this->d->m_shaderV->bindAttributeLocation("aTexCoord", 1);
+
+    if (!this->d->m_shaderV->link())
+        return false;
+
+    this->d->m_shaderCopy = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shaderCopy->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                        ":/Blur/share/shaders/blur.vert"))
+        return false;
+
+    if (!this->d->m_shaderCopy->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                        ":/Blur/share/shaders/blurcopy.frag"))
+        return false;
+
+    this->d->m_shaderCopy->bindAttributeLocation("aPos", 0);
+    this->d->m_shaderCopy->bindAttributeLocation("aTexCoord", 1);
+
+    if (!this->d->m_shaderCopy->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    // Both shaders now expose aPos/aTexCoord at the same fixed locations
+    // (0/1), so the attribute setup below is valid for both draw calls that
+    // reuse this VAO.
+    this->d->setupAttributes(this->d->m_shaderH, vbo, ibo);
+
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void BlurElement::process(QOpenGLFramebufferObject *inputFbo,
+                          QOpenGLFramebufferObject *&outputFbo,
+                          qint64 streamId,
+                          qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shaderH
+        || !this->d->m_shaderV
+        || !this->d->m_shaderCopy
+        || !this->m_gl
+        || !inputFbo)
+        return;
+
+    const int width  = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    // Reallocate the output FBO when the resolution changes.
+    if (!outputFbo
+        || outputFbo->width()  != width
+        || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    int radius = qBound(0, this->d->m_radius, MAX_RADIUS);
+
+    this->d->m_vao.bind();
+
+    // Fast path: radius == 0 means the blur is a no-op. Don't repurpose the
+    // loop-based blurh/blurv shaders as a passthrough - even with uRadius=0
+    // that still costs two FBO round-trips plus two 21-iteration loops of
+    // skipped taps. Just copy inputFbo straight into outputFbo with a
+    // single trivial draw instead, and skip the intermediate FBO entirely.
+    if (radius == 0) {
+        outputFbo->bind();
+        this->m_gl->glViewport(0, 0, width, height);
+        this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+        this->d->m_shaderCopy->bind();
+
+        this->m_gl->glActiveTexture(GL_TEXTURE0);
+        this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+        this->d->m_shaderCopy->setUniformValue("uTex", 0);
+
+        this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+        this->d->m_shaderCopy->release();
+        outputFbo->release();
+
+        this->d->m_vao.release();
+
+        return;
+    }
+
+    // Reallocate the intermediate FBO (horizontal pass target) when the
+    // resolution changes.
+    if (!this->d->m_intermediateFbo
+        || this->d->m_intermediateFbo->width()  != width
+        || this->d->m_intermediateFbo->height() != height) {
+        if (this->d->m_intermediateFbo)
+            delete this->d->m_intermediateFbo;
+
+        this->d->m_intermediateFbo =
+                new QOpenGLFramebufferObject(width, height);
+    }
+
+    // Horizontal blur
+
+    this->d->m_intermediateFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_shaderH->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shaderH->setUniformValue("uTex", 0);
+    this->d->m_shaderH->setUniformValue("uTexelWidth", float(1.0 / width));
+    this->d->m_shaderH->setUniformValue("uRadius", radius);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shaderH->release();
+    this->d->m_intermediateFbo->release();
+
+    // Vertical blur
+
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_shaderV->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, this->d->m_intermediateFbo->texture());
+    this->d->m_shaderV->setUniformValue("uTex", 0);
+    this->d->m_shaderV->setUniformValue("uTexelHeight", float(1.0 / height));
+    this->d->m_shaderV->setUniformValue("uRadius", radius);
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shaderV->release();
+    outputFbo->release();
+
+    this->d->m_vao.release();
+}
+
+void BlurElement::uninit()
+{
+    if (this->d->m_intermediateFbo) {
+        delete this->d->m_intermediateFbo;
+        this->d->m_intermediateFbo = nullptr;
+    }
+
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shaderH) {
+        this->d->m_shaderH->removeAllShaders();
+        delete this->d->m_shaderH;
+        this->d->m_shaderH = nullptr;
+    }
+
+    if (this->d->m_shaderV) {
+        this->d->m_shaderV->removeAllShaders();
+        delete this->d->m_shaderV;
+        this->d->m_shaderV = nullptr;
+    }
+
+    if (this->d->m_shaderCopy) {
+        this->d->m_shaderCopy->removeAllShaders();
+        delete this->d->m_shaderCopy;
+        this->d->m_shaderCopy = nullptr;
+    }
 }
 
 QString BlurElement::controlInterfaceProvide(const QString &controlId) const
@@ -68,52 +290,9 @@ void BlurElement::controlInterfaceConfigure(QQmlContext *context,
     context->setContextProperty("controlId", this->objectName());
 }
 
-AkPacket BlurElement::iVideoStream(const AkVideoPacket &packet)
-{
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src)
-        return {};
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-
-    int oWidth = src.caps().width() + 1;
-    int oHeight = src.caps().height() + 1;
-    auto integral = new PixelU32[oWidth * oHeight];
-    this->d->integralImage(src, integral);
-
-    int radius = this->d->m_radius;
-
-    for (int y = 0; y < src.caps().height(); ++y) {
-        auto oLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-        int yp = qMax(y - radius, 0);
-        int kh = qMin(y + radius, src.caps().height() - 1) - yp + 1;
-
-        for (int x = 0; x < src.caps().width(); ++x) {
-            int xp = qMax(x - radius, 0);
-            int kw = qMin(x + radius, src.caps().width() - 1) - xp + 1;
-
-            PixelU32 sum = integralSum(integral, oWidth, xp, yp, kw, kh);
-            PixelU32 mean = sum / quint32(kw * kh);
-
-            oLine[x] = qRgba(int(mean.r), int(mean.g), int(mean.b), int(mean.a));
-        }
-    }
-
-    delete [] integral;
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
-}
-
 void BlurElement::setRadius(int radius)
 {
-    if (this->d->m_radius == radius)
+    if (radius == this->d->m_radius)
         return;
 
     this->d->m_radius = radius;
@@ -122,35 +301,39 @@ void BlurElement::setRadius(int radius)
 
 void BlurElement::resetRadius()
 {
-    this->setRadius(5);
+    this->setRadius(8);
 }
 
-void BlurElementPrivate::integralImage(const AkVideoPacket &src,
-                                       PixelU32 *integral)
+void BlurElement::reset()
 {
-    int oWidth = src.caps().width() + 1;
-    int oHeight = src.caps().height() + 1;
+    this->resetRadius();
+}
 
-    auto integralLine = integral + oWidth;
-    auto prevIntegralLine = integral;
+void BlurElementPrivate::setupAttributes(QOpenGLShaderProgram *shader,
+                                         QOpenGLBuffer *vbo,
+                                         QOpenGLBuffer *ibo) const
+{
+    Q_UNUSED(ibo)
 
-    for (int y = 1; y < oHeight; ++y) {
-        auto line = reinterpret_cast<const QRgb *>(src.constLine(0, y - 1));
+    shader->bind();
 
-        // Reset current line summation.
-        PixelU32 sum;
+    int posAttr = shader->attributeLocation("aPos");
+    shader->enableAttributeArray(posAttr);
+    shader->setAttributeBuffer(posAttr,
+                               GL_FLOAT,
+                               0,
+                               3,
+                               5 * sizeof(float));
 
-        for (int x = 1; x < oWidth; ++x) {
-            // Accumulate pixels in current line.
-            sum += line[x - 1];
+    int texAttr = shader->attributeLocation("aTexCoord");
+    shader->enableAttributeArray(texAttr);
+    shader->setAttributeBuffer(texAttr,
+                               GL_FLOAT,
+                               3 * sizeof(float),
+                               2,
+                               5 * sizeof(float));
 
-            // Accumulate current line and previous line.
-            integralLine[x] = sum + prevIntegralLine[x];
-        }
-
-        integralLine += oWidth;
-        prevIntegralLine += oWidth;
-    }
+    shader->release();
 }
 
 #include "moc_blurelement.cpp"

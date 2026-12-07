@@ -20,12 +20,11 @@
 #ifndef TEMPERATUREELEMENT_H
 #define TEMPERATUREELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class TemperatureElementPrivate;
 
-class TemperatureElement:
-        public AkElement
+class TemperatureElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(qreal temperature
@@ -39,6 +38,13 @@ class TemperatureElement:
         ~TemperatureElement();
 
         Q_INVOKABLE qreal temperature() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         TemperatureElementPrivate *d;
@@ -47,7 +53,6 @@ class TemperatureElement:
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void temperatureChanged(qreal temperature);
@@ -55,6 +60,7 @@ class TemperatureElement:
     public slots:
         void setTemperature(qreal temperature);
         void resetTemperature();
+        void reset() override;
 };
 
 #endif // TEMPERATUREELEMENT_H

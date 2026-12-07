@@ -25,15 +25,16 @@ import AkControls as AK
 
 Dialog {
     id: videoCodecOptions
-    title: qsTr("Video Codec Options")
+    title: qsTr("Video Encoder Options")
     standardButtons: Dialog.Ok | Dialog.Cancel | Dialog.Reset
     width: AkUnit.create(420 * AkTheme.controlScale, "dp").pixels
     height: AkUnit.create(320 * AkTheme.controlScale, "dp").pixels
     modal: true
 
-    property string currentCodec: ""
+    // The encoder implementation being configured (pluginID:codec).
+    property string currentEncoder: ""
     property variant controlValues: ({})
-    property int startChildren: 6
+    property int startChildren: 1
     property real maxSpinLabelWidth: 0
 
     readonly property bool rtl: Qt.application.layoutDirection === Qt.RightToLeft
@@ -46,7 +47,7 @@ Dialog {
         for (let i = mainLayout.children.length - 1; i >= startChildren; i--)
             mainLayout.children[i].destroy()
 
-        let codecOptions = recording.codecOptions(AkCaps.CapsVideo);
+        let codecOptions = encoding.encoderOptions(videoCodecOptions.currentEncoder);
 
         // Calculate the maximum width for the SpinBox labels
 
@@ -78,12 +79,13 @@ Dialog {
         for (let i in codecOptions) {
             let option = AkPropertyOption.create(codecOptions[i])
             let value =
-                recording.codecOptionValue(AkCaps.CapsVideo, option.name)
+                encoding.encoderOptionValue(videoCodecOptions.currentEncoder, option.name)
 
             switch (option.type) {
             case AkPropertyOption.OptionType_String:
                 if (option.menu.length < 1) {
                     let cString = controlString.createObject(mainLayout)
+                    cString.visible = advancedSwitch.checked
                     cString.key = option.name
                     cString.description = option.description
                     cString.value = value
@@ -91,6 +93,7 @@ Dialog {
                     cString.onControlChanged.connect(updateValues)
                 } else {
                     let cMenu = controlMenu.createObject(mainLayout)
+                    cMenu.visible = advancedSwitch.checked
                     cMenu.key = option.name
                     cMenu.defaultValue = option.defaultValue
                     cMenu.label = option.description
@@ -109,6 +112,7 @@ Dialog {
 
                     if ((maximumValue - minimumValue) <= maxSteps * stepSize) {
                         let cRangeDiscrete = controlRangeDiscrete.createObject(mainLayout)
+                        cRangeDiscrete.visible = advancedSwitch.checked
                         cRangeDiscrete.key = option.name
                         cRangeDiscrete.description = option.description
                         cRangeDiscrete.defaultValue = option.defaultValue
@@ -119,6 +123,7 @@ Dialog {
                         cRangeDiscrete.onControlChanged.connect(updateValues)
                     } else {
                         let cRange = controlRange.createObject(mainLayout)
+                        cRange.visible = advancedSwitch.checked
                         cRange.key = option.name
                         cRange.description = option.description
                         cRange.value = value
@@ -127,6 +132,7 @@ Dialog {
                     }
                 } else {
                     let cMenu = controlMenu.createObject(mainLayout)
+                    cMenu.visible = advancedSwitch.checked
                     cMenu.key = option.name
                     cMenu.defaultValue = option.defaultValue
                     cMenu.label = option.description
@@ -138,6 +144,7 @@ Dialog {
 
             case AkPropertyOption.OptionType_Boolean:
                 let cBoolean = controlBoolean.createObject(mainLayout)
+                cBoolean.visible = advancedSwitch.checked
                 cBoolean.key = option.name
                 cBoolean.defaultValue = option.defaultValue
                 cBoolean.text = option.description
@@ -148,6 +155,7 @@ Dialog {
 
             case AkPropertyOption.OptionType_Flags:
                 let cFlags = controlFlags.createObject(mainLayout)
+                cFlags.visible = advancedSwitch.checked
                 cFlags.key = option.name
                 cFlags.defaultValue = option.defaultValue
                 cFlags.title = option.description
@@ -158,6 +166,7 @@ Dialog {
 
             case AkPropertyOption.OptionType_Frac:
                 let cFrac = controlFrac.createObject(mainLayout)
+                cFrac.visible = advancedSwitch.checked
                 cFrac.key = option.name
                 cFrac.description = option.description
                 cFrac.value = value
@@ -168,6 +177,7 @@ Dialog {
 
             case AkPropertyOption.OptionType_ImageSize:
                 let cImageSize = controlImageSize.createObject(mainLayout)
+                cImageSize.visible = advancedSwitch.checked
                 cImageSize.key = option.name
                 cFrac.description = option.description
                 cImageSize.value = value
@@ -184,37 +194,9 @@ Dialog {
 
     onVisibleChanged: {
         if (visible) {
-            bitrate.text = recording.bitrate(AkCaps.CapsVideo)
-            videoGOP.text = recording.videoGOP
-            audioCodecOptions.currentCodec = recording.codec(AkCaps.CapsVideo)
-            cbxVideoCodec.model.clear()
-            let codecs =
-                recording.supportedCodecs(recording.videoFormat,
-                                          AkCaps.CapsVideo);
-
-            for (let i in codecs) {
-                let cdc = codecs[i]
-
-                cbxVideoCodec.model.append({
-                    codec: cdc,
-                    description: recording.codecDescription(cdc)
-                })
-            }
-
-            let index = codecs.indexOf(audioCodecOptions.currentCodec)
-
-            if (index < 0) {
-                index =
-                    codecs.indexOf(recording.defaultCodec(recording.videoFormat,
-                                                          AkCaps.CapsVideo))
-
-                if (index < 0 && codecs.length > 0)
-                    index = 0
-            }
-
-            cbxVideoCodec.currentIndex = index
+            controlValues = ({})
             videoCodecOptions.updateOptions()
-            cbxVideoCodec.forceActiveFocus()
+            advancedSwitch.forceActiveFocus()
         }
     }
 
@@ -229,89 +211,30 @@ Dialog {
             width: scrollView.width
             layoutDirection: videoCodecOptions.rtl? Qt.RightToLeft: Qt.LeftToRight
 
-            AK.LabeledComboBox {
-                id: cbxVideoCodec
-                label: qsTr("Video codec")
-                Accessible.description: label
-                textRole: "description"
+            Switch {
+                id: advancedSwitch
+                text: qsTr("Show advanced options")
+                visible: false
+                checked: true
                 Layout.fillWidth: true
-                model: ListModel {
-                }
-
-                onCurrentIndexChanged: {
-                    if (currentIndex >= 0) {
-                        recording.setCodec(AkCaps.CapsVideo,
-                                           model.get(currentIndex).codec)
-                        videoCodecOptions.updateOptions()
-                    }
-                }
-            }
-            Label {
-                id: txtBitrate
-                text: qsTr("Bitrate")
-                font.bold: true
-                Layout.topMargin: AkUnit.create(8 * AkTheme.controlScale, "dp").pixels
-                Layout.fillWidth: true
-            }
-            TextField {
-                id: bitrate
-                placeholderText: qsTr("Bitrate (bits/secs)")
-                Accessible.name: txtBitrate.text
-                selectByMouse: true
-                validator: RegularExpressionValidator {
-                    regularExpression: /\d+/
-                }
-                Layout.fillWidth: true
-            }
-            Label {
-                id: txtGOP
-                text: qsTr("Keyframes stride (ms)")
-                font.bold: true
-                Layout.topMargin: AkUnit.create(8 * AkTheme.controlScale, "dp").pixels
-                Layout.fillWidth: true
-            }
-            TextField {
-                id: videoGOP
-                placeholderText: qsTr("1000")
-                Accessible.name: txtGOP.text
-                selectByMouse: true
-                validator: RegularExpressionValidator {
-                    regularExpression: /\d+/
-                }
-                Layout.fillWidth: true
-            }
-            Label {
-                text: qsTr("Advanced options")
-                font: AkTheme.fontSettings.h6
                 Layout.topMargin: AkUnit.create(12 * AkTheme.controlScale, "dp").pixels
                 Layout.bottomMargin: AkUnit.create(12 * AkTheme.controlScale, "dp").pixels
-                Layout.fillWidth: true
+
+                onCheckedChanged: {
+                    for (let i = startChildren; i < mainLayout.children.length; i++)
+                        mainLayout.children[i].visible = checked
+                }
             }
         }
     }
 
     onAccepted: {
-        recording.setBitrate(AkCaps.CapsVideo,
-                             Number.fromLocaleString(locale, bitrate.text))
-        recording.videoGOP = Number.fromLocaleString(locale, videoGOP.text)
-
         for (let key in controlValues)
-            recording.setCodecOptionValue(AkCaps.CapsVideo,
-                                          key,
-                                          controlValues[key]);
-    }
-    onRejected: {
-        recording.setCodec(AkCaps.CapsVideo, videoCodecOptions.currentCodec)
+            encoding.setEncoderOptionValue(videoCodecOptions.currentEncoder,
+                                           key,
+                                           controlValues[key]);
     }
     onReset: {
-        let codecs =
-            recording.supportedCodecs(recording.videoFormat, AkCaps.CapsVideo)
-        cbxVideoCodec.currentIndex =
-            codecs.indexOf(recording.defaultCodec(recording.videoFormat,
-                                                  AkCaps.CapsVideo))
-        bitrate.text = recording.defaultBitrate(AkCaps.CapsAudio)
-        videoGOP.text = recording.defaultVideoGOP
-
         for (let i in mainLayout.children)
             if (mainLayout.children[i].reset)
                 mainLayout.children[i].reset()
@@ -338,7 +261,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                csTextField.text = recording.codecOptionValue(AkCaps.CapsAudio, key)
+                csTextField.text = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
             }
 
             function reset() {
@@ -376,7 +299,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                cfTextField.text = recording.codecOptionValue(AkCaps.CapsAudio, key)
+                cfTextField.text = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
             }
 
             function reset() {
@@ -407,7 +330,7 @@ Dialog {
         id: controlRangeDiscrete
 
         RowLayout {
-            layoutDirection: videoFormatOptions.rtl? Qt.RightToLeft: Qt.LeftToRight
+            layoutDirection: videoCodecOptions.rtl? Qt.RightToLeft: Qt.LeftToRight
 
             property string key: ""
             property string description: ""
@@ -420,11 +343,11 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                value = multiplier * recording.codecOptionValue(AkCaps.CapsAudio, key)
+                value = spbRange.multiplier * encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
             }
 
             function reset() {
-                spbRange.value = multiplier * defaultValue
+                spbRange.value = spbRange.multiplier * defaultValue
             }
 
             Label {
@@ -473,7 +396,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                crTextField.text = recording.codecOptionValue(AkCaps.CapsAudio, key)
+                crTextField.text = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
             }
 
             function reset() {
@@ -514,7 +437,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                checked = recording.codecOptionValue(AkCaps.CapsVideo, key)
+                checked = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
             }
 
             function reset() {
@@ -541,7 +464,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                let value = recording.codecOptionValue(AkCaps.CapsVideo, key)
+                let value = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
 
                 for (let i = 0; i < model.count; i++)
                     if (model.get(i).value == value) {
@@ -583,8 +506,7 @@ Dialog {
 
             function currentMenuIndex(option)
             {
-                let value = recording.codecOptionValue(AkCaps.CapsVideo,
-                                                       option.name)
+                let value = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, option.name)
                 let menu = option.menu
 
                 for (let i in menu) {
@@ -632,7 +554,7 @@ Dialog {
             }
 
             function restore() {
-                let value = recording.codecOptionValue(AkCaps.CapsVideo, key)
+                let value = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
 
                 for (let i in flagsLayout.children) {
                     flagsLayout.children[i].checked =
@@ -653,8 +575,7 @@ Dialog {
                 for (let i = flagsLayout.children.length - 1; i >= 0; i--)
                     flagsLayout.children[i].destroy()
 
-                let value = recording.codecOptionValue(AkCaps.CapsVideo,
-                                                       option.name)
+                let value = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, option.name)
                 let menu = option.menu
 
                 // Create new ones.
@@ -694,7 +615,7 @@ Dialog {
             signal controlChanged(string key, variant value)
 
             function restore() {
-                let value = recording.codecOptionValue(AkCaps.CapsVideo, key)
+                let value = encoding.encoderOptionValue(videoCodecOptions.currentEncoder, key)
 
                 cisTextField.text = value.width + "x" + value.height
             }

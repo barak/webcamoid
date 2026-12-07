@@ -58,7 +58,12 @@ ScrollView {
     Connections {
         target: virtualCameras
 
-        function onOutputsChanged()
+        function onOutputChanged()
+        {
+            devicesList.update()
+        }
+
+        function onOutputDescriptionChanged()
         {
             devicesList.update()
         }
@@ -72,7 +77,7 @@ ScrollView {
         }
     }
 
-    // Update list when local streaming location changes
+    // Update list when location changes
     Connections {
         target: localStreaming
 
@@ -101,8 +106,10 @@ ScrollView {
                 MenuItem {
                     text: qsTr("Add virtual camera")
                     icon.source: "image://icons/webcam"
-                    height: virtualCameras.isVCamSupported? undefined: 0
+                    height: virtualCameras.isVCamSupported
+                            && virtualCameras.output.length < 1? undefined: 0
                     visible: virtualCameras.isVCamSupported
+                             && virtualCameras.output.length < 1
 
                     onClicked: {
                         if ((virtualCameras.vcamInstallStatus == virtualCameras.VCamNotInstalled)
@@ -128,10 +135,12 @@ ScrollView {
                     onClicked: addStreamingPlatformDialog.open()
                 }
                 MenuItem {
-                    text: qsTr("Add local streaming")
-                    icon.source: "image://icons/broadcast"
-                    height: localStreaming.isLocalStreamingSupported? undefined: 0
+                    text: qsTr("Add network camera")
+                    icon.source: "image://icons/netcam"
+                    height: localStreaming.isLocalStreamingSupported
+                            && localStreaming.location.length < 1? undefined: 0
                     visible: localStreaming.isLocalStreamingSupported
+                             && localStreaming.location.length < 1
 
                     onClicked: {
                         localStreaming.location = localStreaming.defaultURL
@@ -151,22 +160,14 @@ ScrollView {
 
             function update() {
                 devicesList.minHeight = 0
-                let devices = virtualCameras.outputs
+                let devices = virtualCameras.output.length < 1?
+                                []:
+                                [virtualCameras.output]
 
                 for (let i = count - 1; i >= 0; i--)
                     removeItem(itemAt(i))
 
-                let output = virtualCameras.outputs.length < 1?
-                                "":
-                                virtualCameras.outputs[0]
-                let index = devices.indexOf(output)
-
-                if (index < 0) {
-                    if (devices.length == 1)
-                        index = 0
-                    else if (devices.length >= 2)
-                        index = 1
-                }
+                let index = devices.length < 1? -1: 0
 
                 updating = true
 
@@ -178,22 +179,22 @@ ScrollView {
                         continue
 
                     let obj = component.createObject(devicesList)
-                    obj.text = virtualCameras.description(devices[i])
+                    obj.text = virtualCameras.outputDescription
                     obj.device = devices[i]
                     devicesList.minHeight += obj.height
 
                     obj.onClicked.connect((index => function () {
-                        view.openVirtualCameraOptions(virtualCameras.outputs[index])
+                        view.openVirtualCameraOptions(virtualCameras.output)
                     })(i))
                 }
 
-                // Add local streaming if location is set
+                // // Add the server if location is set
                 if (localStreaming.location.length > 0) {
                     let component = Qt.createComponent("LocalStreamingItem.qml")
 
                     if (component.status === Component.Ready) {
                         let obj = component.createObject(devicesList)
-                        obj.text = qsTr("Local Streaming")
+                        obj.text = qsTr("Network camera")
                         obj.location = localStreaming.location
                         devicesList.minHeight += obj.height
 

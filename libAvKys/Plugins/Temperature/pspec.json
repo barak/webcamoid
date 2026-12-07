@@ -4,8 +4,8 @@
         {
             "name": "Temperature",
             "description": "Temperature",
-            "id": "VideoFilter/Temperature",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Temperature",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

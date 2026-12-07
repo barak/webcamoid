@@ -18,7 +18,7 @@ fi
 
 brew update || true
 brew upgrade || true
-brew install makeself
+brew install makeself xz
 
 # Distribute a static version of DeployTools with Webcamoid source code
 
@@ -82,7 +82,7 @@ export PATH="\${QT_PATH}/bin:\${PATH}"
 export LDFLAGS="\${LDFLAGS} -L\${QT_PATH}/lib"
 export CPPFLAGS="\${CPPFLAGS} -I\${QT_PATH}/include"
 export PKG_CONFIG_PATH="\${QT_PATH}/lib/pkgconfig:\${PKG_CONFIG_PATH}"
-export MACOSX_DEPLOYMENT_TARGET="10.\$(sw_vers -productVersion | cut -d. -f1)"
+export MACOSX_DEPLOYMENT_TARGET="\$(sw_vers -productVersion | cut -d. -f1).0"
 
 INSTALL_PATH=/Applications/Webcamoid
 BUILD_PATH=/tmp/build-Webcamoid-Release
@@ -92,6 +92,7 @@ cmake \
     -B "\${BUILD_PATH}" \
     -G "Ninja" \
     -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="\${MACOSX_DEPLOYMENT_TARGET}" \
     -DCMAKE_INSTALL_PREFIX="\${INSTALL_PATH}" \
     -DGIT_COMMIT_HASH="${GIT_COMMIT_HASH}" \
     -DCMAKE_C_COMPILER_LAUNCHER=ccache \
@@ -100,9 +101,28 @@ cmake \
     -DDAILY_BUILD=${DAILY_BUILD} \
     -DNOALSA=ON \
     -DNOLIBUSB=ON \
-    -DNOLIBUVC=ON \
     -DNOPULSEAUDIO=ON
 cmake --build "\${BUILD_PATH}" --parallel \$(sysctl -n hw.ncpu)
+
+# The installed Webcamoid can be running, for example when the installer was
+# started from its updater so it can be used while it is compiled. Replacing
+# the files of a running application can crash it, so wait until it is closed.
+APP_BIN="\${INSTALL_PATH}/Webcamoid.app/Contents/MacOS/Webcamoid"
+
+if [ -t 0 ] && pgrep -f "\${APP_BIN}" >/dev/null 2>&1; then
+    echo
+    echo "Webcamoid was compiled. Close Webcamoid to finish the installation,"
+    echo "it will continue as soon as it is closed. Press Ctrl+C to cancel."
+    osascript -e 'display notification "Close Webcamoid to finish the installation." with title "Webcamoid installer"' >/dev/null 2>&1 || true
+
+    while pgrep -f "\${APP_BIN}" >/dev/null 2>&1; do
+        sleep 2
+    done
+
+    echo
+    echo "Webcamoid was closed, installing"
+fi
+
 cmake --install "\${BUILD_PATH}"
 
 echo

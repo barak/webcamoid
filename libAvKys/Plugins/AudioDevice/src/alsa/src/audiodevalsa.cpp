@@ -18,6 +18,7 @@
  */
 
 #include <cstdarg>
+#include <QElapsedTimer>
 #include <QMap>
 #include <QMutex>
 #include <QRegularExpression>
@@ -70,8 +71,10 @@ class AudioDevAlsaPrivate
         snd_pcm_t *m_pcmHnd {nullptr};
         QMutex m_mutex;
         int m_samples {0};
+        int m_timeouts {0};
 
         explicit AudioDevAlsaPrivate(AudioDevAlsa *self);
+        void handleTimeout(const char *operation, int pendingBytes);
         QString deviceName(snd_ctl_t *ctlHnd,
                            unsigned int device,
                            snd_pcm_stream_t streamType) const;
@@ -158,57 +161,63 @@ QList<int> AudioDevAlsa::supportedSampleRates(const QString &device)
 
 bool AudioDevAlsa::init(const QString &device, const AkAudioCaps &caps)
 {
-    this->d->m_mutex.lock();
+    {
+        QMutexLocker locker(&this->d->m_mutex);
 
-    if (this->d->m_deviceCaps != caps) {
-        this->d->m_deviceCaps = caps;
-        this->d->m_mutex.unlock();
-        emit this->negotiatedCapsChanged(this->d->m_deviceCaps);
-        this->d->m_mutex.lock();
+        if (this->d->m_deviceCaps != caps) {
+            this->d->m_deviceCaps = caps;
+            locker.unlock();
+            emit this->negotiatedCapsChanged(this->d->m_deviceCaps);
+            locker.relock();
+        }
+
+        if (this->d->m_pcmHnd) {
+            snd_pcm_close(this->d->m_pcmHnd);
+            this->d->m_pcmHnd = nullptr;
+        }
+
+        this->d->m_timeouts = 0;
+        int error =
+                snd_pcm_open(&this->d->m_pcmHnd,
+                             QString(device)
+                                 .remove(QRegularExpression(":Input$|:Output$"))
+                                 .toStdString().c_str(),
+                             device.endsWith(":Input")?
+                                 SND_PCM_STREAM_CAPTURE: SND_PCM_STREAM_PLAYBACK,
+                             SND_PCM_NONBLOCK);
+
+        if (error < 0) {
+            // On failure there is no valid handle to close.
+            this->d->m_pcmHnd = nullptr;
+            locker.unlock();
+
+            this->d->m_error = snd_strerror(error);
+            emit this->errorChanged(this->d->m_error);
+
+            return false;
+        }
+
+        error = snd_pcm_set_params(this->d->m_pcmHnd,
+                                   sampleFormats().value(caps.format(),
+                                                         SND_PCM_FORMAT_UNKNOWN),
+                                   SND_PCM_ACCESS_RW_INTERLEAVED,
+                                   uint(caps.channels()),
+                                   uint(caps.rate()),
+                                   1,
+                                   uint(1000 * this->latency()));
+
+        if (error < 0) {
+            snd_pcm_close(this->d->m_pcmHnd);
+            this->d->m_pcmHnd = nullptr;
+            locker.unlock();
+
+            this->d->m_error = snd_strerror(error);
+            emit this->errorChanged(this->d->m_error);
+
+            return false;
+        }
     }
 
-    this->d->m_pcmHnd = nullptr;
-    int error =
-            snd_pcm_open(&this->d->m_pcmHnd,
-                         QString(device)
-                             .remove(QRegularExpression(":Input$|:Output$"))
-                             .toStdString().c_str(),
-                         device.endsWith(":Input")?
-                             SND_PCM_STREAM_CAPTURE: SND_PCM_STREAM_PLAYBACK,
-                         SND_PCM_NONBLOCK);
-
-    if (error < 0) {
-        snd_pcm_close(this->d->m_pcmHnd);
-        this->d->m_pcmHnd = nullptr;
-        this->d->m_mutex.unlock();
-
-        this->d->m_error = snd_strerror(error);
-        emit this->errorChanged(this->d->m_error);
-
-        return false;
-    }
-
-    error = snd_pcm_set_params(this->d->m_pcmHnd,
-                               sampleFormats().value(caps.format(),
-                                                     SND_PCM_FORMAT_UNKNOWN),
-                               SND_PCM_ACCESS_RW_INTERLEAVED,
-                               uint(caps.channels()),
-                               uint(caps.rate()),
-                               1,
-                               uint(1000 * this->latency()));
-
-    if (error < 0) {
-        snd_pcm_close(this->d->m_pcmHnd);
-        this->d->m_pcmHnd = nullptr;
-        this->d->m_mutex.unlock();
-
-        this->d->m_error = snd_strerror(error);
-        emit this->errorChanged(this->d->m_error);
-
-        return false;
-    }
-
-    this->d->m_mutex.unlock();
     this->d->m_samples = qMax(this->latency() * caps.rate() / 1000, 1);
 
     return true;
@@ -231,7 +240,18 @@ QByteArray AudioDevAlsa::read()
     QByteArray buffer(int(bufferSize), 0);
     auto data = buffer.data();
 
+    int timeout = 8 * qMax(this->latency(), 1);
+
+    QElapsedTimer elapsed;
+    elapsed.start();
+
     while (samples > 0) {
+        if (elapsed.elapsed() >= timeout) {
+            this->d->handleTimeout("read", 0);
+
+            return {};
+        }
+
         auto rsamples = snd_pcm_readi(this->d->m_pcmHnd,
                                       data,
                                       snd_pcm_uframes_t(samples));
@@ -243,14 +263,26 @@ QByteArray AudioDevAlsa::read()
             samples -= rsamples;
         } else {
             if (rsamples == -EAGAIN) {
-                snd_pcm_wait(this->d->m_pcmHnd, 1000);
+                int remaining = timeout - int(elapsed.elapsed());
+
+                if (remaining <= 0) {
+                    this->d->handleTimeout("read", 0);
+
+                    return {};
+                }
+
+                snd_pcm_wait(this->d->m_pcmHnd, remaining);
 
                 continue;
             }
 
-            return {};
+            // Overrun, suspend, etc.: try to recover and keep reading.
+            if (snd_pcm_recover(this->d->m_pcmHnd, int(rsamples), 1) < 0)
+                return {};
         }
     }
+
+    this->d->m_timeouts = 0;
 
     return buffer;
 }
@@ -265,7 +297,18 @@ bool AudioDevAlsa::write(const AkAudioPacket &packet)
     auto data = packet.constData();
     int dataSize = packet.size();
 
+    int timeout = 8 * qMax(this->latency(), 1);
+
+    QElapsedTimer elapsed;
+    elapsed.start();
+
     while (dataSize > 0) {
+        if (elapsed.elapsed() >= timeout) {
+            this->d->handleTimeout("write", dataSize);
+
+            return false;
+        }
+
         auto samples = snd_pcm_bytes_to_frames(this->d->m_pcmHnd, dataSize);
         samples = snd_pcm_writei(this->d->m_pcmHnd,
                                  data,
@@ -278,7 +321,15 @@ bool AudioDevAlsa::write(const AkAudioPacket &packet)
             dataSize -= dataWritten;
         } else {
             if (samples == -EAGAIN) {
-                snd_pcm_wait(this->d->m_pcmHnd, 1000);
+                int remaining = timeout - int(elapsed.elapsed());
+
+                if (remaining <= 0) {
+                    this->d->handleTimeout("write", dataSize);
+
+                    return false;
+                }
+
+                snd_pcm_wait(this->d->m_pcmHnd, remaining);
 
                 continue;
             }
@@ -290,7 +341,49 @@ bool AudioDevAlsa::write(const AkAudioPacket &packet)
         }
     }
 
+    this->d->m_timeouts = 0;
+
     return true;
+}
+
+// Called with m_mutex held when a read/write did not complete in time. It
+// reports the PCM state and tries to get a stalled stream moving again.
+void AudioDevAlsaPrivate::handleTimeout(const char *operation, int pendingBytes)
+{
+    auto state = snd_pcm_state(this->m_pcmHnd);
+
+    if (pendingBytes > 0)
+        qWarning() << "AudioDevAlsa:" << operation
+                   << "timeout, dropping" << pendingBytes << "bytes"
+                   << "(state:" << snd_pcm_state_name(state) << ")";
+    else
+        qWarning() << "AudioDevAlsa:" << operation
+                   << "timeout (state:" << snd_pcm_state_name(state) << ")";
+
+    this->m_timeouts++;
+
+    switch (state) {
+    case SND_PCM_STATE_PREPARED:
+        // The stream never started (it is waiting for a start threshold).
+        snd_pcm_start(this->m_pcmHnd);
+
+        break;
+    case SND_PCM_STATE_RUNNING:
+        // Running but not moving: restart it after a few consecutive timeouts.
+        if (this->m_timeouts >= 3) {
+            snd_pcm_drop(this->m_pcmHnd);
+            snd_pcm_prepare(this->m_pcmHnd);
+            this->m_timeouts = 0;
+        }
+
+        break;
+    default:
+        // XRUN, SUSPENDED, DISCONNECTED...
+        snd_pcm_drop(this->m_pcmHnd);
+        snd_pcm_prepare(this->m_pcmHnd);
+
+        break;
+    }
 }
 
 bool AudioDevAlsa::uninit()
@@ -561,14 +654,21 @@ void AudioDevAlsaPrivate::updateDevices()
 
     if (snd_device_name_hint(-1, "pcm", &hints) >= 0) {
         for (auto hint = hints; *hint != nullptr; hint++) {
-            QString deviceId = snd_device_name_get_hint(*hint, "NAME");
+            auto namePtr = snd_device_name_get_hint(*hint, "NAME");
+            QString deviceId = namePtr? QString::fromUtf8(namePtr): QString();
+            free(namePtr);
 
             if (deviceId.isEmpty() || deviceId == "null")
                 continue;
 
-            QString description = snd_device_name_get_hint(*hint, "DESC");
+            auto descPtr = snd_device_name_get_hint(*hint, "DESC");
+            QString description = descPtr? QString::fromUtf8(descPtr): QString();
+            free(descPtr);
             description.replace('\n', " - ");
-            QString io = snd_device_name_get_hint(*hint, "IOID");
+
+            auto ioPtr = snd_device_name_get_hint(*hint, "IOID");
+            QString io = ioPtr? QString::fromUtf8(ioPtr): QString();
+            free(ioPtr);
             auto interfaceDevice = deviceId.split(":");
 
             if (interfaceDevice.size() > 1

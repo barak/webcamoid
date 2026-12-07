@@ -90,10 +90,9 @@ T.ComboBox {
     // v
     indicator: Item {
         id: indicator
-        anchors.leftMargin:rtl? control.leftPadding: 0
-        anchors.left: control.rtl? control.left: undefined
-        anchors.rightMargin: control.rtl? 0: control.rightPadding
-        anchors.right: control.rtl? undefined: control.right
+        x: control.rtl?
+               control.leftPadding:
+               control.width - width - control.rightPadding
         anchors.verticalCenter: control.verticalCenter
         width: AkUnit.create(24 * AkTheme.controlScale, "dp").pixels
         height: width
@@ -157,10 +156,13 @@ T.ComboBox {
     // List of elements
     popup: T.Popup {
         id: popup
-        y: control.height
-           + AkUnit.create(4 * AkTheme.controlScale, "dp").pixels
+        y: control.height + AkUnit.create(4 * AkTheme.controlScale, "dp").pixels
         width: control.width
-        height: Math.min(contentItem.implicitHeight, control.Window.height - topMargin - bottomMargin)
+        height: Math.min(
+            contentItem.implicitHeight, 
+            control.Window.height - 2 * margins
+        )
+        margins: AkUnit.create(8 * AkTheme.controlScale, "dp").pixels        
         implicitHeight: contentItem.implicitHeight + 2 * topPadding
         transformOrigin: Item.Top
         topPadding: AkUnit.create(8 * AkTheme.controlScale, "dp").pixels
@@ -207,7 +209,8 @@ T.ComboBox {
             implicitHeight: contentHeight
             model: control.delegateModel
             currentIndex: control.highlightedIndex
-            cacheBuffer: 1
+            boundsBehavior: Flickable.StopAtBounds
+            cacheBuffer: 10 
 
             T.ScrollIndicator.vertical: ScrollIndicator {
             }

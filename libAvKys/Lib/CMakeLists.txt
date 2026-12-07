@@ -34,17 +34,31 @@ set(QT_COMPONENTS
     OpenGL
     Widgets)
 
-if (ANDROID)
-    list(APPEND QT_COMPONENTS
-         CorePrivate)
-endif()
-
 find_package(QT NAMES Qt${QT_VERSION_MAJOR} COMPONENTS
              ${QT_COMPONENTS}
              REQUIRED)
 find_package(Qt${QT_VERSION_MAJOR} ${QT_MINIMUM_VERSION} COMPONENTS
              ${QT_COMPONENTS}
              REQUIRED)
+
+include(CheckCXXSourceCompiles)
+set(CMAKE_REQUIRED_LIBRARIES Qt${QT_VERSION_MAJOR}::Core)
+check_cxx_source_compiles("
+#include <QJniObject>
+int main() { return 0; }
+" QJNIOBJECT_FOUND)
+
+if (ANDROID AND QJNIOBJECT_FOUND)
+    list(APPEND QT_COMPONENTS
+         CorePrivate)
+    find_package(Qt${QT_VERSION_MAJOR} ${QT_MINIMUM_VERSION} COMPONENTS
+                 CorePrivate
+                 REQUIRED)
+endif()
+
+if (QJNIOBJECT_FOUND)
+    add_definitions(-DUSE_JNI)
+endif()
 
 qt_add_library(avkys
                src/ak.cpp
@@ -60,6 +74,8 @@ qt_add_library(avkys
                src/akaudiopacket.h
                src/akcaps.cpp
                src/akcaps.h
+               src/akclock.cpp
+               src/akclock.h
                src/akcolorcomponent.cpp
                src/akcolorcomponent.h
                src/akcolorconvert.cpp
@@ -83,6 +99,8 @@ qt_add_library(avkys
                src/akcpufeatures.h
                src/akfrac.cpp
                src/akfrac.h
+               src/akglcompositor.cpp
+               src/akglcompositor.h
                src/akglpipeline.cpp
                src/akglpipeline.h
                src/akmenuoption.cpp
@@ -114,8 +132,6 @@ qt_add_library(avkys
                src/akvideoconverter.h
                src/akvideoformatspec.cpp
                src/akvideoformatspec.h
-               src/akvideomixer.cpp
-               src/akvideomixer.h
                src/akvideopacket.cpp
                src/akvideopacket.h
                src/iak/akaudioencoder.cpp
@@ -183,7 +199,23 @@ target_compile_definitions(avkys PRIVATE AVKYS_LIBRARY)
 list(TRANSFORM QT_COMPONENTS PREPEND Qt${QT_VERSION_MAJOR}:: OUTPUT_VARIABLE QT_LIBS)
 target_link_libraries(avkys PRIVATE ${QT_LIBS})
 
-if (ANDROID)
+# Use FFmpeg's libswscale for the video frames conversion if it is available.
+
+find_package(PkgConfig QUIET)
+
+if (PKG_CONFIG_FOUND)
+    pkg_check_modules(FFMPEG_SWSCALE IMPORTED_TARGET libavutil libswscale)
+endif ()
+
+if (FFMPEG_SWSCALE_FOUND)
+    message(STATUS "Using FFmpeg's libswscale for video conversion")
+    target_compile_definitions(avkys PRIVATE USE_FFMPEG_SWSCALE)
+    target_link_libraries(avkys PRIVATE PkgConfig::FFMPEG_SWSCALE)
+else ()
+    message(STATUS "FFmpeg's libswscale not found, using the internal video converter")
+endif ()
+
+if (ANDROID AND QJNIOBJECT_FOUND)
     target_link_libraries(avkys
                           PRIVATE
                           Qt${QT_VERSION_MAJOR}::CorePrivate)

@@ -20,11 +20,11 @@
 #ifndef SWAPRBELEMENT_H
 #define SWAPRBELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class SwapRBElementPrivate;
 
-class SwapRBElement: public AkElement
+class SwapRBElement: public AkVideoEffect
 {
     Q_OBJECT
 
@@ -32,11 +32,19 @@ class SwapRBElement: public AkElement
         SwapRBElement();
         ~SwapRBElement();
 
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
+
     private:
         SwapRBElementPrivate *d;
 
-    protected:
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
+    public slots:
+        void reset() override;
 };
 
 #endif // SWAPRBELEMENT_H

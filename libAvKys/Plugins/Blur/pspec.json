@@ -4,8 +4,8 @@
         {
             "name": "Blur",
             "description": "Blur",
-            "id": "VideoFilter/Blur",
-            "implements": ["Element", "VideoFilter"],
+            "id": "VideoFilterGL/Blur",
+            "implements": ["Element", "VideoFilterGL"],
             "type": "qtplugin"
         }
     ]

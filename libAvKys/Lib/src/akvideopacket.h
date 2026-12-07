@@ -75,10 +75,17 @@ class AKCOMMONS_EXPORT AkVideoPacket: public AkPacketBase
     Q_PROPERTY(size_t planes
                READ planes
                CONSTANT)
+        Q_PROPERTY(qreal rotation
+                   READ rotation
+                   WRITE setRotation
+                   RESET resetRotation
+                   NOTIFY rotationChanged)
 
     public:
-        AkVideoPacket(QObject *parent=nullptr);
-        AkVideoPacket(const AkVideoCaps &caps, bool initialized=false);
+        AkVideoPacket(QObject *parent=nullptr, int align=0);
+        AkVideoPacket(const AkVideoCaps &caps,
+                      bool initialized=false,
+                      int align=0);
         AkVideoPacket(const AkPacket &other);
         AkVideoPacket(const AkVideoPacket &other);
         ~AkVideoPacket();
@@ -90,6 +97,7 @@ class AKCOMMONS_EXPORT AkVideoPacket: public AkPacketBase
         Q_INVOKABLE const AkVideoCaps &caps() const;
         Q_INVOKABLE size_t size() const;
         Q_INVOKABLE size_t planes() const;
+        Q_INVOKABLE qreal rotation() const;
         Q_INVOKABLE size_t planeSize(int plane) const;
         Q_INVOKABLE size_t pixelSize(int plane) const;
         Q_INVOKABLE size_t lineSize(int plane) const;
@@ -105,7 +113,9 @@ class AKCOMMONS_EXPORT AkVideoPacket: public AkPacketBase
         Q_INVOKABLE AkVideoPacket copy(int x,
                                        int y,
                                        int width,
-                                       int height) const;
+                                       int height,
+                                       int align=0) const;
+        Q_INVOKABLE AkVideoPacket realign(int align=0) const;
 
         template <typename T>
         inline T pixel(int plane, int x, int y) const
@@ -151,7 +161,12 @@ class AKCOMMONS_EXPORT AkVideoPacket: public AkPacketBase
     private:
         AkVideoPacketPrivate *d;
 
+    Q_SIGNALS:
+        void rotationChanged(qreal rotation);
+
     public Q_SLOTS:
+        void setRotation(qreal rotation);
+        void resetRotation();
         static void registerTypes();
 };
 

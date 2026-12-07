@@ -20,11 +20,11 @@
 #ifndef NORMALIZEELEMENT_H
 #define NORMALIZEELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class NormalizeElementPrivate;
 
-class NormalizeElement: public AkElement
+class NormalizeElement: public AkVideoEffect
 {
     Q_OBJECT
 
@@ -32,11 +32,19 @@ class NormalizeElement: public AkElement
         NormalizeElement();
         ~NormalizeElement();
 
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
+
     private:
         NormalizeElementPrivate *d;
 
-    protected:
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
+    public slots:
+        void reset() override;
 };
 
 #endif // NORMALIZEELEMENT_H

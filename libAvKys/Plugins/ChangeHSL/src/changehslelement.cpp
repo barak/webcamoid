@@ -17,28 +17,26 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
-#include <QColor>
+#include <QOpenGLBuffer>
+#include <QOpenGLShaderProgram>
+#include <QOpenGLVertexArrayObject>
+#include <QOpenGLFramebufferObject>
+#include <QOpenGLFunctions>
 #include <QQmlContext>
-#include <QVariant>
-#include <akfrac.h>
-#include <akpacket.h>
-#include <akvideocaps.h>
-#include <akvideoconverter.h>
-#include <akvideopacket.h>
 
 #include "changehslelement.h"
 
 class ChangeHSLElementPrivate
 {
     public:
+        QOpenGLShaderProgram *m_shader {nullptr};
+        QOpenGLVertexArrayObject m_vao;
         QVector<qreal> m_kernel;
-        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_argbpack, 0, 0, {}}};
 };
 
-ChangeHSLElement::ChangeHSLElement(): AkElement()
+ChangeHSLElement::ChangeHSLElement(): AkVideoEffect()
 {
     this->d = new ChangeHSLElementPrivate;
-
     this->d->m_kernel = {
         1, 0, 0, 0,
         0, 1, 0, 0,
@@ -55,16 +53,126 @@ QVariantList ChangeHSLElement::kernel() const
 {
     QVariantList kernel;
 
-    for (auto &e: this->d->m_kernel)
+    for (auto &e : this->d->m_kernel)
         kernel << e;
 
     return kernel;
 }
 
+bool ChangeHSLElement::init(QOpenGLBuffer *vbo, QOpenGLBuffer *ibo)
+{
+    this->d->m_shader = new QOpenGLShaderProgram;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Vertex,
+                                                    ":/ChangeHSL/share/shaders/changehsl.vert"))
+        return false;
+
+    if (!this->d->m_shader->addShaderFromSourceFile(QOpenGLShader::Fragment,
+                                                    ":/ChangeHSL/share/shaders/changehsl.frag"))
+        return false;
+
+    if (!this->d->m_shader->link())
+        return false;
+
+    this->d->m_vao.create();
+    this->d->m_vao.bind();
+    vbo->bind();
+    ibo->bind();
+
+    this->d->m_shader->bind();
+    int posAttr = this->d->m_shader->attributeLocation("aPos");
+    this->d->m_shader->enableAttributeArray(posAttr);
+    this->d->m_shader->setAttributeBuffer(posAttr,
+                                          GL_FLOAT,
+                                          0,
+                                          3,
+                                          5 * sizeof(float));
+
+    int texAttr = this->d->m_shader->attributeLocation("aTexCoord");
+    this->d->m_shader->enableAttributeArray(texAttr);
+    this->d->m_shader->setAttributeBuffer(texAttr,
+                                          GL_FLOAT,
+                                          3 * sizeof(float),
+                                          2,
+                                          5 * sizeof(float));
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+
+    return true;
+}
+
+void ChangeHSLElement::process(QOpenGLFramebufferObject *inputFbo,
+                               QOpenGLFramebufferObject *&outputFbo,
+                               qint64 streamId,
+                               qreal pts)
+{
+    Q_UNUSED(streamId)
+    Q_UNUSED(pts)
+
+    if (!this->d->m_shader || !this->m_gl || !inputFbo)
+        return;
+
+    const int width = inputFbo->width();
+    const int height = inputFbo->height();
+
+    if (width <= 0 || height <= 0)
+        return;
+
+    if (!outputFbo || outputFbo->width() != width || outputFbo->height() != height) {
+        if (outputFbo)
+            delete outputFbo;
+
+        outputFbo = new QOpenGLFramebufferObject(width, height);
+    }
+
+    outputFbo->bind();
+    this->m_gl->glViewport(0, 0, width, height);
+    this->m_gl->glClear(GL_COLOR_BUFFER_BIT);
+
+    this->d->m_vao.bind();
+    this->d->m_shader->bind();
+
+    this->m_gl->glActiveTexture(GL_TEXTURE0);
+    this->m_gl->glBindTexture(GL_TEXTURE_2D, inputFbo->texture());
+    this->d->m_shader->setUniformValue("uTex", 0);
+
+    // Build kernel row values with fallback to identity
+    float matrix[12] = {
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0
+    };
+    auto matrixSize = qMin(this->d->m_kernel.size(), 12);
+
+    for (int i = 0; i < matrixSize; ++i)
+        matrix[i] = static_cast<float>(this->d->m_kernel[i]);
+
+    this->d->m_shader->setUniformValue("uKernelRow0", QVector4D(matrix[0], matrix[1], matrix[2] , matrix[3] ));
+    this->d->m_shader->setUniformValue("uKernelRow1", QVector4D(matrix[4], matrix[5], matrix[6] , matrix[7] ));
+    this->d->m_shader->setUniformValue("uKernelRow2", QVector4D(matrix[8], matrix[9], matrix[10], matrix[11]));
+
+    this->m_gl->glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    this->d->m_shader->release();
+    this->d->m_vao.release();
+    outputFbo->release();
+}
+
+void ChangeHSLElement::uninit()
+{
+    this->d->m_vao.destroy();
+
+    if (this->d->m_shader) {
+        this->d->m_shader->removeAllShaders();
+        delete this->d->m_shader;
+        this->d->m_shader = nullptr;
+    }
+}
+
 QString ChangeHSLElement::controlInterfaceProvide(const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     return QString("qrc:/ChangeHSL/share/qml/main.qml");
 }
 
@@ -72,66 +180,8 @@ void ChangeHSLElement::controlInterfaceConfigure(QQmlContext *context,
                                                  const QString &controlId) const
 {
     Q_UNUSED(controlId)
-
     context->setContextProperty("ChangeHSL", const_cast<QObject *>(qobject_cast<const QObject *>(this)));
     context->setContextProperty("controlId", this->objectName());
-}
-
-AkPacket ChangeHSLElement::iVideoStream(const AkVideoPacket &packet)
-{
-    if (this->d->m_kernel.size() < 12) {
-        if (packet)
-            emit this->oStream(packet);
-
-        return packet;
-    }
-
-    this->d->m_videoConverter.begin();
-    auto src = this->d->m_videoConverter.convert(packet);
-    this->d->m_videoConverter.end();
-
-    if (!src)
-        return packet;
-
-    AkVideoPacket dst(src.caps());
-    dst.copyMetadata(src);
-    auto kernel = this->d->m_kernel.constData();
-
-    for (int y = 0; y < src.caps().height(); y++) {
-        auto srcLine = reinterpret_cast<const QRgb *>(src.constLine(0, y));
-        auto dstLine = reinterpret_cast<QRgb *>(dst.line(0, y));
-
-        for (int x = 0; x < src.caps().width(); x++) {
-            auto &pixel = srcLine[x];
-
-            int h;
-            int s;
-            int l;
-            int a;
-            QColor(qRed(pixel),
-                   qGreen(pixel),
-                   qBlue(pixel),
-                   qAlpha(pixel)).getHsl(&h, &s, &l, &a);
-
-            int ht = int(h * kernel[0] + s * kernel[1] + l * kernel[2]  + kernel[3]);
-            int st = int(h * kernel[4] + s * kernel[5] + l * kernel[6]  + kernel[7]);
-            int lt = int(h * kernel[8] + s * kernel[9] + l * kernel[10] + kernel[11]);
-
-            ht = qBound(0, ht, 359);
-            st = qBound(0, st, 255);
-            lt = qBound(0, lt, 255);
-
-            QColor color;
-            color.setHsl(ht, st, lt, a);
-
-            dstLine[x] = color.rgba();
-        }
-    }
-
-    if (dst)
-        emit this->oStream(dst);
-
-    return dst;
 }
 
 void ChangeHSLElement::setKernel(const QVariantList &kernel)
@@ -145,7 +195,7 @@ void ChangeHSLElement::setKernel(const QVariantList &kernel)
         return;
 
     this->d->m_kernel = k;
-    emit this->kernelChanged(kernel);
+    emit this->kernelChanged(this->kernel());
 }
 
 void ChangeHSLElement::resetKernel()
@@ -157,6 +207,11 @@ void ChangeHSLElement::resetKernel()
     };
 
     this->setKernel(kernel);
+}
+
+void ChangeHSLElement::reset()
+{
+    this->resetKernel();
 }
 
 #include "moc_changehslelement.cpp"

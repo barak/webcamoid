@@ -20,11 +20,11 @@
 #ifndef BLURELEMENT_H
 #define BLURELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class BlurElementPrivate;
 
-class BlurElement: public AkElement
+class BlurElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(int radius
@@ -38,6 +38,13 @@ class BlurElement: public AkElement
         ~BlurElement();
 
         Q_INVOKABLE int radius() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         BlurElementPrivate *d;
@@ -46,7 +53,6 @@ class BlurElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void radiusChanged(int radius);
@@ -54,6 +60,7 @@ class BlurElement: public AkElement
     public slots:
         void setRadius(int radius);
         void resetRadius();
+        void reset() override;
 };
 
 #endif // BLURELEMENT_H

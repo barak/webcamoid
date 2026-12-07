@@ -17,20 +17,30 @@
  * Web-Site: http://webcamoid.github.io/
  */
 
+#include <QMutex>
 #include <QVariant>
 #include <QtConcurrent>
+#include <QtMath>
+#include <qrgb.h>
 #include <akcaps.h>
 #include <akcompressedvideocaps.h>
 #include <akfrac.h>
 #include <akpacket.h>
 #include <akvideocaps.h>
+#include <akvideoconverter.h>
+#include <akvideopacket.h>
 
 #include "capture.h"
+
+#define VALUE_SHIFT 8
 
 class CapturePrivate
 {
     public:
         QThreadPool m_threadPool;
+        AkVideoConverter m_videoConverter {{AkVideoCaps::Format_rgba, 0, 0, {}}};
+
+        void updateRotateMatrix(qreal angle);
 };
 
 Capture::Capture(QObject *parent):

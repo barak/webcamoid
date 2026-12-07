@@ -21,11 +21,11 @@
 #define CROPELEMENT_H
 
 #include <qrgb.h>
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class CropElementPrivate;
 
-class CropElement: public AkElement
+class CropElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_DISABLE_COPY(CropElement)
@@ -39,11 +39,6 @@ class CropElement: public AkElement
                WRITE setRelative
                RESET resetRelative
                NOTIFY relativeChanged)
-    Q_PROPERTY(bool keepResolution
-               READ keepResolution
-               WRITE setKeepResolution
-               RESET resetKeepResolution
-               NOTIFY keepResolutionChanged)
     Q_PROPERTY(qreal left
                READ left
                WRITE setLeft
@@ -82,7 +77,6 @@ class CropElement: public AkElement
 
         Q_INVOKABLE bool editMode() const;
         Q_INVOKABLE bool relative() const;
-        Q_INVOKABLE bool keepResolution() const;
         Q_INVOKABLE qreal left() const;
         Q_INVOKABLE qreal right() const;
         Q_INVOKABLE qreal top() const;
@@ -90,6 +84,13 @@ class CropElement: public AkElement
         Q_INVOKABLE QRgb fillColor() const;
         Q_INVOKABLE int frameWidth() const;
         Q_INVOKABLE int frameHeight() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+        Q_INVOKABLE void uninit() override;
 
     private:
         CropElementPrivate *d;
@@ -98,12 +99,10 @@ class CropElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void editModeChanged(bool editMode);
         void relativeChanged(bool relative);
-        void keepResolutionChanged(bool keepResolution);
         void leftChanged(qreal left);
         void rightChanged(qreal right);
         void topChanged(qreal top);
@@ -115,7 +114,6 @@ class CropElement: public AkElement
     public slots:
         void setEditMode(bool editMode);
         void setRelative(bool relative);
-        void setKeepResolution(bool keepResolution);
         void setLeft(qreal left);
         void setRight(qreal right);
         void setTop(qreal top);
@@ -123,13 +121,12 @@ class CropElement: public AkElement
         void setFillColor(QRgb fillColor);
         void resetEditMode();
         void resetRelative();
-        void resetKeepResolution();
         void resetLeft();
         void resetRight();
         void resetTop();
         void resetBottom();
         void resetFillColor();
-        void reset();
+        void reset() override;
 };
 
 #endif // CROPELEMENT_H

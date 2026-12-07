@@ -22,8 +22,8 @@
 #include <QDirIterator>
 #include <QFontDatabase>
 #include <QMutex>
+#include <QQuickWindow>
 #include <QSysInfo>
-#include <QTranslator>
 #include <aksimd.h>
 
 #ifdef OPENMP_ENABLED
@@ -35,7 +35,22 @@
 #endif
 
 #include "clioptions.h"
+#include "dailybuildinstaller.h"
 #include "mediatools.h"
+
+namespace {
+    // Starts the file scheduled by the daily builds updater. It must outlive
+    // MediaTools, so it is declared before it: MediaTools releases the single
+    // instance lock and the devices when it is destroyed.
+    class ScheduledLaunch
+    {
+        public:
+            ~ScheduledLaunch()
+            {
+                DailyBuildInstaller::startScheduled();
+            }
+    };
+}
 
 int main(int argc, char *argv[])
 {
@@ -56,44 +71,6 @@ int main(int argc, char *argv[])
     QApplication app(argc, argv);
     CliOptions cliOptions;
 
-    // Install translations.
-
-    QTranslator translator;
-
-#ifdef Q_OS_ANDROID
-    auto dataRootDir = QDir(DATAROOTDIR).absolutePath();
-    auto translationsDir = QDir(TRANSLATIONSDIR).absolutePath();
-    auto relTranslationsDir = QDir(dataRootDir).relativeFilePath(translationsDir);
-    auto locale = QLocale::system();
-
-    if (translator.load(QLocale::system().name(),
-                        QString("assets:/%1").arg(relTranslationsDir))) {
-        QCoreApplication::installTranslator(&translator);
-
-        if (locale.textDirection() == Qt::RightToLeft)
-            app.setLayoutDirection(Qt::RightToLeft);
-    }
-#else
-    auto binDir = QDir(BINDIR).absolutePath();
-    auto translationsDir = QDir(TRANSLATIONSDIR).absolutePath();
-    auto relTranslationsDir = QDir(binDir).relativeFilePath(translationsDir);
-    QDir appDir = QCoreApplication::applicationDirPath();
-
-    if (appDir.cd(relTranslationsDir)) {
-        auto path = appDir.absolutePath();
-        path.replace("/", QDir::separator());
-        auto locale = QLocale::system();
-
-        if (QFileInfo::exists(path)
-            && translator.load(locale.name(), path)) {
-            QCoreApplication::installTranslator(&translator);
-
-            if (locale.textDirection() == Qt::RightToLeft)
-                app.setLayoutDirection(Qt::RightToLeft);
-        }
-    }
-#endif
-
     // Set fonts
     QDirIterator fontsDirIterator(":/Webcamoid/share/themes/WebcamoidTheme/fonts",
                                   QStringList() << "*.ttf",
@@ -105,28 +82,17 @@ int main(int argc, char *argv[])
     while (fontsDirIterator.hasNext())
         QFontDatabase::addApplicationFont(fontsDirIterator.next());
 
-#if defined(Q_OS_WIN32) || defined(Q_OS_MACOS)
-    // NOTE: OpenGL detection in Qt is quite buggy, so use software render by default.
-    auto quickBackend = qgetenv("QT_QUICK_BACKEND");
+    QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
 
-    if (quickBackend.isEmpty())
-        qputenv("QT_QUICK_BACKEND", "software");
-#elif defined(Q_OS_ANDROID)
+#if defined(Q_OS_ANDROID)
     qputenv("ANDROID_OPENSSL_SUFFIX", ANDROID_OPENSSL_SUFFIX);
 
     // Enable for plugins debug
-
     #if defined(QT_DEBUG) || defined(ENABLE_ANDROID_DEBUGGING)
         qputenv("QT_DEBUG_PLUGINS", "1");
         qputenv("QT_LOGGING_RULES", "*.debug=true");
     #endif
-#elif defined(Q_OS_UNIX)
-    // NOTE: OpenGL detection in Qt is quite buggy, so use software render by default.
-    auto quickBackend = qgetenv("QT_QUICK_BACKEND");
-
-    if (quickBackend.isEmpty())
-        qputenv("QT_QUICK_BACKEND", "software");
-
+#elif defined(Q_OS_UNIX) && !defined(Q_OS_MACOS) && !defined(Q_OS_ANDROID)
     // NOTE: Text is not rendered with QQC2, use native rendering.
     auto distanceField = qgetenv("QML_DISABLE_DISTANCEFIELD");
 
@@ -135,6 +101,7 @@ int main(int argc, char *argv[])
 #endif
 
     qInfo() << "Starting " COMMONS_APPNAME;
+    ScheduledLaunch scheduledLaunch;
     MediaTools mediaTools;
 
     if (!mediaTools.init(cliOptions))
@@ -154,7 +121,11 @@ int main(int argc, char *argv[])
 #ifdef OPENMP_ENABLED
     #pragma omp parallel
     {
+#if defined(_OPENMP) && _OPENMP >= 202011
+        #pragma omp masked
+#else
         #pragma omp master
+#endif
         {
             auto threads = omp_get_num_threads();
 

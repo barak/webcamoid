@@ -20,11 +20,11 @@
 #ifndef CHANGEHSLELEMENT_H
 #define CHANGEHSLELEMENT_H
 
-#include <iak/akelement.h>
+#include <iak/akvideoeffect.h>
 
 class ChangeHSLElementPrivate;
 
-class ChangeHSLElement: public AkElement
+class ChangeHSLElement: public AkVideoEffect
 {
     Q_OBJECT
     Q_PROPERTY(QVariantList kernel
@@ -38,6 +38,13 @@ class ChangeHSLElement: public AkElement
         ~ChangeHSLElement();
 
         Q_INVOKABLE QVariantList kernel() const;
+        Q_INVOKABLE bool init(QOpenGLBuffer *vbo,
+                              QOpenGLBuffer *ibo) override;
+        Q_INVOKABLE void process(QOpenGLFramebufferObject *inputFbo,
+                                 QOpenGLFramebufferObject *&outputFbo,
+                                 qint64 streamId,
+                                 qreal pts) override;
+                                 Q_INVOKABLE void uninit() override;
 
     private:
         ChangeHSLElementPrivate *d;
@@ -46,7 +53,6 @@ class ChangeHSLElement: public AkElement
         QString controlInterfaceProvide(const QString &controlId) const override;
         void controlInterfaceConfigure(QQmlContext *context,
                                        const QString &controlId) const override;
-        AkPacket iVideoStream(const AkVideoPacket &packet) override;
 
     signals:
         void kernelChanged(const QVariantList &kernel);
@@ -54,6 +60,7 @@ class ChangeHSLElement: public AkElement
     public slots:
         void setKernel(const QVariantList &kernel);
         void resetKernel();
+        void reset() override;
 };
 
 #endif // CHANGEHSLELEMENT_H

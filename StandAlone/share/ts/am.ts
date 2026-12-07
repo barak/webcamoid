@@ -113,44 +113,6 @@
     </message>
 </context>
 <context>
-    <name>AddVideoFormat</name>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="52"/>
-        <source>Add Video Format</source>
-        <translation>የቪዲዮ ቅርጸት ያክሉ</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="53"/>
-        <source>Change Video Format</source>
-        <translation>የቪዲዮ ቅርጸት ይቀይሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="105"/>
-        <source>Remove format</source>
-        <translation>ቅርጸቱን ያስወግዱ</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="116"/>
-        <source>Format</source>
-        <translation>ቅርጸት</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="128"/>
-        <source>Width</source>
-        <translation>ስፋት</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="141"/>
-        <source>Height</source>
-        <translation>ከፍታ</translation>
-    </message>
-    <message>
-        <location filename="../qml/AddVideoFormat.qml" line="154"/>
-        <source>Frame rate</source>
-        <translation>የምስል ፍጥነት</translation>
-    </message>
-</context>
-<context>
     <name>AkMediaGalleryModel</name>
     <message>
         <location filename="../../../libAvKys/Lib/src/qml/akmediagallerymodel.cpp" line="170"/>
@@ -187,28 +149,13 @@
     <name>AudioCodecOptions</name>
     <message>
         <location filename="../qml/AudioCodecOptions.qml" line="28"/>
-        <source>Audio Codec Options</source>
-        <translation>የኦዲዮ ኮዴክ አማራጮች</translation>
+        <source>Audio Encoder Options</source>
+        <translation>የድምጽ ኢንኮደር አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="223"/>
-        <source>Audio codec</source>
-        <translation>የኦዲዮ ኮዴክ</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="240"/>
-        <source>Bitrate</source>
-        <translation>ቢትፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="247"/>
-        <source>Bitrate (bits/secs)</source>
-        <translation>ቢትፍጥነት (ቢት/ሰከንድ)</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioCodecOptions.qml" line="256"/>
-        <source>Advanced options</source>
-        <translation>የላቀ አማራጮች</translation>
+        <location filename="../qml/AudioCodecOptions.qml" line="205"/>
+        <source>Show advanced options</source>
+        <translation>የላቁ አማራጮችን አሳይ</translation>
     </message>
 </context>
 <context>
@@ -258,7 +205,7 @@
 <context>
     <name>AudioInputSourceItem</name>
     <message>
-        <location filename="../qml/AudioInputSourceItem.qml" line="72"/>
+        <location filename="../qml/AudioInputSourceItem.qml" line="86"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
     </message>
@@ -271,17 +218,7 @@
         <translation>የኦዲዮ ግብዓት ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/AudioInputs.qml" line="74"/>
-        <source>Add device input</source>
-        <translation>የመሳሪያ ግብዓት ጨምር</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioInputs.qml" line="80"/>
-        <source>Add video source</source>
-        <translation>የቪዲዮ ምንጭ ጨምር</translation>
-    </message>
-    <message>
-        <location filename="../qml/AudioInputs.qml" line="93"/>
+        <location filename="../qml/AudioInputs.qml" line="69"/>
         <source>Configure audio input settings</source>
         <translation>የኦዲዮ ግብዓት ቅንብሮችን ያዋቅሩ</translation>
     </message>
@@ -382,11 +319,13 @@
     </message>
     <message>
         <location filename="../qml/CaptureSettingsDialog.qml" line="77"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="94"/>
         <source>Now</source>
         <translation>አሁን</translation>
     </message>
     <message>
-        <location filename="../qml/CaptureSettingsDialog.qml" line="86"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="95"/>
+        <location filename="../qml/CaptureSettingsDialog.qml" line="110"/>
         <source>%1 seconds</source>
         <translation>%1 ሰከንዶች</translation>
     </message>
@@ -394,226 +333,252 @@
 <context>
     <name>ColorSchemeAddEdit</name>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="66"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="69"/>
         <source>Edit color scheme</source>
         <translation>የቀለም እቅድ ያርትዑ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="67"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="70"/>
         <source>Create a new color scheme</source>
         <translation>አዲስ የቀለም እቅድ ይፍጠሩ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="71"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="74"/>
         <source>Color Palette %1</source>
         <translation>የቀለም ፓሌት %1</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="94"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="97"/>
         <source>Palette name</source>
         <translation>የፓሌት ስም</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="103"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="106"/>
         <source>Enabled</source>
         <translation>ነቅቷል</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="106"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="109"/>
         <source>Disabled</source>
         <translation>ዘግቷል</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="110"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="113"/>
         <source>Preview</source>
         <translation>ቅድመ እይታ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="169"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="172"/>
         <source>Window text &lt;a href=&quot;#&quot;&gt;link&lt;/a&gt;</source>
         <translation>የመስኮት ጽሑፍ &lt;a href=&quot;#&quot;&gt;ማገናኛ&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="215"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="697"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="218"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="729"/>
         <source>Button text</source>
         <translation>የአዝራር ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="260"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="837"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="263"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="869"/>
         <source>Tooltip text</source>
         <translation>የማስታወሻ ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="349"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="730"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="352"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="762"/>
         <source>Placeholder text</source>
         <translation>ማስቀመጫ ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="350"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="722"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="353"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="754"/>
         <source>Text</source>
         <translation>ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="541"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="544"/>
         <source>Progress %1%</source>
         <translation>እድገት %1%</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="649"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="639"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="919"/>
+        <source>Ok</source>
+        <translation>እሺ</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="647"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="927"/>
+        <source>Warning</source>
+        <translation>ማስጠንቀቂያ</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="655"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="935"/>
+        <source>Error</source>
+        <translation>ስህተት</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="680"/>
         <source>Color group</source>
         <translation>የቀለም ቡድን</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="650"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="680"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="681"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="712"/>
         <source>Window</source>
         <translation>መስኮት</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="651"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="682"/>
         <source>Buttons</source>
         <translation>አዝራሮች</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="652"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="683"/>
         <source>Input Controls</source>
         <translation>የግብዓት መቆጣጠሪያዎች</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="653"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="684"/>
         <source>Control accents</source>
         <translation>የመቆጣጠሪያ ትኩረቶች</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="654"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="820"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="685"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="852"/>
         <source>Highlight</source>
         <translation>አጉላ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="655"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="686"/>
         <source>Tooltips</source>
         <translation>ማስታወሻዎች</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="656"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="687"/>
         <source>Hyperlinks</source>
         <translation>የከፍተኛ ማገናኛዎች</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="672"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="688"/>
+        <source>Status</source>
+        <translation>ሁኔታ</translation>
+    </message>
+    <message>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="704"/>
         <source>Window text</source>
         <translation>የመስኮት ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="674"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="682"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="699"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="707"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="724"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="732"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="740"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="748"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="765"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="773"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="781"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="789"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="706"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="714"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="731"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="739"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="756"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="764"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="772"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="780"/>
         <location filename="../qml/ColorSchemeAddEdit.qml" line="797"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="814"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="822"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="839"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="847"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="864"/>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="872"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="805"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="813"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="821"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="829"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="846"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="854"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="871"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="879"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="896"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="904"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="921"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="929"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="937"/>
         <source>Choose the color for %1</source>
         <translation>ለ %1 ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="705"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="737"/>
         <source>Button</source>
         <translation>አዝራር</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="738"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="770"/>
         <source>Base</source>
         <translation>መሰረት</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="746"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="778"/>
         <source>Alternate base</source>
         <translation>ተለዋጭ መሰረት</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="763"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="795"/>
         <source>Light</source>
         <translation>ብሩህ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="771"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="803"/>
         <source>Mid light</source>
         <translation>መካከለኛ ብሩህ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="779"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="811"/>
         <source>Mid</source>
         <translation>መካከለኛ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="787"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="819"/>
         <source>Dark</source>
         <translation>ጨለማ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="795"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="827"/>
         <source>Shadow</source>
         <translation>ጥላ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="812"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="844"/>
         <source>Highlighted text</source>
         <translation>የተጉለጨለጨ ጽሑፍ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="845"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="877"/>
         <source>ToolTip base</source>
         <translation>የማስታወሻ መሰረት</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="862"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="894"/>
         <source>Link</source>
         <translation>ማገናኛ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="870"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="902"/>
         <source>Visited link</source>
         <translation>የተጎበኘ ማገናኛ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="961"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1029"/>
         <source>Brightness</source>
         <translation>ብሩህነት</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="977"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1045"/>
         <source>Contrast</source>
         <translation>ንጽጽር</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="994"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1062"/>
         <source>Contrast color</source>
         <translation>የንጽጽር ቀለም</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="996"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1064"/>
         <source>Choose the contrast color</source>
         <translation>የንጽጽር ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../qml/ColorSchemeAddEdit.qml" line="1001"/>
+        <location filename="../qml/ColorSchemeAddEdit.qml" line="1069"/>
         <source>Saturation</source>
         <translation>ማድረቅ</translation>
     </message>
@@ -761,6 +726,116 @@
     </message>
 </context>
 <context>
+    <name>CompositionConfig</name>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="28"/>
+        <source>Composition</source>
+        <translation>ቅንብር</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="29"/>
+        <source>Configure the canvas, the output resolution, and the frame rate.</source>
+        <translation>ካንቫሱን፣ የውጤት ጥራትን እና የፍሬም ፍጥነትን ያዋቅሩ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="130"/>
+        <source>Orientation</source>
+        <translation>አቅጣጫ</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="131"/>
+        <source>Landscape</source>
+        <translation>አግድም</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="131"/>
+        <source>Portrait</source>
+        <translation>ቁም</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="158"/>
+        <location filename="../qml/CompositionConfig.qml" line="177"/>
+        <source>Canvas resolution</source>
+        <translation>የካንቫስ ጥራት</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="215"/>
+        <source>Custom</source>
+        <translation>ብጁ</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="264"/>
+        <source>%1×%2 @ %3 FPS</source>
+        <translation>%1×%2 @ %3 FPS</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="231"/>
+        <location filename="../qml/CompositionConfig.qml" line="250"/>
+        <source>Output resolution</source>
+        <translation>የውጤት ጥራት</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="219"/>
+        <source>%1×%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="270"/>
+        <source>same as the canvas</source>
+        <translation>ከካንቫሱ ጋር ተመሳሳይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="277"/>
+        <source>Canvas color</source>
+        <translation>የካንቫስ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="279"/>
+        <source>Choose the canvas color</source>
+        <translation>የካንቫስ ቀለምን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="293"/>
+        <source>Advanced settings</source>
+        <translation>የላቁ ቅንብሮች</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="306"/>
+        <source>Canvas size</source>
+        <translation>የካንቫስ መጠን</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="324"/>
+        <source>Width</source>
+        <translation>ስፋት</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="353"/>
+        <source>Height</source>
+        <translation>ቁመት</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="382"/>
+        <source>Frame rate</source>
+        <translation>የፍሬም ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="406"/>
+        <source>Canvas output buffers</source>
+        <translation>የካንቫስ ውጤት ቋቶች</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="417"/>
+        <source>Enable asynchronous read</source>
+        <translation>ያልተመሳሰለ ንባብን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../qml/CompositionConfig.qml" line="433"/>
+        <source>Output buffers</source>
+        <translation>የውጤት ቋቶች</translation>
+    </message>
+</context>
+<context>
     <name>Contributors</name>
     <message>
         <location filename="../qml/Contributors.qml" line="31"/>
@@ -777,6 +852,48 @@
         <location filename="../qml/Contributors.qml" line="49"/>
         <source>Thanks to all these cool people that helped contributing to Webcamoid all these years.</source>
         <translation>እነዚህን ሁሉ አመታት ለዌብካሚድ አስተዋጽኦ ለማድረግ ረድተውልናቸው ለእነዚህ ሁሉ ግሩም ሰዎች እናመሰግናለን።</translation>
+    </message>
+</context>
+<context>
+    <name>DailyBuildInstallDialog</name>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="30"/>
+        <source>Install the new version?</source>
+        <translation>አዲሱን ስሪት ይጫኑ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="31"/>
+        <source>Run the new version?</source>
+        <translation>አዲሱን ስሪት ያስነሱ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="54"/>
+        <source>Android will ask you to confirm the installation, and Webcamoid will close when it starts. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to install the new version now?</source>
+        <translation>Android መጫኑን እንዲያረጋግጡ ይጠይቅዎታል፣ እና Webcamoid ሲጀምር ይዘጋል። በቀጥታ ስርጭት፣ በቀረጻ ወይም በሌላ አስፈላጊ ሥራ ላይ ከሆኑ መጀመሪያ ያጠናቅቁት።&lt;br /&gt;&lt;br /&gt;አዲሱን ስሪት አሁን መጫን ይፈልጋሉ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="56"/>
+        <source>Webcamoid will close and the installer will start. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to install the new version now?</source>
+        <translation>Webcamoid ይዘጋል እና ጫኚው ይጀምራል። በቀጥታ ስርጭት፣ በቀረጻ ወይም በሌላ አስፈላጊ ሥራ ላይ ከሆኑ መጀመሪያ ያጠናቅቁት።&lt;br /&gt;&lt;br /&gt;አዲሱን ስሪት አሁን መጫን ይፈልጋሉ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="58"/>
+        <source>A Terminal window will open to compile and install the new version on your Mac. This can take a long time and may ask for your administrator password. You can keep using Webcamoid meanwhile: when the compilation ends, the installer will ask you to close it to finish the installation.&lt;br /&gt;&lt;br /&gt;Do you want to start now?</source>
+        <translation>በእርስዎ Mac ላይ አዲሱን ስሪት ለመገንባትና ለመጫን የTerminal መስኮት ይከፈታል። ይህ ረጅም ጊዜ ሊወስድ ይችላል እና የአስተዳዳሪ ይለፍ ቃልዎን ሊጠይቅ ይችላል። በዚህ ጊዜ Webcamoidን መጠቀም ይችላሉ፤ ግንባታው ሲያበቃ ጫኚው ጭነቱን ለመጨረስ ፕሮግራሙን እንዲዘጉ ይጠይቅዎታል።&lt;br /&gt;&lt;br /&gt;አሁን መጀመር ይፈልጋሉ?</translation>
+    </message>
+    <message>
+        <location filename="../qml/DailyBuildInstallDialog.qml" line="60"/>
+        <source>Webcamoid will close and the new version will start. If you are streaming, recording or doing something important, finish it first.&lt;br /&gt;&lt;br /&gt;Do you want to run the new version now?</source>
+        <translation>Webcamoid ይዘጋል እና አዲሱ ስሪት ይጀምራል። በቀጥታ ስርጭት፣ በቀረጻ ወይም በሌላ አስፈላጊ ሥራ ላይ ከሆኑ መጀመሪያ ያጠናቅቁት።&lt;br /&gt;&lt;br /&gt;አዲሱን ስሪት አሁን ማስኬድ ይፈልጋሉ?</translation>
+    </message>
+</context>
+<context>
+    <name>DailyBuilds</name>
+    <message>
+        <location filename="../../src/dailybuilds.cpp" line="374"/>
+        <location filename="../../src/dailybuilds.cpp" line="543"/>
+        <source>Your GitHub session expired, please sign in again</source>
+        <translation>የGitHub ክፍለ ጊዜዎ ጊዜው አልፎበታል፤ እባክዎ እንደገና ይግቡ።</translation>
     </message>
 </context>
 <context>
@@ -882,6 +999,109 @@
     </message>
 </context>
 <context>
+    <name>EncodingConfig</name>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="29"/>
+        <source>Encoding</source>
+        <translation>ኢንኮዲንግ</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="30"/>
+        <source>Configure the video and audio encoding shared by recording and streaming.</source>
+        <translation>በቀረጻና በቀጥታ ስርጭት የሚጋሩትን የቪዲዮና የድምጽ ኢንኮዲንግ ያዋቅሩ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="49"/>
+        <source>%1 (hardware)</source>
+        <translation>%1 (ሃርድዌር)</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="106"/>
+        <source>Video</source>
+        <translation>ቪዲዮ</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="124"/>
+        <source>Video bitrate (kbps)</source>
+        <translation>የቪዲዮ ቢትሬት (kbps)</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="141"/>
+        <source>Keyframes interval (ms)</source>
+        <translation>የቁልፍ ፍሬሞች ክፍተት (ms)</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="159"/>
+        <source>Advanced video options</source>
+        <translation>የላቁ የቪዲዮ አማራጮች</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="171"/>
+        <source>Video codec associations</source>
+        <translation>የቪዲዮ ኮዴክ ግንኙነቶች</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="221"/>
+        <location filename="../qml/EncodingConfig.qml" line="394"/>
+        <source>Configure the encoder</source>
+        <translation>ኢንኮደሩን ያዋቅሩ</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="229"/>
+        <location filename="../qml/EncodingConfig.qml" line="402"/>
+        <source>Configure the %1 encoder</source>
+        <translation>የ%1 ኢንኮደርን ያዋቅሩ</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="243"/>
+        <source>MJPEG quality: %1</source>
+        <translation>የMJPEG ጥራት፦ %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="265"/>
+        <source>MJPEG quality</source>
+        <translation>የMJPEG ጥራት</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="279"/>
+        <source>Audio</source>
+        <translation>ድምጽ</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="297"/>
+        <source>Audio bitrate (kbps)</source>
+        <translation>የድምጽ ቢትሬት (kbps)</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="314"/>
+        <source>Audio sampling rate (Hz)</source>
+        <translation>የድምጽ ናሙና መጠን (Hz)</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="332"/>
+        <source>Advanced audio options</source>
+        <translation>የላቁ የድምጽ አማራጮች</translation>
+    </message>
+    <message>
+        <location filename="../qml/EncodingConfig.qml" line="344"/>
+        <source>Audio codec associations</source>
+        <translation>የድምጽ ኮዴክ ግንኙነቶች</translation>
+    </message>
+</context>
+<context>
+    <name>FirstRunFallbackDialog</name>
+    <message>
+        <location filename="../qml/FirstRunFallbackDialog.qml" line="31"/>
+        <source>Camera not found</source>
+        <translation>ካሜራ አልተገኘም</translation>
+    </message>
+    <message>
+        <location filename="../qml/FirstRunFallbackDialog.qml" line="41"/>
+        <source>It was not found any connected camera.&lt;br/&gt;Fallingback to the screen capture.</source>
+        <translation>ምንም የተገናኘ ካሜራ አልተገኘም።&lt;br/&gt;ወደ ማያ ገጽ ቀረጻ ይመለሳል።</translation>
+    </message>
+</context>
+<context>
     <name>GeneralConfig</name>
     <message>
         <location filename="../qml/GeneralConfig.qml" line="28"/>
@@ -909,45 +1129,93 @@
         <translation>ጠቋሚው ሲወጣ መቆጣጠሪያዎችን ደብቅ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="111"/>
+        <location filename="../qml/GeneralConfig.qml" line="110"/>
+        <source>Show current FPS in title bar</source>
+        <translation>የአሁኑን FPS በርዕስ አሞሌ ላይ አሳይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="123"/>
+        <source>Language</source>
+        <translation>ቋንቋ</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="140"/>
+        <source>System default</source>
+        <translation>የስርዓት ነባሪ</translation>
+    </message>
+    <message>
+        <location filename="../qml/GeneralConfig.qml" line="182"/>
         <source>Frameworks and libraries</source>
         <translation>ፍሬምዎርኮች እና ቤተ-መጻሕፍቶች</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="121"/>
+        <location filename="../qml/GeneralConfig.qml" line="192"/>
         <source>Video capture</source>
         <translation>የቪዲዮ ቀረጻ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="139"/>
+        <location filename="../qml/GeneralConfig.qml" line="210"/>
         <source>Screen capture</source>
         <translation>የማያ ገጽ ቀረጻ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="157"/>
+        <location filename="../qml/GeneralConfig.qml" line="228"/>
         <source>Audio capture/playback</source>
         <translation>የኦዲዮ ቀረጻ/መጫወቻ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="175"/>
+        <location filename="../qml/GeneralConfig.qml" line="246"/>
         <source>Video convert</source>
         <translation>የቪዲዮ መለወጫ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="193"/>
+        <location filename="../qml/GeneralConfig.qml" line="264"/>
         <source>Video playback</source>
         <translation>የቪዲዮ መጫወቻ</translation>
     </message>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="211"/>
+        <location filename="../qml/GeneralConfig.qml" line="282"/>
         <source>Virtual camera driver</source>
         <translation>የምናባዊ ካሜራ መንጃ</translation>
     </message>
+</context>
+<context>
+    <name>GitHubAssetDownloader</name>
     <message>
-        <location filename="../qml/GeneralConfig.qml" line="234"/>
-        <source>Root method</source>
-        <extracomment>The preferred method for executing commands with elevated privileges in the system.</extracomment>
-        <translation>ሮት ዘዴ</translation>
+        <location filename="../../src/githubassetdownloader.cpp" line="107"/>
+        <source>Cannot write %1: %2</source>
+        <translation>%1ን መጻፍ አልተቻለም፦ %2</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="137"/>
+        <source>Download canceled</source>
+        <translation>ማውረድ ተሰርዟል</translation>
+    </message>
+</context>
+<context>
+    <name>GitHubAuth</name>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="188"/>
+        <source>Missing GitHub client ID</source>
+        <translation>የGitHub ደንበኛ ID የለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="220"/>
+        <source>No valid refresh token</source>
+        <translation>ትክክለኛ የማደሻ ቶከን የለም</translation>
+    </message>
+</context>
+<context>
+    <name>GitHubDailyBuilds</name>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="263"/>
+        <source>Daily builds are not available for this platform</source>
+        <translation>ለዚህ መድረክ ዕለታዊ ግንባታዎች አይገኙም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="273"/>
+        <source>You are not signed in</source>
+        <translation>አልገቡም</translation>
     </message>
 </context>
 <context>
@@ -1014,18 +1282,43 @@
     </message>
     <message>
         <location filename="../qml/ImageCapture.qml" line="176"/>
+        <location filename="../qml/ImageCapture.qml" line="193"/>
         <source>Now</source>
         <translation>አሁን</translation>
     </message>
     <message>
-        <location filename="../qml/ImageCapture.qml" line="219"/>
+        <location filename="../qml/ImageCapture.qml" line="194"/>
+        <location filename="../qml/ImageCapture.qml" line="243"/>
         <source>%1 seconds</source>
         <translation>%1 ሰከንዶች</translation>
     </message>
     <message>
-        <location filename="../qml/ImageCapture.qml" line="247"/>
+        <location filename="../qml/ImageCapture.qml" line="271"/>
         <source>Select the folder to save your photos</source>
         <translation>ፎቶዎችዎን ለማስቀመጥ የሚፈልጉትን ቦታ ይምረጡ</translation>
+    </message>
+</context>
+<context>
+    <name>LayoutEditorDialog</name>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="95"/>
+        <source>Source %1</source>
+        <translation>ምንጭ %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="235"/>
+        <source>Source</source>
+        <translation>ምንጭ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="265"/>
+        <source>Reset</source>
+        <translation>ዳግም አስጀምር</translation>
+    </message>
+    <message>
+        <location filename="../qml/LayoutEditorDialog.qml" line="280"/>
+        <source>Close</source>
+        <translation>ዝጋ</translation>
     </message>
 </context>
 <context>
@@ -1063,137 +1356,140 @@
 <context>
     <name>LocalStreamingAdvanced</name>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="31"/>
-        <source>Local streaming advanced options</source>
-        <translation>የአካባቢ ስትሪሚንግ የላቀ አማራጮች</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="32"/>
+        <source>Network camera advanced options</source>
+        <translation>የኔትወርክ ካሜራ የላቁ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="130"/>
-        <source>Local streaming quality</source>
-        <translation>የአካባቢ ስትሪሚንግ ጥራት</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="67"/>
+        <source>Placeholder</source>
+        <translation>ቦታ የያዘ ምስል</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="155"/>
-        <source>Streaming quality</source>
-        <translation>የስትሪሚንግ ጥራት</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="76"/>
+        <source>Image shown while there is no video. If it is empty, random noise is shown. The audio is silence.</source>
+        <translation>ቪዲዮ በሌለበት ጊዜ የሚታይ ምስል። ባዶ ከሆነ የዘፈቀደ ጫጫታ ይታያል። ድምጹ ዝምታ ነው።</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="208"/>
-        <source>Custom</source>
-        <translation>ብጁ</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="91"/>
+        <source>Image file</source>
+        <translation>የምስል ፋይል</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="211"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>የቪዲዮ ጥራት: %1×%2 %3 FPS</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="94"/>
+        <source>Placeholder image</source>
+        <translation>ተተኪ ምስል</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="212"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>የቪዲዮ ቢትፍጥነት: %1 Mbps</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="111"/>
+        <source>Browse</source>
+        <translation>አስስ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="213"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>የኦዲዮ ናሙና ፍጥነት: %1 kHz</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="123"/>
+        <source>Search an image to be used as placeholder</source>
+        <translation>እንደ ተተኪ ለመጠቀም ምስል ፈልግ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="214"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>የኦዲዮ ቢትፍጥነት: %1 kbps</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="128"/>
+        <source>Clear</source>
+        <translation>አጽዳ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="223"/>
-        <source>Video quality</source>
-        <translation>የቪዲዮ ጥራት</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="140"/>
+        <source>Remove the placeholder image</source>
+        <translation>ተተኪውን ምስል አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="241"/>
-        <source>Output width</source>
-        <translation>የውጤት ስፋት</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="150"/>
+        <source>Select the placeholder image</source>
+        <translation>ተተኪውን ምስል ምረጥ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="264"/>
-        <source>Output height</source>
-        <translation>የውጤት ቁመት</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="152"/>
+        <source>Image files (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
+        <translation>የምስል ፋይሎች (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="287"/>
-        <source>Output frame rate</source>
-        <translation>የውጤት የፍሬም ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="310"/>
-        <source>Video bitrate (kbps)</source>
-        <translation>የቪዲዮ ቢትፍጥነት (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="330"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>የቁልፍ ፍሬም እርከን (ሚሊሰከንድ)</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="349"/>
-        <source>Video codec</source>
-        <translation>የቪዲዮ ኮዴክ</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="432"/>
-        <source>Audio quality</source>
-        <translation>የኦዲዮ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="450"/>
-        <source>Sample rate</source>
-        <translation>የናሙና ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="473"/>
-        <source>Audio bitrate (kbps)</source>
-        <translation>የኦዲዮ ቢትፍጥነት (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/LocalStreamingAdvanced.qml" line="494"/>
-        <source>Audio codec</source>
-        <translation>የኦዲዮ ኮዴክ</translation>
+        <location filename="../qml/LocalStreamingAdvanced.qml" line="153"/>
+        <source>All files (*)</source>
+        <translation>ሁሉም ፋይሎች (*)</translation>
     </message>
 </context>
 <context>
     <name>LocalStreamingOptions</name>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="99"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="58"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="116"/>
-        <source>Port</source>
-        <translation>ፖርት</translation>
+        <location filename="../qml/LocalStreamingOptions.qml" line="71"/>
+        <source>Use as virtual camera</source>
+        <translation>እንደ ምናባዊ ካሜራ ተጠቀም</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="135"/>
-        <source>Format</source>
-        <translation>ቅርጸት</translation>
+        <location filename="../qml/LocalStreamingOptions.qml" line="78"/>
+        <source>Use the network camera as a virtual camera</source>
+        <translation>የኔትወርክ ካሜራውን እንደ ምናባዊ ካሜራ ተጠቀም</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="193"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="94"/>
+        <source>HTTP port</source>
+        <translation>የHTTP ፖርት</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="121"/>
+        <source>RTSP port</source>
+        <translation>የRTSP ፖርት</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="149"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="166"/>
         <source>Resource name</source>
         <translation>የሀብት ስም</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="216"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="189"/>
+        <source>Enable authentication</source>
+        <translation>ማረጋገጫን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="206"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="219"/>
+        <source>User</source>
+        <translation>ተጠቃሚ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="237"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="250"/>
+        <source>Password</source>
+        <translation>የይለፍ ቃል</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="271"/>
         <source>Streaming URL</source>
-        <translation>የስትሪሚንግ URL</translation>
+        <translation>የስርጭት URL</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="234"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="290"/>
         <source>Open URL in the webbrowser</source>
-        <translation>URL ን በድር አሳሽ ውስጥ ክፈት</translation>
+        <translation>URLን በድር አሳሽ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/LocalStreamingOptions.qml" line="244"/>
+        <location filename="../qml/LocalStreamingOptions.qml" line="297"/>
+        <source>Copy</source>
+        <translation>ቅዳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="309"/>
+        <source>Copy the URL to the clipboard</source>
+        <translation>URLን ወደ ቅንጥብ ሰሌዳ ቅዳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/LocalStreamingOptions.qml" line="317"/>
         <source>Advanced options</source>
-        <translation>የላቀ አማራጮች</translation>
+        <translation>የላቁ አማራጮች</translation>
     </message>
 </context>
 <context>
@@ -1222,32 +1518,37 @@
         <translation>ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="31"/>
-        <source>Effects</source>
-        <translation>ውጤቶች</translation>
+        <location filename="../qml/MainPanel.qml" line="32"/>
+        <source>Canvas effects</source>
+        <translation>የካንቫስ ተፅዕኖዎች</translation>
     </message>
     <message>
         <location filename="../qml/MainPanel.qml" line="33"/>
+        <source>Source effects</source>
+        <translation>የምንጭ ተፅዕኖዎች</translation>
+    </message>
+    <message>
+        <location filename="../qml/MainPanel.qml" line="35"/>
         <source>Video Source Options</source>
         <translation>የቪዲዮ ምንጭ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="35"/>
+        <location filename="../qml/MainPanel.qml" line="37"/>
         <source>Virtual Camera Options</source>
         <translation>የምናባዊ ካሜራ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="37"/>
+        <location filename="../qml/MainPanel.qml" line="39"/>
         <source>Streaming Platform Options</source>
         <translation>የስትሪሚንግ መድረክ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="39"/>
-        <source>Local Streaming Options</source>
-        <translation>የአካባቢ ስትሪሚንግ አማራጮች</translation>
+        <location filename="../qml/MainPanel.qml" line="41"/>
+        <source>Network Camera Options</source>
+        <translation>የኔትወርክ ካሜራ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/MainPanel.qml" line="40"/>
+        <location filename="../qml/MainPanel.qml" line="42"/>
         <source>%1 options</source>
         <translation>የ %1 አማራጮች</translation>
     </message>
@@ -1255,32 +1556,32 @@
 <context>
     <name>MediaGalleryDialog</name>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="84"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="100"/>
         <source>%1 selected</source>
         <translation>%1 ተመርጧል</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="128"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="145"/>
         <source>Select all</source>
         <translation>ሁሉንም ምረጥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="135"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="152"/>
         <source>Deselect all</source>
         <translation>ሁሉንም አትምረጥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="286"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="299"/>
         <source>The directory is empty</source>
         <translation>ማውጫው ባዶ ነው</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="294"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="307"/>
         <source>Confirm delete</source>
         <translation>ማጥፋት ያረጋግጡ</translation>
     </message>
     <message numerus="yes">
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="302"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="315"/>
         <source>Delete %n picture(s) permanently?</source>
         <translation>
             <numerusform></numerusform>
@@ -1288,7 +1589,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="309"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaGalleryDialog.qml" line="322"/>
         <source>This action can&apos;t be undone.</source>
         <translation>ይህን እርምጃ መቀልበስ አይቻልም።</translation>
     </message>
@@ -1296,7 +1597,7 @@
 <context>
     <name>MediaTools</name>
     <message>
-        <location filename="../../src/mediatools.cpp" line="1226"/>
+        <location filename="../../src/mediatools.cpp" line="1642"/>
         <source>%1/log %2.txt</source>
         <translation>%1/log %2.txt</translation>
     </message>
@@ -1304,29 +1605,49 @@
 <context>
     <name>MediaViewerDialog</name>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="138"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="144"/>
         <source>Use as</source>
         <translation>እንደ ተጠቀም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="143"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="152"/>
         <source>Open with</source>
         <translation>በ... ክፈት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="148"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="153"/>
+        <source>Open externally</source>
+        <translation>በውጭ ፕሮግራም ክፈት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="158"/>
         <source>Delete</source>
         <translation>አጥፋ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="156"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="163"/>
         <source>Move to</source>
         <translation>ወደ... አዛወር</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="161"/>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="168"/>
         <source>Copy to</source>
         <translation>ወደ... ቅዳ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="486"/>
+        <source>Confirm delete</source>
+        <translation>መሰረዙን አረጋግጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="494"/>
+        <source>Delete this picture permanently?</source>
+        <translation>ይህን ምስል ለዘላለም ይሰርዙ?</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Lib/share/qml/AkControls/MediaViewerDialog.qml" line="501"/>
+        <source>This action can&apos;t be undone.</source>
+        <translation>ይህ እርምጃ መቀልበስ አይቻልም።</translation>
     </message>
 </context>
 <context>
@@ -1390,6 +1711,723 @@
     </message>
 </context>
 <context>
+    <name>PluginDescription</name>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/src/aging.cpp" line="25"/>
+        <source>Aging</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Aging)</extracomment>
+        <translation>እርጅና</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AnalogTV/src/analogtv.cpp" line="25"/>
+        <source>Analog TV</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AnalogTV)</extracomment>
+        <translation>አናሎግ ቲቪ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/src/audiometer.cpp" line="25"/>
+        <source>Audio Level Meter</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AudioMeter)</extracomment>
+        <translation>የድምጽ ደረጃ መለኪያ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/src/audiowarp.cpp" line="25"/>
+        <source>Audio Radial Warp</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AudioWarp)</extracomment>
+        <translation>ራዲያል የድምጽ ማዛባት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cartoon/src/cartoon.cpp" line="25"/>
+        <source>Cartoonify</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cartoon)</extracomment>
+        <translation>ወደ ካርቱን ቀይር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Charify/src/charify.cpp" line="27"/>
+        <source>ASCII art</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Charify)</extracomment>
+        <translation>ASCII ጥበብ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cinema/src/cinema.cpp" line="25"/>
+        <source>Cinema</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cinema)</extracomment>
+        <translation>ሲኒማ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/src/colorfilter.cpp" line="25"/>
+        <source>Color Filter</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorFilter)</extracomment>
+        <translation>የቀለም ማጣሪያ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/src/colorkey.cpp" line="27"/>
+        <source>Color Key</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorKey)</extracomment>
+        <translation>የቀለም ቁልፍ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/src/colorreplace.cpp" line="25"/>
+        <source>Replace Color</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorReplace)</extracomment>
+        <translation>ቀለም ተካ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/src/colortap.cpp" line="25"/>
+        <source>Color from Palette</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorTap)</extracomment>
+        <translation>ከቀለም ስብስብ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/src/colortransform.cpp" line="25"/>
+        <source>Color Matrix Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ColorTransform)</extracomment>
+        <translation>የቀለም ማትሪክስ ለውጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/src/convolve.cpp" line="25"/>
+        <source>Convolve Matrix</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Convolve)</extracomment>
+        <translation>የኮንቮሉሽን ማትሪክስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/src/cube.cpp" line="25"/>
+        <source>Cube</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Cube)</extracomment>
+        <translation>ኩብ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/src/delaygrab.cpp" line="27"/>
+        <source>Delay Grab</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/DelayGrab)</extracomment>
+        <translation>የዘገየ ቀረጻ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/src/denoise.cpp" line="25"/>
+        <source>Denoise</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Denoise)</extracomment>
+        <translation>ጫጫታ አስወግድ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Dice/src/dice.cpp" line="25"/>
+        <source>Dice</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Dice)</extracomment>
+        <translation>ዳይስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/src/discoball.cpp" line="25"/>
+        <source>Disco Ball</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/DiscoBall)</extracomment>
+        <translation>የዲስኮ ኳስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/src/distort.cpp" line="25"/>
+        <source>Distort</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Distort)</extracomment>
+        <translation>አዛባ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/src/dizzy.cpp" line="25"/>
+        <source>Stoned</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Dizzy)</extracomment>
+        <translation>የደነዘዘ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Equalize/src/equalize.cpp" line="25"/>
+        <source>Equalize</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Equalize)</extracomment>
+        <translation>አስተካክል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/src/facedetect.cpp" line="27"/>
+        <source>Face Detection</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FaceDetect)</extracomment>
+        <translation>ፊት መለየት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/src/facetrack.cpp" line="25"/>
+        <source>Face Tracking</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FaceTrack)</extracomment>
+        <translation>ፊት መከታተል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/src/falsecolor.cpp" line="25"/>
+        <source>False Color</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FalseColor)</extracomment>
+        <translation>ሐሰተኛ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/src/fire.cpp" line="27"/>
+        <source>Fire</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Fire)</extracomment>
+        <translation>እሳት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FrameOverlap/src/frameoverlap.cpp" line="25"/>
+        <source>Kung Fu Master</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FrameOverlap)</extracomment>
+        <translation>የኩንግ ፉ ጌታ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/src/freezeframe.cpp" line="27"/>
+        <source>Freeze Frame</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/FreezeFrame)</extracomment>
+        <translation>ፍሬም አቁም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/src/glitch.cpp" line="25"/>
+        <source>Glitch</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Glitch)</extracomment>
+        <translation>ግሊች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/src/halftone.cpp" line="25"/>
+        <source>Dithering</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Halftone)</extracomment>
+        <translation>ዲተሪንግ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/src/hypnotic.cpp" line="27"/>
+        <source>Hypnotic</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Hypnotic)</extracomment>
+        <translation>ሂፕኖቲክ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Implode/src/implode.cpp" line="25"/>
+        <source>Implode</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Implode)</extracomment>
+        <translation>ወደ ውስጥ አጠቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/src/kaleidoscope.cpp" line="25"/>
+        <source>Kaleidoscope</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Kaleidoscope)</extracomment>
+        <translation>ካሌይዶስኮፕ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/src/lensdistortion.cpp" line="25"/>
+        <source>Lens Distortion</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/LensDistortion)</extracomment>
+        <translation>የሌንስ ማዛባት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/src/life.cpp" line="25"/>
+        <source>Life Game</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Life)</extracomment>
+        <translation>የሕይወት ጨዋታ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LocalStreaming/ffmpeg/src/localstreamingffmpeg.cpp" line="25"/>
+        <source>Local video streaming using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (LocalStreaming/Framework/FFmpegLocal)</extracomment>
+        <translation>FFmpeg በመጠቀም አካባቢያዊ ቪዲዮ ማሰራጨት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Matrix/src/matrix.cpp" line="25"/>
+        <source>Matrix</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Matrix)</extracomment>
+        <translation>ማትሪክስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/src/matrixtransform.cpp" line="25"/>
+        <source>Matrix Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/MatrixTransform)</extracomment>
+        <translation>የማትሪክስ ለውጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/src/nervous.cpp" line="25"/>
+        <source>Nervous</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Nervous)</extracomment>
+        <translation>መንቀጥቀጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/OilPaint/src/oilpaint.cpp" line="25"/>
+        <source>Oil Paint</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/OilPaint)</extracomment>
+        <translation>የዘይት ቀለም ሥዕል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Otsu/src/otsu.cpp" line="25"/>
+        <source>Otsu threshold</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Otsu)</extracomment>
+        <translation>የOtsu ገደብ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/src/photocopy.cpp" line="25"/>
+        <source>PhotoCopy</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/PhotoCopy)</extracomment>
+        <translation>ፎቶ ኮፒ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Quark/src/quark.cpp" line="25"/>
+        <source>Quark</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Quark)</extracomment>
+        <translation>ኳርክ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/src/radar.cpp" line="25"/>
+        <source>Radar</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Radar)</extracomment>
+        <translation>ራዳር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radiactive/src/radiactive.cpp" line="27"/>
+        <source>Radiactivity</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Radiactive)</extracomment>
+        <translation>ሬዲዮአክቲቪቲ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/src/ripple.cpp" line="27"/>
+        <source>Water</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Ripple)</extracomment>
+        <translation>ውሃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Saturated/src/saturated.cpp" line="25"/>
+        <source>Saturated Colors</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Saturated)</extracomment>
+        <translation>የተጠናከሩ ቀለሞች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/src/scanlines.cpp" line="25"/>
+        <source>Scan Lines</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ScanLines)</extracomment>
+        <translation>የስካን መስመሮች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/src/shagadelic.cpp" line="25"/>
+        <source>Psychedelic</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Shagadelic)</extracomment>
+        <translation>ሳይኬዴሊክ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Streaming/ffmpeg/src/videostreamingffmpeg.cpp" line="25"/>
+        <source>FFmpeg video streaming</source>
+        <extracomment>Name of the plugin or video effect (VideoStreaming/Framework/FFmpeg)</extracomment>
+        <translation>FFmpeg የቪዲዮ ስርጭት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Swirl/src/swirl.cpp" line="25"/>
+        <source>Swirl</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Swirl)</extracomment>
+        <translation>አዙሪት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/src/temple.cpp" line="25"/>
+        <source>Temple</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Temple)</extracomment>
+        <translation>ቤተ መቅደስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/src/tetromino.cpp" line="25"/>
+        <source>Tetromino</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Tetromino)</extracomment>
+        <translation>ቴትሮሚኖ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Warhol/src/warhol.cpp" line="25"/>
+        <source>Warhol</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Warhol)</extracomment>
+        <translation>ዋርሆል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/src/warp.cpp" line="25"/>
+        <source>Warp</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Warp)</extracomment>
+        <translation>ማዛባት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/src/wave.cpp" line="25"/>
+        <source>Wave</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Wave)</extracomment>
+        <translation>ሞገድ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AdjustHSL/src/adjusthsl.cpp" line="25"/>
+        <source>Adjust HSL</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AdjustHSL)</extracomment>
+        <translation>HSL አስተካክል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/src/aspectratio.cpp" line="25"/>
+        <source>Aspect ratio</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/AspectRatio)</extracomment>
+        <translation>የምጥጥን ሬሾ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/alsa/src/plugin.cpp" line="25"/>
+        <source>Capture audio using ALSA</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/ALSA)</extracomment>
+        <translation>ALSA በመጠቀም ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/androidaudio/src/plugin.cpp" line="25"/>
+        <source>Play and capture audio using Android JNI Audio API</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/AndroidJNI)</extracomment>
+        <translation>Android JNI Audio API በመጠቀም ድምጽ አጫውትና ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/audiodevice.cpp" line="25"/>
+        <source>Capture audio from system devices</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice)</extracomment>
+        <translation>ከስርዓት መሣሪያዎች ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/ndkaudio/src/plugin.cpp" line="25"/>
+        <source>Play and capture audio using Android NDK Audio API</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/NDKAudio)</extracomment>
+        <translation>Android NDK Audio API በመጠቀም ድምጽ አጫውትና ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/pipewire/src/plugin.cpp" line="27"/>
+        <source>Capture audio using PipeWire</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PipeWire)</extracomment>
+        <translation>PipeWire በመጠቀም ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/portaudio/src/plugin.cpp" line="25"/>
+        <source>Capture audio using PortAudio</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PortAudio)</extracomment>
+        <translation>PortAudio በመጠቀም ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/pulseaudio/src/plugin.cpp" line="25"/>
+        <source>Capture audio using PulseAudio</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/PulseAudio)</extracomment>
+        <translation>PulseAudio በመጠቀም ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/AudioDevice/src/wasapi/src/plugin.cpp" line="25"/>
+        <source>Capture audio using WASAPI</source>
+        <extracomment>Name of the plugin or video effect (AudioSource/AudioDevice/Impl/WASAPI)</extracomment>
+        <translation>WASAPI በመጠቀም ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Blur/src/blur.cpp" line="25"/>
+        <source>Blur</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Blur)</extracomment>
+        <translation>አደብዝዝ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ChangeHSL/src/changehsl.cpp" line="25"/>
+        <source>HSL Transform</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/ChangeHSL)</extracomment>
+        <translation>HSL ለውጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Audio/Encoders/ffmpeg/src/audioencoderffmpeg.cpp" line="25"/>
+        <source>FFmpeg audio encoders</source>
+        <extracomment>Name of the plugin or video effect (AudioEncoder/Framework/FFmpeg)</extracomment>
+        <translation>የFFmpeg ድምጽ ኢንኮደሮች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Format/Muxers/ffmpeg/src/videomuxerffmpeg.cpp" line="25"/>
+        <source>FFmpeg video muxer</source>
+        <extracomment>Name of the plugin or video effect (VideoMuxer/Framework/FFmpeg)</extracomment>
+        <translation>የFFmpeg ቪዲዮ ሙክሰር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Codecs/Video/Encoders/ffmpeg/src/videoencoderffmpeg.cpp" line="25"/>
+        <source>FFmpeg video encoders</source>
+        <extracomment>Name of the plugin or video effect (VideoEncoder/Framework/FFmpeg)</extracomment>
+        <translation>የFFmpeg ቪዲዮ ኢንኮደሮች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/src/colorsrc.cpp" line="25"/>
+        <source>Use a solid color as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/ColorSrc)</extracomment>
+        <translation>ጠንካራ ቀለምን እንደ ምንጭ ተጠቀም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Contrast/src/contrast.cpp" line="25"/>
+        <source>Contrast</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Contrast)</extracomment>
+        <translation>ንጽጽር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Crop/src/crop.cpp" line="25"/>
+        <source>Crop</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Crop)</extracomment>
+        <translation>ቁረጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/desktopcapture.cpp" line="25"/>
+        <source>Capture video frames from the screen</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture)</extracomment>
+        <translation>ከማያ ገጹ የቪዲዮ ፍሬሞችን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/ffmpeg/src/plugin.cpp" line="27"/>
+        <source>Capture screen using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/FFmpeg)</extracomment>
+        <translation>FFmpeg በመጠቀም ማያ ገጹን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/pipewire/src/plugin.cpp" line="28"/>
+        <source>Capture screen using PipeWire framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/PipeWire)</extracomment>
+        <translation>PipeWire ማዕቀፍ በመጠቀም ማያ ገጹን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/qtscreen/src/plugin.cpp" line="25"/>
+        <source>Capture screen using Qt framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/QtScreen)</extracomment>
+        <translation>Qt ማዕቀፍ በመጠቀም ማያ ገጹን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/wlroots/src/plugin.cpp" line="29"/>
+        <source>Capture screen on wlroots-based Wayland compositors using wlr-screencopy protocol</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/wlroots)</extracomment>
+        <translation>wlr-screencopy ፕሮቶኮልን በመጠቀም wlroots ላይ በተመሠረቱ የWayland ኮምፖዚተሮች ላይ ማያ ገጹን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/DesktopCapture/src/xlib/src/plugin.cpp" line="31"/>
+        <source>Capture screen using Xlib</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/DesktopCapture/Impl/Xlib)</extracomment>
+        <translation>Xlib በመጠቀም ማያ ገጹን ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Edge/src/edge.cpp" line="25"/>
+        <source>Edge Detection</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Edge)</extracomment>
+        <translation>ጠርዝ መለየት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Emboss/src/emboss.cpp" line="25"/>
+        <source>Emboss</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Emboss)</extracomment>
+        <translation>እፎይታ ስጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/FillAudioGaps/src/fillaudiogaps.cpp" line="25"/>
+        <source>Fill audio frames with the missing samples</source>
+        <extracomment>Name of the plugin or video effect (AudioFilter/FillAudioGaps)</extracomment>
+        <translation>የጎደሉ ናሙናዎችን በድምጽ ፍሬሞች ሙላ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Flip/src/flip.cpp" line="25"/>
+        <source>Flip</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Flip)</extracomment>
+        <translation>ገልብጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Gamma/src/gamma.cpp" line="25"/>
+        <source>Gamma</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Gamma)</extracomment>
+        <translation>ጋማ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/GrayScale/src/grayscale.cpp" line="25"/>
+        <source>Black &amp; White</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/GrayScale)</extracomment>
+        <translation>ጥቁር እና ነጭ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ImageSrc/src/imagesrc.cpp" line="25"/>
+        <source>Use a static picture as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/ImageSrc)</extracomment>
+        <translation>ቋሚ ምስልን እንደ ምንጭ ተጠቀም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Invert/src/invert.cpp" line="25"/>
+        <source>Invert</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Invert)</extracomment>
+        <translation>ገልብጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/MultiSrc/src/ffmpeg/src/plugin.cpp" line="25"/>
+        <source>Capture video and audio from a file using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (MultimediaSource/MultiSrc/Impl/FFmpeg)</extracomment>
+        <translation>FFmpeg በመጠቀም ከፋይል ቪዲዮና ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/MultiSrc/src/multisrc.cpp" line="25"/>
+        <source>Capture video and audio from a file</source>
+        <extracomment>Name of the plugin or video effect (MultimediaSource/MultiSrc)</extracomment>
+        <translation>ከፋይል ቪዲዮና ድምጽ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Normalize/src/normalize.cpp" line="25"/>
+        <source>Normalize</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Normalize)</extracomment>
+        <translation>መደበኛ አድርግ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/PacketSync/src/packetsync.cpp" line="25"/>
+        <source>Sort audio and video packets in time</source>
+        <extracomment>Name of the plugin or video effect (Utils/PacketSync)</extracomment>
+        <translation>የድምጽና የቪዲዮ ፓኬቶችን በጊዜ ቅደም ተከተል አስቀምጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Pixelate/src/pixelate.cpp" line="25"/>
+        <source>Pixelate</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Pixelate)</extracomment>
+        <translation>ፒክሰል አድርግ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="25"/>
+        <source>AVX optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/AVX)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት AVX ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="27"/>
+        <source>AVX2 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/AVX2)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት AVX2 ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="29"/>
+        <source>MMX optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/MMX)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት MMX ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="31"/>
+        <source>NEON optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/NEON)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት NEON ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="33"/>
+        <source>RISC-V Vector Extension optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/RVV)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት RISC-V Vector Extension ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="35"/>
+        <source>SSE optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት SSE ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="37"/>
+        <source>SSE2 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE2)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት SSE2 ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="39"/>
+        <source>SSE4.1 optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SSE4.1)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት SSE4.1 ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SimdCore/commons/plugin.cpp" line="41"/>
+        <source>SVE optimizations for the core library</source>
+        <extracomment>Name of the plugin or video effect (SimdOptimizations/Core/Impl/SVE)</extracomment>
+        <translation>ለዋናው ቤተ መጻሕፍት SVE ማሻሻያዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/SwapRB/src/swaprb.cpp" line="25"/>
+        <source>Swap red and blue</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/SwapRB)</extracomment>
+        <translation>ቀይና ሰማያዊ ቀያይር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Temperature/src/temperature.cpp" line="25"/>
+        <source>Temperature</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Temperature)</extracomment>
+        <translation>ሙቀት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/src/textsrc.cpp" line="27"/>
+        <source>Use styled text as a source</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/TextSrc)</extracomment>
+        <translation>ቅጥ ያለውን ጽሑፍ እንደ ምንጭ ተጠቀም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/androidcamera/src/plugin.cpp" line="25"/>
+        <source>Capture video using Android JNI Camera API</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/AndroidJNI)</extracomment>
+        <translation>Android JNI Camera API በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/dshow/src/plugin.cpp" line="25"/>
+        <source>Capture video using DirectShow</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/DirectShow)</extracomment>
+        <translation>DirectShow በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/mediafoundation/src/plugin.cpp" line="25"/>
+        <source>Capture video using Microsoft Media Foundation</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/MicrosoftMediaFoundation)</extracomment>
+        <translation>Microsoft Media Foundation በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/ndkcamera/src/plugin.cpp" line="25"/>
+        <source>Capture video using Android NDK Camera API</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/AndroidNDK)</extracomment>
+        <translation>Android NDK Camera API በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/pipewire/src/plugin.cpp" line="27"/>
+        <source>Capture video using PipeWire</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/PipeWire)</extracomment>
+        <translation>PipeWire በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/qtcamera/src/plugin.cpp" line="25"/>
+        <source>Capture camera using Qt framework</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/QtCamera)</extracomment>
+        <translation>Qt ማዕቀፍ በመጠቀም ካሜራ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/v4l2sys/src/plugin.cpp" line="25"/>
+        <source>Capture video using V4L2</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/V4L2)</extracomment>
+        <translation>V4L2 በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/capture/v4l2sys/src/plugin.cpp" line="27"/>
+        <source>Capture video using V4L2 with wrapper library</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Impl/libV4L2)</extracomment>
+        <translation>V4L2 ከመጠቅለያ ቤተ መጻሕፍት ጋር በመጠቀም ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/convert/ffmpeg/src/plugin.cpp" line="25"/>
+        <source>Convert video frames using FFmpeg</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture/Convert/FFmpeg)</extracomment>
+        <translation>FFmpeg በመጠቀም የቪዲዮ ፍሬሞችን ቀይር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/videocapture.cpp" line="25"/>
+        <source>Capture video from a camera</source>
+        <extracomment>Name of the plugin or video effect (VideoSource/CameraCapture)</extracomment>
+        <translation>ከካሜራ ቪዲዮ ቅረጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Vignette/src/vignette.cpp" line="25"/>
+        <source>Vignette</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Vignette)</extracomment>
+        <translation>ቪኔት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/akvcam/src/plugin.cpp" line="25"/>
+        <source>Create a virtual camera using akvcam driver</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera/Impl/AkVCam)</extracomment>
+        <translation>akvcam ድራይቨርን በመጠቀም ምናባዊ ካሜራ ፍጠር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/v4l2lb/src/plugin.cpp" line="25"/>
+        <source>Create a virtual camera using v4l2loopback driver</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera/Impl/v4l2loopback)</extracomment>
+        <translation>v4l2loopback ድራይቨርን በመጠቀም ምናባዊ ካሜራ ፍጠር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/VirtualCamera/src/virtualcamera.cpp" line="27"/>
+        <source>Create a virtual camera to share with other programs</source>
+        <extracomment>Name of the plugin or video effect (VideoSink/VirtualCamera)</extracomment>
+        <translation>ከሌሎች ፕሮግራሞች ጋር ለመጋራት ምናባዊ ካሜራ ፍጠር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/src/zoom.cpp" line="25"/>
+        <source>Zoom</source>
+        <extracomment>Name of the plugin or video effect (VideoFilterGL/Zoom)</extracomment>
+        <translation>አጉላ</translation>
+    </message>
+</context>
+<context>
     <name>PluginsPathItem</name>
     <message>
         <location filename="../qml/PluginsPathItem.qml" line="52"/>
@@ -1442,172 +2480,300 @@
         <translation>የ %1 አዲስ ቅጂ ይክፈቱ።</translation>
     </message>
     <message>
-        <location filename="../../src/recording.cpp" line="1512"/>
+        <location filename="../../src/recording.cpp" line="1200"/>
         <source>%1/Video %2.%3</source>
         <translation>%1/ቪዲዮ %2.%3</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="724"/>
+        <location filename="../../src/videolayer.cpp" line="1140"/>
         <source>3GP Video</source>
         <translation>3GP ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="725"/>
+        <location filename="../../src/videolayer.cpp" line="1141"/>
         <source>AVI Video</source>
         <translation>AVI ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="726"/>
+        <location filename="../../src/videolayer.cpp" line="1142"/>
         <source>Windows Bitmap</source>
         <translation>ዊንዶውስ ቢትማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="727"/>
+        <location filename="../../src/videolayer.cpp" line="1143"/>
         <source>Microsoft Windows Cursor</source>
         <translation>ማይክሮሶፍት ዊንዶውስ ከርሰር</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="729"/>
+        <location filename="../../src/videolayer.cpp" line="1145"/>
         <source>Flash Video</source>
         <extracomment>Adobe FLV Flash video</extracomment>
         <translation>ፍላሽ ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="730"/>
+        <location filename="../../src/videolayer.cpp" line="1146"/>
         <source>Animated GIF</source>
         <translation>አኒሜትድ GIF</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="731"/>
+        <location filename="../../src/videolayer.cpp" line="1147"/>
         <source>Graphic Interchange Format</source>
         <translation>ግራፊክ ኢንተርቼንጅ ፎርማት</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="732"/>
+        <location filename="../../src/videolayer.cpp" line="1148"/>
         <source>Apple Icon Image</source>
         <translation>አፕል አይኮን ምስል</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="733"/>
+        <location filename="../../src/videolayer.cpp" line="1149"/>
         <source>Microsoft Windows Icon</source>
         <translation>ማይክሮሶፍት ዊንዶውስ አይኮን</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="734"/>
+        <location filename="../../src/videolayer.cpp" line="1150"/>
         <source>Joint Photographic Experts Group</source>
         <translation>ጆይንት ፎቶግራፊክ ኤክስፐርትስ ግሩፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="735"/>
+        <location filename="../../src/videolayer.cpp" line="1151"/>
         <source>MKV Video</source>
         <translation>MKV ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="736"/>
+        <location filename="../../src/videolayer.cpp" line="1152"/>
         <source>Animated PNG</source>
         <translation>አኒሜትድ PNG</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="737"/>
+        <location filename="../../src/videolayer.cpp" line="1153"/>
         <source>Multiple-image Network Graphics</source>
         <translation>ብዙ-ምስል ኔትዎርክ ግራፊክስ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="738"/>
+        <location filename="../../src/videolayer.cpp" line="1154"/>
         <source>QuickTime Video</source>
         <translation>ኩዊክታይም ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="739"/>
+        <location filename="../../src/videolayer.cpp" line="1155"/>
         <source>MP4 Video</source>
         <translation>MP4 ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="740"/>
+        <location filename="../../src/videolayer.cpp" line="1156"/>
         <source>MPEG Video</source>
         <translation>MPEG ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="741"/>
+        <location filename="../../src/videolayer.cpp" line="1157"/>
         <source>Ogg Video</source>
         <translation>Ogg ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="742"/>
+        <location filename="../../src/videolayer.cpp" line="1158"/>
         <source>Portable Bitmap</source>
         <translation>ፖርታብል ቢትማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="743"/>
+        <location filename="../../src/videolayer.cpp" line="1159"/>
         <source>Portable Graymap</source>
         <translation>ፖርታብል ግሬይማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="744"/>
+        <location filename="../../src/videolayer.cpp" line="1160"/>
         <source>Portable Network Graphics</source>
         <translation>ፖርታብል ኔትዎርክ ግራፊክስ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="745"/>
+        <location filename="../../src/videolayer.cpp" line="1161"/>
         <source>Portable Pixmap</source>
         <translation>ፖርታብል ፒክስማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="747"/>
+        <location filename="../../src/videolayer.cpp" line="1163"/>
         <source>RealMedia Video</source>
         <extracomment>Don&apos;t translate &quot;RealMedia&quot;, leave it as is.</extracomment>
         <translation>RealMedia ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="748"/>
+        <location filename="../../src/videolayer.cpp" line="1164"/>
         <source>Scalable Vector Graphics</source>
         <translation>ስኬላብል ቬክተር ግራፊክስ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="749"/>
+        <location filename="../../src/videolayer.cpp" line="1165"/>
         <source>Truevision TGA</source>
         <translation>ትሩቪዥን TGA</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="750"/>
+        <location filename="../../src/videolayer.cpp" line="1166"/>
         <source>Tagged Image File Format</source>
         <translation>ታግድ አይምጅ ፋይል ፎርማት</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="751"/>
+        <location filename="../../src/videolayer.cpp" line="1167"/>
         <source>DVD Video</source>
         <translation>DVD ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="752"/>
+        <location filename="../../src/videolayer.cpp" line="1168"/>
         <source>Wireless Bitmap</source>
         <translation>ዋየርሌስ ቢትማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="753"/>
+        <location filename="../../src/videolayer.cpp" line="1169"/>
         <source>WebM Video</source>
         <translation>WebM ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="754"/>
+        <location filename="../../src/videolayer.cpp" line="1170"/>
         <source>WebP</source>
         <translation>WebP</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="756"/>
+        <location filename="../../src/videolayer.cpp" line="1172"/>
         <source>Windows Media Video</source>
         <extracomment>Also known as WMV, is a video file format.</extracomment>
         <translation>ዊንዶውስ ሚዲያ ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="757"/>
+        <location filename="../../src/videolayer.cpp" line="1173"/>
         <source>X11 Bitmap</source>
         <translation>X11 ቢትማፕ</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="758"/>
+        <location filename="../../src/videolayer.cpp" line="1174"/>
         <source>X11 Pixmap</source>
         <translation>X11 ፒክስማፕ</translation>
+    </message>
+    <message>
+        <location filename="../../src/videolayer.cpp" line="1409"/>
+        <source>Text</source>
+        <translation>ጽሑፍ</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="184"/>
+        <source>Cannot create %1</source>
+        <translation>%1ን መፍጠር አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="200"/>
+        <source>Cannot make %1 executable</source>
+        <translation>%1ን ሊፈጸም የሚችል ማድረግ አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="213"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="259"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="276"/>
+        <location filename="../../src/dailybuildinstaller.cpp" line="293"/>
+        <source>Cannot start the installer %1</source>
+        <translation>ጫኚውን %1 ማስጀመር አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="236"/>
+        <source>Cannot share %1 with the installer</source>
+        <translation>%1ን ከጫኚው ጋር ማጋራት አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuildinstaller.cpp" line="303"/>
+        <source>Cannot find %1</source>
+        <translation>%1ን ማግኘት አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="169"/>
+        <source>Invalid download address</source>
+        <translation>ልክ ያልሆነ የማውረጃ አድራሻ</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="176"/>
+        <source>You are not signed in</source>
+        <translation>አልገቡም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="235"/>
+        <source>Cannot write the downloaded file: %1</source>
+        <translation>የወረደውን ፋይል መጻፍ አልተቻለም፦ %1</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="242"/>
+        <source>The file is too large</source>
+        <translation>ፋይሉ በጣም ትልቅ ነው</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="268"/>
+        <source>Invalid redirection</source>
+        <translation>ልክ ያልሆነ ማዘዋወር</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="275"/>
+        <source>Refusing an insecure redirection</source>
+        <translation>ደህንነቱ ያልተጠበቀ ማዘዋወር ተከልክሏል</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="288"/>
+        <source>Your account has no access to this build</source>
+        <translation>መለያዎ ወደዚህ ግንባታ መዳረሻ የለውም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="301"/>
+        <source>The downloaded file has an unexpected size</source>
+        <translation>የወረደው ፋይል ያልተጠበቀ መጠን አለው</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="311"/>
+        <source>The downloaded file is corrupt (checksum mismatch)</source>
+        <translation>የወረደው ፋይል ተበላሽቷል (የቼክሰም አለመዛመድ)</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubassetdownloader.cpp" line="323"/>
+        <source>Cannot save the file as %1</source>
+        <translation>ፋይሉን እንደ %1 ማስቀመጥ አልተቻለም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="333"/>
+        <location filename="../../src/githubauth.cpp" line="389"/>
+        <source>The code expired, please try again</source>
+        <translation>ኮዱ ጊዜው አልፎበታል፤ እባክዎ እንደገና ይሞክሩ</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="369"/>
+        <location filename="../../src/githubauth.cpp" line="418"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="420"/>
+        <source>Invalid response from GitHub</source>
+        <translation>ከGitHub የመጣ ልክ ያልሆነ ምላሽ</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubauth.cpp" line="392"/>
+        <source>Authorization was denied</source>
+        <translation>ፈቃድ ተከልክሏል</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="427"/>
+        <source>The daily build for this platform is not available right now</source>
+        <translation>ለዚህ መድረክ ዕለታዊ ግንባታ አሁን አይገኝም</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="456"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="532"/>
+        <source>Your GitHub session expired, please sign in again</source>
+        <translation>የGitHub ክፍለ ጊዜዎ ጊዜው አልፎበታል፤ እባክዎ እንደገና ይግቡ።</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="465"/>
+        <source>GitHub rate limit reached, try again later</source>
+        <translation>የGitHub የጥያቄ ገደብ ደርሷል፤ ቆይተው እንደገና ይሞክሩ</translation>
+    </message>
+    <message>
+        <location filename="../../src/githubdailybuilds.cpp" line="468"/>
+        <location filename="../../src/githubdailybuilds.cpp" line="476"/>
+        <source>Your account has no access to the daily builds</source>
+        <translation>መለያዎ ወደ ዕለታዊ ግንባታዎች መዳረሻ የለውም</translation>
+    </message>
+    <message>
+        <location filename="../../src/dailybuilds.cpp" line="416"/>
+        <source>Allow Webcamoid to install apps in the Android settings that just opened, then try again.</source>
+        <translation>በተከፈተው የAndroid ቅንብሮች ውስጥ Webcamoid መተግበሪያዎችን እንዲጭን ይፍቀዱለት፤ ከዚያ እንደገና ይሞክሩ።</translation>
     </message>
 </context>
 <context>
@@ -1621,42 +2787,37 @@
 <context>
     <name>SettingsMenu</name>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="60"/>
+        <location filename="../qml/SettingsMenu.qml" line="64"/>
         <source>Video</source>
         <translation>ቪዲዮ</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="66"/>
+        <location filename="../qml/SettingsMenu.qml" line="70"/>
         <source>Audio</source>
         <translation>ኦዲዮ</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="72"/>
-        <source>Effects</source>
-        <translation>ውጤቶች</translation>
-    </message>
-    <message>
-        <location filename="../qml/SettingsMenu.qml" line="78"/>
+        <location filename="../qml/SettingsMenu.qml" line="76"/>
         <source>Preferences</source>
         <translation>ምርጫዎች</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="84"/>
+        <location filename="../qml/SettingsMenu.qml" line="82"/>
         <source>Donate</source>
         <translation>ለግድ</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="90"/>
+        <location filename="../qml/SettingsMenu.qml" line="88"/>
         <source>Help</source>
         <translation>እርዳታ</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="96"/>
+        <location filename="../qml/SettingsMenu.qml" line="94"/>
         <source>About</source>
         <translation>ስለ</translation>
     </message>
     <message>
-        <location filename="../qml/SettingsMenu.qml" line="103"/>
+        <location filename="../qml/SettingsMenu.qml" line="101"/>
         <source>Play sources</source>
         <translation>ምንጮችን ይጫወቱ</translation>
     </message>
@@ -1674,163 +2835,82 @@
         <translation>የቪዲዮ ስትሪሚንግን ወደ ብዙ መድረኮች ያዋቅሩ።</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="122"/>
-        <location filename="../qml/Streaming.qml" line="147"/>
-        <source>Streaming quality</source>
-        <translation>የስትሪሚንግ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="200"/>
-        <source>Custom</source>
-        <translation>ብጁ</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="203"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>የቪዲዮ ጥራት: %1×%2 %3 FPS</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="204"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>የቪዲዮ ቢትፍጥነት: %1 Mbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="205"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>የኦዲዮ ናሙና ፍጥነት: %1 kHz</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="206"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>የኦዲዮ ቢትፍጥነት: %1 kbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="214"/>
-        <source>Advanced settings</source>
-        <translation>የላቀ ቅንብሮች</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="229"/>
-        <source>Video quality</source>
-        <translation>የቪዲዮ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="247"/>
-        <source>Output width</source>
-        <translation>የውጤት ስፋት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="270"/>
-        <source>Output height</source>
-        <translation>የውጤት ቁመት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="293"/>
-        <source>Output frame rate</source>
-        <translation>የውጤት የፍሬም ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="316"/>
-        <source>Video bitrate (kbps)</source>
-        <translation>የቪዲዮ ቢትፍጥነት (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="336"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>የቁልፍ ፍሬም እርከን (ሚሊሰከንድ)</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="353"/>
+        <location filename="../qml/Streaming.qml" line="93"/>
         <source>Video codec</source>
         <translation>የቪዲዮ ኮዴክ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="436"/>
-        <source>Audio quality</source>
-        <translation>የኦዲዮ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="454"/>
-        <source>Sample rate</source>
-        <translation>የናሙና ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="477"/>
-        <source>Audio bitrate (kbps)</source>
-        <translation>የኦዲዮ ቢትፍጥነት (kbps)</translation>
-    </message>
-    <message>
-        <location filename="../qml/Streaming.qml" line="498"/>
+        <location filename="../qml/Streaming.qml" line="106"/>
         <source>Audio codec</source>
         <translation>የኦዲዮ ኮዴክ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="521"/>
+        <location filename="../qml/Streaming.qml" line="119"/>
         <source>Streaming platform settings</source>
         <translation>የስትሪሚንግ መድረክ ቅንብሮች</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="532"/>
+        <location filename="../qml/Streaming.qml" line="130"/>
         <source>Platform</source>
         <translation>መድረክ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="540"/>
+        <location filename="../qml/Streaming.qml" line="138"/>
         <source>Add platform</source>
         <translation>መድረክ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="547"/>
+        <location filename="../qml/Streaming.qml" line="145"/>
         <source>Remove platform</source>
         <translation>መድረክ አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="561"/>
+        <location filename="../qml/Streaming.qml" line="159"/>
         <source>Website</source>
         <translation>ድር ጣቢያ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="581"/>
+        <location filename="../qml/Streaming.qml" line="179"/>
         <source>Visit website</source>
         <translation>ድር ጣቢያን ጎብኝ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="596"/>
+        <location filename="../qml/Streaming.qml" line="194"/>
         <source>Streaming URL</source>
         <translation>የስትሪሚንግ URL</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="627"/>
+        <location filename="../qml/Streaming.qml" line="225"/>
         <source>Hide streaming URL</source>
         <translation>የስትሪሚንግ URL ደብቅ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="628"/>
+        <location filename="../qml/Streaming.qml" line="226"/>
         <source>Show streaming URL</source>
         <translation>የስትሪሚንግ URL አሳይ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="647"/>
+        <location filename="../qml/Streaming.qml" line="245"/>
         <source>Streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="680"/>
+        <location filename="../qml/Streaming.qml" line="278"/>
         <source>Hide streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ ደብቅ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="681"/>
+        <location filename="../qml/Streaming.qml" line="279"/>
         <source>Show streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ አሳይ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="700"/>
+        <location filename="../qml/Streaming.qml" line="298"/>
         <source>Streaming configuration help</source>
         <translation>የስትሪሚንግ ውቅር እርዳታ</translation>
     </message>
     <message>
-        <location filename="../qml/Streaming.qml" line="712"/>
+        <location filename="../qml/Streaming.qml" line="310"/>
         <source>Get streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ አግኝ</translation>
     </message>
@@ -1846,57 +2926,57 @@
 <context>
     <name>StreamingPlatformOptions</name>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="60"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="72"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="72"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="84"/>
         <source>Website</source>
         <translation>ድር ጣቢያ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="92"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="104"/>
         <source>Visit website</source>
         <translation>ድር ጣቢያን ጎብኝ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="107"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="119"/>
         <source>Streaming URL</source>
         <translation>የስትሪሚንግ URL</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="138"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="150"/>
         <source>Hide streaming URL</source>
         <translation>የስትሪሚንግ URL ደብቅ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="139"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="151"/>
         <source>Show streaming URL</source>
         <translation>የስትሪሚንግ URL አሳይ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="158"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="170"/>
         <source>Streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="191"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="203"/>
         <source>Hide streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ ደብቅ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="192"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="204"/>
         <source>Show streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ አሳይ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="211"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="223"/>
         <source>Streaming configuration help</source>
         <translation>የስትሪሚንግ ውቅር እርዳታ</translation>
     </message>
     <message>
-        <location filename="../qml/StreamingPlatformOptions.qml" line="223"/>
+        <location filename="../qml/StreamingPlatformOptions.qml" line="235"/>
         <source>Get streaming key</source>
         <translation>የስትሪሚንግ ቁልፍ አግኝ</translation>
     </message>
@@ -1927,22 +3007,22 @@
 <context>
     <name>TableColor</name>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="40"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="40"/>
         <source>Select the new color</source>
         <translation>አዲሱን ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="42"/>
         <source>Color %1</source>
         <translation>ቀለም %1</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="51"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="51"/>
         <source>Remove color</source>
         <translation>ቀለም ያስወግዱ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/TableColor.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/TableColor.qml" line="52"/>
         <source>Remove color %1</source>
         <translation>ቀለም %1 ን ያስወግዱ</translation>
     </message>
@@ -2019,47 +3099,406 @@
         <translation>ፈፅሞ</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="153"/>
+        <location filename="../qml/UpdatesConfig.qml" line="160"/>
         <source>&lt;b&gt;Last updated&lt;/b&gt;: %1</source>
         <translation>&lt;b&gt;መጨረሻ ዝመና&lt;/b&gt;: %1</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="172"/>
+        <location filename="../qml/UpdatesConfig.qml" line="179"/>
         <source>Your version of %1 is outdated. Latest version is &lt;b&gt;%2&lt;/b&gt;.</source>
         <translation>የ %1 ስሪትዎ ጊዜው አልፏል። የቅርብ ጊዜ ስሪት &lt;b&gt;%2&lt;/b&gt; ነው።</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="180"/>
+        <location filename="../qml/UpdatesConfig.qml" line="187"/>
         <source>Upgrade Now!</source>
         <translation>አሁን አልግ!</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="196"/>
+        <location filename="../qml/UpdatesConfig.qml" line="203"/>
         <source>Thanks for using a &lt;b&gt;development version&lt;/b&gt;!&lt;br /&gt;It will be very helpful if you can report any bug and suggestions you have.</source>
         <translation>&lt;b&gt;የልማት ስሪት&lt;/b&gt; ስለተጠቀሙ እናመሰግናለን!&lt;br /&gt;ማንኛውንም ችግር እና ሀሳብ ካለዎት ሪፖርት ብታደርጉ በጣም ጠቃሚ ይሆናል።</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesConfig.qml" line="203"/>
+        <location filename="../qml/UpdatesConfig.qml" line="210"/>
         <source>Report a Bug</source>
         <translation>ችግር ሪፖርት ያድርጉ</translation>
     </message>
 </context>
 <context>
+    <name>UpdatesDailyBuilds</name>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="118"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="123"/>
+        <source>Built on %1</source>
+        <translation>በ%1 ላይ ተገንብቷል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="127"/>
+        <source>commit %1</source>
+        <translation>ኮሚት %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="144"/>
+        <source>Downloading...</source>
+        <translation>በማውረድ ላይ...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="148"/>
+        <source>Update ready to install</source>
+        <translation>ዝማኔው ለመጫን ዝግጁ ነው</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="149"/>
+        <source>Download ready</source>
+        <translation>ማውረዱ ዝግጁ ነው</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="153"/>
+        <source>A newer daily build was skipped</source>
+        <translation>አዲስ ዕለታዊ ግንባታ ተዘሏል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="154"/>
+        <source>New daily build available</source>
+        <translation>አዲስ ዕለታዊ ግንባታ አለ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="157"/>
+        <source>You have the latest daily build</source>
+        <translation>የቅርብ ጊዜውን ዕለታዊ ግንባታ እየተጠቀሙ ነው</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="160"/>
+        <source>You are using a build newer than the daily build</source>
+        <translation>ከዕለታዊ ግንባታው የበለጠ አዲስ ግንባታ እየተጠቀሙ ነው</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="162"/>
+        <source>Latest daily build</source>
+        <translation>የቅርብ ጊዜ ዕለታዊ ግንባታ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="169"/>
+        <source>Never</source>
+        <translation>በፍጹም</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="213"/>
+        <source>Update channel</source>
+        <translation>የዝማኔ ሰርጥ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="222"/>
+        <source>Stable releases</source>
+        <translation>የተረጋጉ ልቀቶች</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="230"/>
+        <source>Recommended for most people. Available to everyone.</source>
+        <translation>ለአብዛኛው ሰው የሚመከር። ለሁሉም ይገኛል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="247"/>
+        <source>Daily builds</source>
+        <translation>ዕለታዊ ግንባታዎች</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="280"/>
+        <source>Sponsors</source>
+        <translation>ስፖንሰሮች</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="290"/>
+        <source>Latest development builds, updated every day. Not a sponsor yet? &lt;a href=&quot;sponsor&quot;&gt;Become a sponsor&lt;/a&gt; to unlock them.</source>
+        <translation>በየቀኑ የሚዘመኑ የቅርብ ጊዜ የልማት ግንባታዎች። ገና ስፖንሰር አልሆኑም? እነዚህን ለመክፈት &lt;a href=&quot;sponsor&quot;&gt;ስፖንሰር ይሁኑ&lt;/a&gt;።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="304"/>
+        <source>GitHub account</source>
+        <translation>የGitHub መለያ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="313"/>
+        <source>Sign in with the GitHub account you sponsor with to download the daily builds.</source>
+        <translation>ዕለታዊ ግንባታዎችን ለማውረድ ስፖንሰር ለማድረግ የሚጠቀሙበትን የGitHub መለያ በመጠቀም ይግቡ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="317"/>
+        <source>Sign in with GitHub</source>
+        <translation>በGitHub ይግቡ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="331"/>
+        <source>Contacting GitHub...</source>
+        <translation>GitHubን በማግኘት ላይ...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="332"/>
+        <source>Open GitHub and enter this code to sign in:</source>
+        <translation>GitHubን ይክፈቱና ለመግባት ይህን ኮድ ያስገቡ፦</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="356"/>
+        <source>Copy code</source>
+        <translation>ኮዱን ቅዳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="365"/>
+        <source>Open GitHub</source>
+        <translation>GitHubን ክፈት</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="384"/>
+        <source>Waiting for authorization... the code expires in %1</source>
+        <translation>ፈቃድን በመጠበቅ ላይ... ኮዱ %1 ውስጥ ያበቃል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="390"/>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="504"/>
+        <source>Cancel</source>
+        <translation>ሰርዝ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="404"/>
+        <source>Signed in with GitHub</source>
+        <translation>በGitHub ገብተዋል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="405"/>
+        <source>Signed in as &lt;b&gt;%1&lt;/b&gt;</source>
+        <translation>እንደ &lt;b&gt;%1&lt;/b&gt; ገብተዋል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="412"/>
+        <source>Sign out</source>
+        <translation>ውጣ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="419"/>
+        <source>This system has no secure storage for credentials, so your session will not be saved. You will have to sign in again the next time you check for updates after restarting Webcamoid.</source>
+        <translation>ይህ ስርዓት ለመግቢያ መረጃዎች ደህንነቱ የተጠበቀ ማከማቻ የለውም፤ ስለዚህ ክፍለ ጊዜዎ አይቀመጥም። Webcamoidን እንደገና ካስነሱ በኋላ ዝማኔዎችን ሲፈትሹ እንደገና መግባት ይኖርብዎታል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="437"/>
+        <source>Make sure you are sponsoring the project and that you accepted the invitation to the private repository. &lt;a href=&quot;sponsor&quot;&gt;Become a sponsor&lt;/a&gt;</source>
+        <translation>ፕሮጀክቱን ስፖንሰር እያደረጉ መሆኑንና ወደ የግል ማከማቻው የተላከውን ግብዣ መቀበልዎን ያረጋግጡ። &lt;a href=&quot;sponsor&quot;&gt;ስፖንሰር ይሁኑ&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="449"/>
+        <source>Daily build</source>
+        <translation>ዕለታዊ ግንባታ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="464"/>
+        <source>Checking for the latest daily build...</source>
+        <translation>የቅርብ ጊዜውን ዕለታዊ ግንባታ በመፈተሽ ላይ...</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="514"/>
+        <source>Download complete and verified. Android will ask you to confirm the installation.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። Android መጫኑን እንዲያረጋግጡ ይጠይቅዎታል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="516"/>
+        <source>Download complete and verified. Webcamoid will close to run the installer.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። ጫኚውን ለማስኬድ Webcamoid ይዘጋል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="518"/>
+        <source>Download complete and verified. The new version will be compiled and installed from a Terminal window, you can keep using Webcamoid meanwhile.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። አዲሱ ስሪት ከTerminal መስኮት ይገነባና ይጫናል፤ በዚህ ጊዜ Webcamoidን መጠቀም ይችላሉ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="520"/>
+        <source>Download complete and verified. Webcamoid will close to run the new version.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። አዲሱን ስሪት ለማስኬድ Webcamoid ይዘጋል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="528"/>
+        <source>The installer is running in Terminal. When the compilation ends, it will ask you to close Webcamoid to finish the installation.</source>
+        <translation>ጫኚው በTerminal ውስጥ እየሰራ ነው። ግንባታው ሲያበቃ ጭነቱን ለመጨረስ Webcamoidን እንዲዘጉ ይጠይቅዎታል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="538"/>
+        <source>Run again</source>
+        <translation>እንደገና አስነሳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="540"/>
+        <source>Install</source>
+        <translation>ጫን</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="541"/>
+        <source>Run</source>
+        <translation>አስነሳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="551"/>
+        <source>Show in folder</source>
+        <translation>በአቃፊ ውስጥ አሳይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="564"/>
+        <source>Download</source>
+        <translation>አውርድ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="573"/>
+        <source>Open downloads page</source>
+        <translation>የማውረጃ ገጹን ክፈት</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="580"/>
+        <source>Skip this build</source>
+        <translation>ይህን ግንባታ ዝለል</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="599"/>
+        <source>&lt;b&gt;Last checked&lt;/b&gt;: %1</source>
+        <translation>&lt;b&gt;ለመጨረሻ ጊዜ የተፈተሸው&lt;/b&gt;፦ %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDailyBuilds.qml" line="605"/>
+        <source>Check now</source>
+        <translation>አሁን ፈትሽ</translation>
+    </message>
+</context>
+<context>
     <name>UpdatesDialog</name>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="30"/>
+        <location filename="../qml/UpdatesDialog.qml" line="42"/>
+        <source>New daily build available!</source>
+        <translation>አዲስ ዕለታዊ ግንባታ አለ!</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="32"/>
         <source>New version available!</source>
         <translation>አዲስ ስሪት ይገኛል!</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="74"/>
+        <location filename="../qml/UpdatesDialog.qml" line="36"/>
+        <source>Downloading the new daily build</source>
+        <translation>አዲሱን ዕለታዊ ግንባታ በማውረድ ላይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="38"/>
+        <source>New daily build ready</source>
+        <translation>አዲሱ ዕለታዊ ግንባታ ዝግጁ ነው</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="40"/>
+        <source>The download failed</source>
+        <translation>ማውረዱ አልተሳካም</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="116"/>
+        <source>%1 MB</source>
+        <translation>%1 MB</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="121"/>
+        <source>%1% of %2</source>
+        <translation>ከ%2 %1%</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="178"/>
+        <source>A new daily build is available (commit %1). Download it now?</source>
+        <translation>አዲስ ዕለታዊ ግንባታ አለ (ኮሚት %1)። አሁን ያውርዱት?</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="180"/>
         <source>Download %1 %2 NOW!</source>
         <translation>%1 %2 አሁን ያውርዱ!</translation>
     </message>
     <message>
-        <location filename="../qml/UpdatesDialog.qml" line="81"/>
+        <location filename="../qml/UpdatesDialog.qml" line="188"/>
+        <source>Downloading and verifying the new build. You can keep using Webcamoid meanwhile.</source>
+        <translation>አዲሱን ግንባታ በማውረድና በማረጋገጥ ላይ ነው። በዚህ ጊዜ Webcamoidን መጠቀም ይችላሉ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="209"/>
+        <source>Download complete and verified. Android will ask you to confirm the installation.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። Android መጫኑን እንዲያረጋግጡ ይጠይቅዎታል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="211"/>
+        <source>Download complete and verified. Webcamoid will close to run the installer.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። ጫኚውን ለማስኬድ Webcamoid ይዘጋል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="213"/>
+        <source>Download complete and verified. The new version will be compiled and installed from a Terminal window, you can keep using Webcamoid meanwhile.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። አዲሱ ስሪት ከTerminal መስኮት ይገነባና ይጫናል፤ በዚህ ጊዜ Webcamoidን መጠቀም ይችላሉ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="215"/>
+        <source>Download complete and verified. Webcamoid will close to run the new version.</source>
+        <translation>ማውረዱ ተጠናቋል እና ተረጋግጧል። አዲሱን ስሪት ለማስኬድ Webcamoid ይዘጋል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="224"/>
+        <source>The installer is running in Terminal. When the compilation ends, it will ask you to close Webcamoid to finish the installation.</source>
+        <translation>ጫኚው በTerminal ውስጥ እየሰራ ነው። ግንባታው ሲያበቃ ጭነቱን ለመጨረስ Webcamoidን እንዲዘጉ ይጠይቅዎታል።</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="252"/>
         <source>Show this dialog next time</source>
         <translation>ይህንን መግቢያ ቀጥሎ አሳይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="276"/>
+        <source>Hide</source>
+        <translation>ደብቅ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="279"/>
+        <source>Run again</source>
+        <translation>እንደገና አስነሳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="284"/>
+        <source>Install</source>
+        <translation>ጫን</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="285"/>
+        <source>Run</source>
+        <translation>አስነሳ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="287"/>
+        <source>Try again</source>
+        <translation>እንደገና ሞክር</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="289"/>
+        <source>Yes</source>
+        <translation>አዎ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="325"/>
+        <source>Cancel</source>
+        <translation>ሰርዝ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="327"/>
+        <source>Later</source>
+        <translation>በኋላ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="329"/>
+        <source>Close</source>
+        <translation>ዝጋ</translation>
+    </message>
+    <message>
+        <location filename="../qml/UpdatesDialog.qml" line="331"/>
+        <source>No</source>
+        <translation>አይ</translation>
     </message>
 </context>
 <context>
@@ -2100,51 +3539,54 @@
     <name>VideoCodecOptions</name>
     <message>
         <location filename="../qml/VideoCodecOptions.qml" line="28"/>
-        <source>Video Codec Options</source>
-        <translation>የቪዲዮ ኮዴክ አማራጮች</translation>
+        <source>Video Encoder Options</source>
+        <translation>የቪዲዮ ኢንኮደር አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="234"/>
-        <source>Video codec</source>
-        <translation>የቪዲዮ ኮዴክ</translation>
+        <location filename="../qml/VideoCodecOptions.qml" line="216"/>
+        <source>Show advanced options</source>
+        <translation>የላቁ አማራጮችን አሳይ</translation>
+    </message>
+</context>
+<context>
+    <name>VideoEffectAudioNotice</name>
+    <message>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="98"/>
+        <source>There is no active video source, this effect needs a video source playing to receive audio.</source>
+        <translation>ንቁ የቪዲዮ ምንጭ የለም። ይህ ተፅዕኖ ድምጽ ለመቀበል በማጫወት ላይ ያለ የቪዲዮ ምንጭ ያስፈልገዋል።</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="251"/>
-        <source>Bitrate</source>
-        <translation>ቢትፍጥነት</translation>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="100"/>
+        <source>There are no audio inputs, please add an audio input for this effect to work.</source>
+        <translation>ምንም የድምጽ ግብዓት የለም። ይህ ተፅዕኖ እንዲሰራ እባክዎ የድምጽ ግብዓት ያክሉ።</translation>
     </message>
     <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="258"/>
-        <source>Bitrate (bits/secs)</source>
-        <translation>ቢትፍጥነት (ቢት/ሰከንድ)</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="268"/>
-        <source>Keyframes stride (ms)</source>
-        <translation>የቁልፍ ፍሬም እርከን (ሚሊሰከንድ)</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="275"/>
-        <source>1000</source>
-        <translation>1000</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoCodecOptions.qml" line="284"/>
-        <source>Advanced options</source>
-        <translation>የላቀ አማራጮች</translation>
+        <location filename="../qml/VideoEffectAudioNotice.qml" line="103"/>
+        <source>This video source is not associated to an audio input, please associate the &lt;a href=&quot;source&quot;&gt;source&lt;/a&gt; to an audio input for this effect to work.</source>
+        <translation>ይህ የቪዲዮ ምንጭ ከድምጽ ግብዓት ጋር አልተያያዘም። ይህ ተፅዕኖ እንዲሰራ &lt;a href=&quot;source&quot;&gt;ምንጩን&lt;/a&gt; ከድምጽ ግብዓት ጋር ያያይዙ።</translation>
     </message>
 </context>
 <context>
     <name>VideoEffectOptions</name>
     <message>
-        <location filename="../qml/VideoEffectOptions.qml" line="56"/>
+        <location filename="../qml/VideoEffectOptions.qml" line="103"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectOptions.qml" line="61"/>
+        <location filename="../qml/VideoEffectOptions.qml" line="108"/>
         <source>Remove %1 video effect</source>
         <translation>የ %1 የቪዲዮ ውጤት ያስወግዱ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectOptions.qml" line="122"/>
+        <source>Reset</source>
+        <translation>ዳግም አስጀምር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectOptions.qml" line="127"/>
+        <source>Reset %1 to default values</source>
+        <translation>%1ን ወደ ነባሪ እሴቶች መልስ</translation>
     </message>
 </context>
 <context>
@@ -2155,12 +3597,12 @@
         <translation>የቪዲዮ ውጤት ያክሉ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsDialog.qml" line="69"/>
+        <location filename="../qml/VideoEffectsDialog.qml" line="117"/>
         <source>Effect</source>
         <translation>ውጤት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsDialog.qml" line="133"/>
+        <location filename="../qml/VideoEffectsDialog.qml" line="186"/>
         <source>Chain effect</source>
         <extracomment>Apply the effect over the other effects.</extracomment>
         <translation>የሰንሰለት ውጤት</translation>
@@ -2169,92 +3611,139 @@
 <context>
     <name>VideoEffectsList</name>
     <message>
-        <location filename="../qml/VideoEffectsList.qml" line="50"/>
+        <location filename="../qml/VideoEffectsList.qml" line="262"/>
         <source>Add effect</source>
         <translation>ውጤት ያክሉ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoEffectsList.qml" line="57"/>
+        <location filename="../qml/VideoEffectsList.qml" line="269"/>
         <source>Remove all effects</source>
         <translation>ሁሉንም ውጤቶች ያስወግዱ</translation>
     </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="284"/>
+        <source>Rotate effects</source>
+        <extracomment>Change the applied effect periodically, one at a time.</extracomment>
+        <translation>ተፅዕኖዎችን አሽከርክር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="306"/>
+        <source>Interval (seconds)</source>
+        <extracomment>Time between each effect change.</extracomment>
+        <translation>ክፍተት (ሰከንዶች)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="332"/>
+        <source>Mode</source>
+        <extracomment>How the next effect is chosen.</extracomment>
+        <translation>ሁነታ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="339"/>
+        <source>Random</source>
+        <extracomment>The next effect is chosen at random.</extracomment>
+        <translation>በዘፈቀደ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoEffectsList.qml" line="341"/>
+        <source>Sequential</source>
+        <extracomment>The effects are applied one after another, in order.</extracomment>
+        <translation>በቅደም ተከተል</translation>
+    </message>
 </context>
 <context>
-    <name>VideoFormatOptions</name>
+    <name>VideoInputAddCamera</name>
     <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="28"/>
-        <source>Video Format Options</source>
-        <translation>የቪዲዮ ቅርጸት አማራጮች</translation>
+        <location filename="../qml/VideoInputAddCamera.qml" line="30"/>
+        <source>Select the camera to add</source>
+        <translation>የሚጨመረውን ካሜራ ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="208"/>
-        <source>File format</source>
-        <translation>የፋይል ቅርጸት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoFormatOptions.qml" line="223"/>
-        <source>Advanced options</source>
-        <translation>የላቀ አማራጮች</translation>
+        <location filename="../qml/VideoInputAddCamera.qml" line="55"/>
+        <source>Camera</source>
+        <translation>ካሜራ</translation>
     </message>
 </context>
 <context>
     <name>VideoInputAddEdit</name>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="185"/>
-        <source>URL</source>
-        <translation>URL</translation>
+        <location filename="../qml/VideoInputAddEdit.qml" line="97"/>
+        <source>Rename text source</source>
+        <translation>የጽሑፍ ምንጭን እንደገና ሰይም</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="124"/>
-        <location filename="../qml/VideoInputAddEdit.qml" line="169"/>
-        <source>Description</source>
-        <translation>መግለጫ</translation>
+        <location filename="../qml/VideoInputAddEdit.qml" line="103"/>
+        <source>Leave empty to use the color</source>
+        <translation>ቀለሙን ለመጠቀም ባዶ ይተዉት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="82"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="104"/>
+        <source>Rename color source</source>
+        <translation>የቀለም ምንጭን እንደገና ሰይም</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="108"/>
         <source>Edit media file source</source>
-        <translation>የሚዲያ ፋይል ምንጭ አርትዕ</translation>
+        <translation>የሚዲያ ፋይል ምንጭን አርትዕ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="86"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="112"/>
         <source>Edit media URL source</source>
-        <translation>የሚዲያ URL ምንጭ አርትዕ</translation>
+        <translation>የሚዲያ URL ምንጭን አርትዕ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="90"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="116"/>
         <source>Add media file source</source>
         <translation>የሚዲያ ፋይል ምንጭ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="91"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="117"/>
         <source>Add media URL source</source>
         <translation>የሚዲያ URL ምንጭ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="130"/>
-        <location filename="../qml/VideoInputAddEdit.qml" line="175"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="151"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="198"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="243"/>
+        <source>Description</source>
+        <translation>መግለጫ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="157"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="204"/>
         <source>Source title</source>
         <translation>የምንጭ ርዕስ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="140"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="167"/>
         <source>Path</source>
         <translation>መንገድ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="148"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="177"/>
         <source>File path</source>
         <translation>የፋይል መንገድ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="149"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="178"/>
         <source>Search file to use as source</source>
-        <translation>እንደ ምንጭ ለመጠቀም ፋይል ይፈልጉ</translation>
+        <translation>እንደ ምንጭ የሚጠቀምበትን ፋይል ፈልግ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputAddEdit.qml" line="234"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="214"/>
+        <source>URL</source>
+        <translation>URL</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="96"/>
+        <location filename="../qml/VideoInputAddEdit.qml" line="249"/>
+        <source>Leave empty to use the text</source>
+        <translation>ጽሑፉን ለመጠቀም ባዶ ይተዉት</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputAddEdit.qml" line="309"/>
         <source>Choose the file to add as source</source>
-        <translation>እንደ ምንጭ ለመጨመር ፋይል ይምረጡ</translation>
+        <translation>እንደ ምንጭ የሚጨመረውን ፋይል ይምረጡ</translation>
     </message>
 </context>
 <context>
@@ -2286,68 +3775,178 @@
 <context>
     <name>VideoInputOptions</name>
     <message>
-        <location filename="../qml/VideoInputOptions.qml" line="61"/>
+        <location filename="../qml/VideoInputOptions.qml" line="69"/>
+        <source>None</source>
+        <translation>ምንም</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="82"/>
+        <source>%1 (not available)</source>
+        <translation>%1 (አይገኝም)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="136"/>
+        <source>Rename</source>
+        <translation>እንደገና ሰይም</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="137"/>
         <source>Edit</source>
         <translation>አርትዕ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputOptions.qml" line="74"/>
+        <location filename="../qml/VideoInputOptions.qml" line="151"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="166"/>
+        <source>Manage source effects</source>
+        <translation>የምንጭ ተፅዕኖዎችን አስተዳድር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="178"/>
+        <source>Opacity</source>
+        <translation>ግልጽነት</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="196"/>
+        <source>Source opacity</source>
+        <translation>የምንጭ ግልጽነት</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="207"/>
+        <source>Aspect ratio mode</source>
+        <translation>የምጥጥን ሬሾ ሁነታ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="209"/>
+        <source>Ignore</source>
+        <translation>ተወው</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="210"/>
+        <source>Keep</source>
+        <translation>አቆይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="211"/>
+        <source>Keep by expanding</source>
+        <translation>በማስፋት አቆይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputOptions.qml" line="255"/>
+        <source>Associated audio device</source>
+        <translation>የተያያዘ የድምጽ መሣሪያ</translation>
     </message>
 </context>
 <context>
     <name>VideoInputs</name>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="105"/>
-        <source>Configure source</source>
-        <translation>ምንጭ ያዋቅሩ</translation>
+        <location filename="../qml/VideoInputs.qml" line="103"/>
+        <source>Camera</source>
+        <translation>ካሜራ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="63"/>
+        <location filename="../qml/VideoInputs.qml" line="105"/>
+        <source>Screen</source>
+        <translation>ማያ ገጽ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="107"/>
+        <source>Image</source>
+        <translation>ምስል</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="109"/>
+        <source>Video</source>
+        <translation>ቪዲዮ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="111"/>
+        <source>Text</source>
+        <translation>ጽሑፍ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="113"/>
+        <source>Color</source>
+        <translation>ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="115"/>
+        <source>Unknown</source>
+        <translation>ያልታወቀ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="134"/>
         <source>Add source</source>
         <translation>ምንጭ ያክሉ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="76"/>
+        <location filename="../qml/VideoInputs.qml" line="146"/>
+        <source>Add camera</source>
+        <translation>ካሜራ ጨምር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="154"/>
         <source>Add screen</source>
         <translation>ማያ ገጽ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="77"/>
+        <location filename="../qml/VideoInputs.qml" line="155"/>
         <source>Add screen source</source>
         <translation>የማያ ገጽ ምንጭ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="83"/>
+        <location filename="../qml/VideoInputs.qml" line="162"/>
         <source>Add window</source>
         <translation>መስኮት ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="91"/>
+        <location filename="../qml/VideoInputs.qml" line="171"/>
         <source>Add media file</source>
         <translation>የሚዲያ ፋይል ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="97"/>
+        <location filename="../qml/VideoInputs.qml" line="177"/>
         <source>Add media URL</source>
         <translation>የሚዲያ URL ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoInputs.qml" line="117"/>
-        <source>No cameras found</source>
-        <translation>ካሜራ አልተገኘም</translation>
+        <location filename="../qml/VideoInputs.qml" line="183"/>
+        <source>Add text</source>
+        <translation>ጽሑፍ ጨምር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="189"/>
+        <source>Add color</source>
+        <translation>ቀለም ጨምር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="205"/>
+        <source>Manage canvas effects</source>
+        <translation>የካንቫስ ተፅዕኖዎችን አስተዳድር</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="197"/>
+        <source>Edit layout</source>
+        <translation>አቀማመጥን አርትዕ</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoInputs.qml" line="401"/>
+        <source>Source %1</source>
+        <translation>ምንጭ %1</translation>
     </message>
 </context>
 <context>
     <name>VideoLayer</name>
     <message>
-        <location filename="../../src/videolayer.cpp" line="131"/>
+        <location filename="../../src/videolayer.cpp" line="153"/>
         <source>All Image and Video Files</source>
         <translation>ሁሉም የምስል እና የቪዲዮ ፋይሎች</translation>
     </message>
     <message>
-        <location filename="../../src/videolayer.cpp" line="168"/>
+        <location filename="../../src/videolayer.cpp" line="190"/>
         <source>All Files</source>
         <translation>ሁሉም ፋይሎች</translation>
     </message>
@@ -2355,12 +3954,12 @@
 <context>
     <name>VideoOptions</name>
     <message>
-        <location filename="../qml/VideoOptions.qml" line="45"/>
+        <location filename="../qml/VideoOptions.qml" line="50"/>
         <source>Sources</source>
         <translation>ምንጮች</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOptions.qml" line="48"/>
+        <location filename="../qml/VideoOptions.qml" line="53"/>
         <source>Outputs</source>
         <translation>ውጤቶች</translation>
     </message>
@@ -2368,86 +3967,53 @@
 <context>
     <name>VideoOutputAddEdit</name>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="233"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="82"/>
         <source>Edit Virtual Camera</source>
         <translation>ምናባዊ ካሜራ ያርትዑ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="234"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="83"/>
         <source>Add Virtual Camera</source>
         <translation>ምናባዊ ካሜራ ያክሉ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="275"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="346"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="134"/>
         <source>Virtual camera name</source>
         <translation>የምናባዊ ካሜራ ስም</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="296"/>
-        <source>Add format</source>
-        <translation>ቅርጸት ያክሉ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="306"/>
-        <source>Clear formats</source>
-        <translation>ቅርጸቶችን አጽዳ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="368"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="157"/>
         <source>Format</source>
         <translation>ቅርጸት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="379"/>
-        <source>Width</source>
-        <translation>ስፋት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="392"/>
-        <source>Height</source>
-        <translation>ከፍታ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="405"/>
-        <source>Frame rate</source>
-        <translation>የምስል ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="430"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="172"/>
         <source>Can&apos;t edit the virtual camera</source>
         <translation>ምናባዊ ካሜራ መርምር አልተቻለም</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="431"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="173"/>
         <source>Can&apos;t add the virtual camera</source>
         <translation>ምናባዊ ካሜራ መጨመር አልተቻለም</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="441"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="451"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="487"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="115"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="182"/>
         <source>Error editing the virtual camera</source>
         <translation>ምናባዊ ካሜራ በመርምር ላይ ስህተት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="442"/>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="452"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="183"/>
         <source>Error adding the virtual camera</source>
         <translation>ምናባዊ ካሜራ በመጨመር ላይ ስህተት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="443"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="184"/>
         <source>Camera description can&apos;t be empty.</source>
         <translation>የካሜራ መግለጫ ባዶ ሊሆን አይችልም።</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="453"/>
-        <source>Camera description and formats can&apos;t be empty.</source>
-        <translation>የካሜራ መግለጫ እና ቅርጸቶች ባዶ ሊሆኑ አይችሉም።</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoOutputAddEdit.qml" line="497"/>
+        <location filename="../qml/VideoOutputAddEdit.qml" line="106"/>
         <source>Error creating the virtual camera</source>
         <translation>ምናባዊ ካሜራ በመፍጠር ላይ ስህተት</translation>
     </message>
@@ -2484,38 +4050,48 @@
         <source>Please choose an image file</source>
         <translation>እባክዎ የምስል ፋይል ይምረጡ</translation>
     </message>
+    <message>
+        <location filename="../qml/VideoOutputPicture.qml" line="115"/>
+        <source>Image files (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</source>
+        <translation>የምስል ፋይሎች (*.png *.jpg *.jpeg *.bmp *.gif *.webp)</translation>
+    </message>
+    <message>
+        <location filename="../qml/VideoOutputPicture.qml" line="116"/>
+        <source>All files (*)</source>
+        <translation>ሁሉም ፋይሎች (*)</translation>
+    </message>
 </context>
 <context>
     <name>VideoOutputs</name>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="90"/>
+        <location filename="../qml/VideoOutputs.qml" line="95"/>
         <source>Add output</source>
         <translation>ውጤት ያክሉ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="102"/>
+        <location filename="../qml/VideoOutputs.qml" line="107"/>
         <source>Add virtual camera</source>
         <translation>ምናባዊ ካሜራ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="115"/>
+        <location filename="../qml/VideoOutputs.qml" line="122"/>
         <source>Error Creating Virtual Camera</source>
         <translation>ምናባዊ ካሜራ በመፍጠር ላይ ስህተት</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="123"/>
+        <location filename="../qml/VideoOutputs.qml" line="130"/>
         <source>Add streaming platform</source>
         <translation>የስትሪሚንግ መድረክ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="131"/>
-        <source>Add local streaming</source>
-        <translation>አካባቢ ስትሪሚንግ ጨምር</translation>
+        <location filename="../qml/VideoOutputs.qml" line="138"/>
+        <source>Add network camera</source>
+        <translation>የኔትወርክ ካሜራ ጨምር</translation>
     </message>
     <message>
-        <location filename="../qml/VideoOutputs.qml" line="196"/>
-        <source>Local Streaming</source>
-        <translation>አካባቢ ስትሪሚንግ</translation>
+        <location filename="../qml/VideoOutputs.qml" line="197"/>
+        <source>Network camera</source>
+        <translation>የኔትወርክ ካሜራ</translation>
     </message>
 </context>
 <context>
@@ -2527,137 +4103,51 @@
     </message>
     <message>
         <location filename="../qml/VideoRecording.qml" line="32"/>
-        <source>Configure video recording format and codecs.</source>
-        <translation>የቪዲዮ ቀረጻ ቅርጸት እና ኮዴኮችን ያዋቅሩ።</translation>
+        <source>Configure the video recording format and codecs.</source>
+        <translation>የቪዲዮ ቀረጻ ቅርጸትንና ኮዴኮችን ያዋቅሩ።</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="114"/>
+        <location filename="../qml/VideoRecording.qml" line="100"/>
         <source>Videos directory</source>
         <translation>የቪዲዮ ማውጫ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="126"/>
+        <location filename="../qml/VideoRecording.qml" line="112"/>
         <source>Select the save directory</source>
         <translation>ለማስቀመጥ የሚፈልጉትን ማውጫ ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="140"/>
+        <location filename="../qml/VideoRecording.qml" line="126"/>
         <source>Record audio</source>
         <translation>ኦዲዮ ያስቀምጡ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="151"/>
+        <location filename="../qml/VideoRecording.qml" line="137"/>
         <source>Use flash</source>
         <translation>ፍላሽ ይጠቀሙ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="154"/>
+        <location filename="../qml/VideoRecording.qml" line="140"/>
         <source>Use flash when recording a video</source>
         <translation>ቪዲዮ በመቅዳት ጊዜ ፍላሽ ይጠቀሙ</translation>
     </message>
     <message>
+        <location filename="../qml/VideoRecording.qml" line="153"/>
+        <source>File format</source>
+        <translation>የፋይል ቅርጸት</translation>
+    </message>
+    <message>
         <location filename="../qml/VideoRecording.qml" line="165"/>
-        <location filename="../qml/VideoRecording.qml" line="190"/>
-        <source>Recording quality</source>
-        <translation>የመቅዳት ጥራት</translation>
+        <source>Video codec</source>
+        <translation>የቪዲዮ ኮዴክ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="240"/>
-        <source>Custom</source>
-        <translation>ብጁ</translation>
+        <location filename="../qml/VideoRecording.qml" line="178"/>
+        <source>Audio codec</source>
+        <translation>የድምጽ ኮዴክ</translation>
     </message>
     <message>
-        <location filename="../qml/VideoRecording.qml" line="244"/>
-        <source>Video quality: %1×%2 %3 FPS</source>
-        <translation>የቪዲዮ ጥራት: %1×%2 %3 FPS</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="245"/>
-        <source>Video bitrate: %1 Mbps</source>
-        <translation>የቪዲዮ ቢትፍጥነት: %1 Mbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="246"/>
-        <source>Audio sample rate: %1 kHz</source>
-        <translation>የኦዲዮ ናሙና ፍጥነት: %1 kHz</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="247"/>
-        <source>Audio bitrate: %1 kbps</source>
-        <translation>የኦዲዮ ቢትፍጥነት: %1 kbps</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="255"/>
-        <source>Advanced settings</source>
-        <translation>የላቀ ቅንብሮች</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="268"/>
-        <source>Video quality</source>
-        <translation>የቪዲዮ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="286"/>
-        <source>Output width</source>
-        <translation>የውጤት ስፋት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="309"/>
-        <source>Output height</source>
-        <translation>የውጤት ቁመት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="332"/>
-        <source>Output Frame rate</source>
-        <translation>የውጤት የምስል ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="357"/>
-        <source>Audio quality</source>
-        <translation>የኦዲዮ ጥራት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="375"/>
-        <source>Sample rate</source>
-        <translation>የናሙና ፍጥነት</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="400"/>
-        <source>File format and codecs</source>
-        <translation>የፋይል ቅርጸት እና ኮዴኮች</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="411"/>
-        <source>Configure the file format</source>
-        <translation>የፋይል ቅርጸት ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="413"/>
-        <source>Configure the file format for recording</source>
-        <translation>ለቀረጻ የፋይል ቅርጸት ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="421"/>
-        <source>Configure the video codec</source>
-        <translation>የቪዲዮ ኮዴክ ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="423"/>
-        <source>Configure the video codec for recording</source>
-        <translation>ለቀረጻ የቪዲዮ ኮዴክ ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="431"/>
-        <source>Configure the audio codec</source>
-        <translation>የኦዲዮ ኮዴክ ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="434"/>
-        <source>Configure the audio codec for recording</source>
-        <translation>ለቀረጻ የኦዲዮ ኮዴክ ያዋቅሩ</translation>
-    </message>
-    <message>
-        <location filename="../qml/VideoRecording.qml" line="468"/>
+        <location filename="../qml/VideoRecording.qml" line="193"/>
         <source>Select the folder to save your videos</source>
         <translation>ቪዲዮዎችዎን ለማስቀመጥ የሚፈልጉትን ቦታ ይምረጡ</translation>
     </message>
@@ -2671,26 +4161,11 @@
     </message>
     <message>
         <location filename="../qml/VirtualCameraInstallDialog.qml" line="52"/>
-        <source>The virtual camera in Windows may not work properly and may cause inestability in the system.&lt;br/&gt;</source>
-        <translation>ምናባዊ ካሜራው በዊንዶውስ ላይ በትክክል ላይሰራ እና በስርዓቱ ውስጥعدم استقرار ሊፈጥር ይችላል።&lt;br/&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="53"/>
-        <source>If you want to share audio and video of your current seesion, consider using &lt;b&gt;local streaming&lt;/b&gt; which is more stable and powerful.&lt;br/&gt;&lt;br/&gt;</source>
-        <translation>የአሁኑን ክፍለ ጊዜ ኦዲዮ እና ቪዲዮ ከፈለጉ፣ የበለጠ ጠንካራ እና ጸንቶ የሚሰራውን &lt;b&gt;አካባቢ ስትሪሚንግ&lt;/b&gt; መጠቀም ያስቡበት።&lt;br/&gt;&lt;br/&gt;</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="54"/>
-        <source>Are you sure that you want to continue?</source>
-        <translation>መቀጠል መፈለግዎን ያረጋግጣሉ?</translation>
-    </message>
-    <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="56"/>
         <source>The virtual camera is not installed, do you want to install it?</source>
         <translation>ምናባዊ ካሜራው አልተጫነም፣ መጫን ይፈልጋሉ?</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraInstallDialog.qml" line="57"/>
+        <location filename="../qml/VirtualCameraInstallDialog.qml" line="53"/>
         <source>The virtual camera is not installed. Please, install &lt;b&gt;v4l2loopback&lt;/b&gt;.</source>
         <translation>ምናባዊ ካሜራው አልተጫነም። እባክዎ፣ &lt;b&gt;v4l2loopback&lt;/b&gt;ን ይጫኑ።</translation>
     </message>
@@ -2698,32 +4173,32 @@
 <context>
     <name>VirtualCameraOptions</name>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="65"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="78"/>
         <source>Edit</source>
         <translation>አርትዕ</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="77"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="90"/>
         <source>Can&apos;t Edit The Virtual Camera</source>
         <translation>ቨርቹዋል ካሜራውን ማረም አልተቻለም</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="84"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="97"/>
         <source>Set output picture</source>
         <translation>የውጤት ምስል ያስቀምጡ</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="95"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="108"/>
         <source>Remove</source>
         <translation>አስወግድ</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="110"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="54"/>
         <source>Error removing the virtual camera</source>
         <translation>ምናባዊ ካሜራ በማስወገድ ላይ ስህተት</translation>
     </message>
     <message>
-        <location filename="../qml/VirtualCameraOptions.qml" line="114"/>
+        <location filename="../qml/VirtualCameraOptions.qml" line="120"/>
         <source>Can&apos;t Remove The Virtual Camera</source>
         <translation>ቨርቹዋል ካሜራውን ማስወገድ አልተቻለም</translation>
     </message>
@@ -2749,9 +4224,37 @@
 <context>
     <name>VirtualCameras</name>
     <message>
-        <location filename="../../src/virtualcameras.cpp" line="567"/>
+        <location filename="../../src/virtualcameras.cpp" line="452"/>
         <source>Virtual Camera</source>
         <translation>ምናባዊ ካሜራ</translation>
+    </message>
+</context>
+<context>
+    <name>WindowsVirtualCamera</name>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="32"/>
+        <source>Using as virtual camera</source>
+        <translation>እንደ ምናባዊ ካሜራ በመጠቀም</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="54"/>
+        <source>In Windows, you can use the network camera as any other system camera, for doing so, follow the next steps.</source>
+        <translation>በWindows ውስጥ የኔትወርክ ካሜራውን እንደ ሌላ ማንኛውም የስርዓት ካሜራ መጠቀም ይችላሉ። ይህን ለማድረግ የሚከተሉትን ደረጃዎች ይከተሉ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="60"/>
+        <source>&lt;b&gt;Windows 11&lt;/b&gt;: Go to Settings &gt; Bluetooth &amp; devices &gt; Cameras. It will start searching for the local network cameras, select Search for cameras, then select Webcamoid&apos;s network camera.</source>
+        <translation>&lt;b&gt;Windows 11&lt;/b&gt;፦ ወደ Settings &gt; Bluetooth &amp; devices &gt; Cameras ይሂዱ። የአካባቢያዊ ኔትወርክ ካሜራዎችን መፈለግ ይጀምራል። Search for cameras ን ይምረጡ፣ ከዚያ Webcamoid የኔትወርክ ካሜራን ይምረጡ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="66"/>
+        <source>&lt;b&gt;Windows 10&lt;/b&gt;: Go to Settings &gt; Devices &gt; Bluetooth &amp; other devices. Select Add Bluetooth or other device. In the Add a device popup, select Everything else. Wait for discovery to complete, then select Webcamoid&apos;s network camera.</source>
+        <translation>&lt;b&gt;Windows 10&lt;/b&gt;፦ ወደ Settings &gt; Devices &gt; Bluetooth &amp; other devices ይሂዱ። Add Bluetooth or other device ን ይምረጡ። በAdd a device ብቅ ባይ መስኮት ውስጥ Everything else ን ይምረጡ። ፍለጋው እስኪጠናቀቅ ይጠብቁ፣ ከዚያ Webcamoid የኔትወርክ ካሜራን ይምረጡ።</translation>
+    </message>
+    <message>
+        <location filename="../qml/WindowsVirtualCamera.qml" line="73"/>
+        <source>For more information you can read &lt;a href=&quot;https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/network-cameras&quot;&gt;Microsoft&apos;s network cameras documentation&lt;/a&gt;</source>
+        <translation>ለተጨማሪ መረጃ &lt;a href=&quot;https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/network-cameras&quot;&gt;የMicrosoft የኔትወርክ ካሜራዎች ሰነድ&lt;/a&gt; ማንበብ ይችላሉ።</translation>
     </message>
 </context>
 <context>
@@ -2774,32 +4277,32 @@
         <translation>የብርሃን መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="29"/>
         <source>Number of scratches</source>
         <translation>የመጣል ብዛት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="47"/>
         <source>Aging intensity</source>
         <translation>የማረጋገጫ ጥንካሬ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="67"/>
         <source>Dust density</source>
         <translation>የቆሻህ ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="87"/>
         <source>Scratch density</source>
         <translation>የመጥፋት ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="107"/>
         <source>Scratch brightness</source>
         <translation>የመጥፋት ብሩህነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Aging/share/qml/main.qml" line="127"/>
         <source>Pits density</source>
         <translation>የጉድጓድ ስፋት</translation>
     </message>
@@ -2830,41 +4333,42 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/AnalogTV/share/qml/main.qml" line="117"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="142"/>
         <source>Noise</source>
         <translation>ድምጽ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="34"/>
         <source>Width</source>
         <translation>ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="40"/>
         <source>Aspect ratio width</source>
         <translation>አስፔክት ሬሾ ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="52"/>
         <source>Height</source>
         <translation>ከፍታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="58"/>
         <source>Aspect ratio height</source>
         <translation>አስፔክት ሬሾ ቁመት</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="49"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="63"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/share/qml/main.qml" line="29"/>
+        <location filename="../../../libAvKys/ExtraPlugins/OilPaint/share/qml/main.qml" line="27"/>
         <location filename="../../../libAvKys/Plugins/Blur/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="29"/>
-        <location filename="../../../libAvKys/Plugins/OilPaint/share/qml/main.qml" line="27"/>
         <source>Radius</source>
         <translation>ራዲየስ</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="47"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="235"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="257"/>
         <source>Number of colors</source>
         <translation>የቀለም ብዛት</translation>
     </message>
@@ -2879,35 +4383,35 @@
         <translation>ጠርዞችን አሳይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="36"/>
         <source>Canny mode</source>
         <extracomment>https://en.wikipedia.org/wiki/Canny_edge_detector</extracomment>
         <translation>የካኒ ሁነታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="47"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="47"/>
         <source>Equalize</source>
         <extracomment>https://en.wikipedia.org/wiki/Histogram_equalization</extracomment>
         <translation>አስተካክል</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="92"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="58"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="150"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="172"/>
         <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/share/qml/main.qml" line="91"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="46"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="125"/>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="58"/>
         <source>Threshold</source>
         <translation>ከፍተኛ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="77"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="77"/>
         <source>Linecolor</source>
         <translation>የመስመር ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="79"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="79"/>
         <source>Choose the line color</source>
         <translation>የመስመር ቀለም ይምረጡ</translation>
     </message>
@@ -2925,114 +4429,115 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="124"/>
         <location filename="../../../libAvKys/ExtraPlugins/Cartoon/share/qml/main.qml" line="130"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="201"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="207"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="167"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="173"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="206"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="212"/>
         <source>Scan block</source>
         <translation>መቃኘት ብሎክ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="42"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="43"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="42"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="42"/>
         <source>Transform matrix</source>
         <extracomment>https://en.wikipedia.org/wiki/Transformation_matrix</extracomment>
         <translation>ማትሪክስ ለውጥ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="59"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="58"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="58"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="58"/>
         <source>Column 0, Row 0</source>
         <translation>ኮለም 0, ረድፍ 0</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="70"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="70"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="70"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="70"/>
         <source>Column 1, Row 0</source>
         <translation>ኮለም 1, ረድፍ 0</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="82"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="82"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="82"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="82"/>
         <source>Column 2, Row 0</source>
         <translation>ኮለም 2, ረድፍ 0</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="94"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="95"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="94"/>
         <source>Column 3, Row 0</source>
         <translation>ኮለም 3, ረድፍ 0</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="108"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="97"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="96"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="108"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="97"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="96"/>
         <source>Column 0, Row 1</source>
         <translation>ኮለም 0, ረድፍ 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="120"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="109"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="108"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="121"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="120"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="108"/>
         <source>Column 1, Row 1</source>
         <translation>ኮለም 1, ረድፍ 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="132"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/MatrixTransform/share/qml/main.qml" line="120"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="133"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="132"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="121"/>
-        <location filename="../../../libAvKys/Plugins/MatrixTransform/share/qml/main.qml" line="120"/>
         <source>Column 2, Row 1</source>
         <translation>ኮለም 2, ረድፍ 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="144"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="145"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="144"/>
         <source>Column 3, Row 1</source>
         <translation>ኮለም 3, ረድፍ 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="158"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="159"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="158"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="135"/>
         <source>Column 0, Row 2</source>
         <translation>ኮለም 0, ረድፍ 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="170"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="147"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="171"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="170"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="147"/>
         <source>Column 1, Row 2</source>
         <translation>ኮለም 1, ረድፍ 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="182"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="159"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="183"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="182"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="159"/>
         <source>Column 2, Row 2</source>
         <translation>ኮለም 2, ረድፍ 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTransform/share/qml/main.qml" line="194"/>
         <location filename="../../../libAvKys/Plugins/ChangeHSL/share/qml/main.qml" line="195"/>
-        <location filename="../../../libAvKys/Plugins/ColorTransform/share/qml/main.qml" line="194"/>
         <source>Column 3, Row 2</source>
         <translation>ኮለም 3, ረድፍ 2</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="75"/>
         <location filename="../../../libAvKys/ExtraPlugins/Hypnotic/share/qml/main.qml" line="43"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="43"/>
         <source>Mode</source>
         <translation>ሁነታ</translation>
     </message>
@@ -3059,6 +4564,7 @@
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="94"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="82"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="90"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="145"/>
         <source>Font</source>
         <translation>ፉንት</translation>
     </message>
@@ -3102,6 +4608,7 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="134"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="131"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="430"/>
         <source>Style</source>
         <extracomment>Different font rendering strategies</extracomment>
         <translation>ቅጥ</translation>
@@ -3121,6 +4628,7 @@
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="154"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="151"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="475"/>
         <source>Outline</source>
         <translation>ውጫዊ ክፍል</translation>
     </message>
@@ -3192,17 +4700,27 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="208"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="87"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="137"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="33"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="214"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="137"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="69"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="87"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="308"/>
         <source>Background color</source>
         <translation>የጀርባ ቀለም</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Charify/share/qml/main.qml" line="210"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Edge/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="139"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="35"/>
         <location filename="../../../libAvKys/ExtraPlugins/Matrix/share/qml/main.qml" line="216"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="139"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="35"/>
+        <location filename="../../../libAvKys/Plugins/AspectRatio/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/Plugins/Edge/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="310"/>
         <source>Choose the background color</source>
         <translation>የጀርባ ቀለም ይምረጡ</translation>
     </message>
@@ -3225,11 +4743,12 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Cinema/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="33"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="59"/>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="125"/>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="34"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="59"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="125"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="33"/>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="33"/>
         <source>Color</source>
         <translation>ቀለም</translation>
     </message>
@@ -3239,161 +4758,157 @@
         <translation>የጨረቃ ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="36"/>
         <source>Select the color to filter</source>
         <translation>ለመሰናዳት ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/Plugins/ColorFilter/share/qml/main.qml" line="67"/>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="81"/>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorFilter/share/qml/main.qml" line="67"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="81"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="56"/>
         <source>Soft</source>
         <translation>ለስላሳ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="61"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="61"/>
         <source>Choose the color to filter</source>
         <translation>ለመሰናዳት ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="71"/>
         <source>Color Difference</source>
         <translation>የቀለም ልዩነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="88"/>
         <source>Smoothness</source>
         <translation>ለስላሳነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="104"/>
         <source>Normalize</source>
         <translation>መደበኛ አድርግ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="114"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="114"/>
         <source>Background type</source>
         <translation>የጀርባ አይነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="121"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="121"/>
         <source>No background</source>
         <translation>ጀርባ የለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="129"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="242"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="129"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="237"/>
         <source>Image</source>
         <translation>ምስል</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="163"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="118"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="152"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="108"/>
         <source>Source palette</source>
         <translation>የምንጭ ፓሌት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="164"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="119"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="153"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="109"/>
         <source>Search the image file to use as palette</source>
         <translation>እንደ ፓሌት ለመጠቀም የምስል ፋይል ይፈልጉ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorKey/share/qml/main.qml" line="174"/>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="142"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="832"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="842"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="222"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorKey/share/qml/main.qml" line="163"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="131"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="671"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="212"/>
         <source>Please choose an image file</source>
         <translation>እባክዎ የምስል ፋይል ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="50"/>
         <source>Color table</source>
         <translation>የቀለም ሰንጠረዥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="58"/>
         <source>Base</source>
         <extracomment>Base color, show the image without modifications</extracomment>
         <translation>መሰረት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="62"/>
         <source>Metal</source>
         <translation>ብረት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="67"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="67"/>
         <source>Heat</source>
         <extracomment>https://en.wikipedia.org/wiki/Heat_map</extracomment>
         <translation>ሙቀት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="71"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="71"/>
         <source>Old Photo</source>
         <translation>የቆዩ ፎቶ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="75"/>
         <source>Red &amp; Green</source>
         <translation>ቀይ &amp; አረንጓዴ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="80"/>
         <source>Sepia</source>
         <extracomment>https://en.wikipedia.org/wiki/Sepia_(color)</extracomment>
         <translation>ሴፒያ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="84"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="84"/>
         <source>X-Pro</source>
         <translation>X-Pro</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="88"/>
         <source>X-Ray</source>
         <translation>X-Ray</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="92"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="92"/>
         <source>Yellow &amp; Blue</source>
         <translation>ቢጫ &amp; ሰማያዊ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorTap/share/qml/main.qml" line="96"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="463"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="527"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorTap/share/qml/main.qml" line="96"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="421"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="104"/>
         <source>Custom</source>
         <translation>ብጁ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/share/qml/main.qml" line="44"/>
         <location filename="../../../libAvKys/Plugins/Contrast/share/qml/main.qml" line="29"/>
-        <location filename="../../../libAvKys/Plugins/Photocopy/share/qml/main.qml" line="44"/>
         <source>Contrast</source>
         <translation>ንጽጽር</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="43"/>
         <source>Convolve matrix</source>
         <extracomment>https://en.wikipedia.org/wiki/Kernel_(image_processing)</extracomment>
         <translation>Convolve ማትሪክስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Emboss/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="167"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="173"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="52"/>
-        <location filename="../../../libAvKys/Plugins/Saturated/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="167"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Saturated/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Emboss/share/qml/main.qml" line="28"/>
         <source>Factor</source>
         <translation>ምክንያት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Emboss/share/qml/main.qml" line="46"/>
-        <location filename="../../../libAvKys/Plugins/Convolve/share/qml/main.qml" line="185"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Convolve/share/qml/main.qml" line="185"/>
+        <location filename="../../../libAvKys/Plugins/Emboss/share/qml/main.qml" line="46"/>
         <source>Bias</source>
         <translation>መዘዝ</translation>
     </message>
@@ -3418,110 +4933,121 @@
         <translation>የማሰር ክፍል ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="50"/>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="184"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="186"/>
         <source>Reset</source>
         <translation>እንደገና ያስጀምሩ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="52"/>
-        <source>Reset parameters</source>
-        <translation>መመዘኛዎችን እንደገና ያስጀምሩ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="57"/>
-        <location filename="../../../libAvKys/Plugins/Rotate/share/qml/main.qml" line="46"/>
-        <source>Keep resolution</source>
-        <translation>ምሳሌን አስቀምጥ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="66"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="248"/>
         <source>Left</source>
         <translation>ግራ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="83"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="250"/>
         <source>Right</source>
         <translation>ቀኝ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="100"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="85"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="260"/>
         <source>Top</source>
         <translation>ላይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="117"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="37"/>
+        <source>Position</source>
+        <translation>ቦታ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="262"/>
         <source>Bottom</source>
         <translation>ታች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="133"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="67"/>
+        <source>Size (%)</source>
+        <translation>መጠን (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="86"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="146"/>
+        <source>Minimum level (dB)</source>
+        <translation>ዝቅተኛ ደረጃ (dB)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="105"/>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="167"/>
+        <source>Fall time (ms)</source>
+        <translation>የመውደቅ ጊዜ (ms)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioMeter/share/qml/main.qml" line="124"/>
+        <source>Peak hold time (ms)</source>
+        <translation>ከፍተኛ ደረጃን የመያዣ ጊዜ (ms)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="118"/>
         <source>Fill color</source>
         <translation>ቀለም አጥፋ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="135"/>
+        <location filename="../../../libAvKys/Plugins/Crop/share/qml/main.qml" line="120"/>
         <source>Choose the filling color</source>
         <translation>ለመሙላት ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="42"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="42"/>
         <source>Grab mode</source>
         <translation>የመያዝ ሁነታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="50"/>
         <source>Random square</source>
         <translation>የተዘፈቀ ካሬ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="54"/>
         <source>Vertical increase</source>
         <translation>ቀጥታ ጭማሪ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="58"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="58"/>
         <source>Horizontal increase</source>
         <translation>አግድም ጭማሪ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="62"/>
         <source>Rings increase</source>
         <translation>የክበብ ጭማሪ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="72"/>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="78"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="44"/>
         <source>Block size</source>
         <translation>የብሎክ መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="91"/>
-        <location filename="../../../libAvKys/Plugins/DelayGrab/share/qml/main.qml" line="97"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="33"/>
-        <location filename="../../../libAvKys/Plugins/Quark/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Quark/share/qml/main.qml" line="33"/>
-        <source>Number of frames</source>
-        <translation>የፍሬም ብዛት</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="69"/>
-        <source>Mu</source>
-        <extracomment>Mu factor (µ letter from greek), represents the average of a group of values. https://en.wikipedia.org/wiki/Arithmetic_mean</extracomment>
-        <translation>ሙ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Denoise/share/qml/main.qml" line="93"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Denoise/share/qml/main.qml" line="53"/>
         <source>Sigma</source>
-        <extracomment>Sigma factor (σ letter from greek), represents the standard deviation of a group of values. https://en.wikipedia.org/wiki/Standard_deviation</extracomment>
+        <extracomment>Sigma factor (σ letter from greek), represents the standard * deviation of the color range kernel: how different two colors * can be and still be considered similar enough to blend * together. * * https://en.wikipedia.org/wiki/Standard_deviation</extracomment>
         <translation>ሲግማ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="53"/>
+        <source>Choose the color</source>
+        <translation>ቀለሙን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/ColorSrc/share/qml/main.qml" line="63"/>
         <location filename="../../../libAvKys/Plugins/DesktopCapture/src/share/qml/main.qml" line="49"/>
-        <location filename="../../../libAvKys/Plugins/FpsControl/share/qml/main.qml" line="44"/>
         <location filename="../../../libAvKys/Plugins/ImageSrc/share/qml/main.qml" line="56"/>
         <source>Frame rate</source>
         <translation>የምስል ፍጥነት</translation>
@@ -3538,521 +5064,453 @@
         <translation>የከርሰር መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="28"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="34"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="73"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="73"/>
         <source>Amplitude</source>
         <translation>አምፕሊትዩድ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Distort/share/qml/main.qml" line="45"/>
         <source>Frequency</source>
         <translation>ድግግም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="68"/>
-        <location filename="../../../libAvKys/Plugins/Distort/share/qml/main.qml" line="74"/>
-        <source>Grid size</source>
-        <translation>የፍርግርግ መጠን</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="27"/>
         <source>Speed</source>
         <translation>ፍጥነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="45"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="45"/>
         <source>Zoom rate</source>
         <translation>የዝግጅት ፍጥነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Dizzy/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/DelayGrab/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Dizzy/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FrameOverlap/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Quark/share/qml/main.qml" line="27"/>
         <source>Strength</source>
         <translation>ኃይል</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="95"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="103"/>
         <source>Haar file</source>
         <extracomment>https://en.wikipedia.org/wiki/Haar-like_feature</extracomment>
         <translation>የ Haar ፋይል</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="103"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="71"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="111"/>
         <source>Eye</source>
         <translation>ዓይን</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="107"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="75"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="115"/>
         <source>Eye glasses</source>
         <translation>የዓይን መነጽር</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="111"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="79"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="119"/>
         <source>Frontal face alternative 1</source>
         <translation>ፊት ለፊት ፊት አማራጭ 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="115"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="83"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="123"/>
         <source>Frontal face alternative 2</source>
         <translation>ፊት ለፊት ፊት አማራጭ 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="119"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="87"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="127"/>
         <source>Frontal face alternative 3</source>
         <translation>ፊት ለፊት ፊት አማራጭ 3</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="123"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="91"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="131"/>
         <source>Frontal face default</source>
         <translation>ፊት ለፊት ፊት ነባሪ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="127"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="95"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="135"/>
         <source>Full body</source>
         <translation>ሙሉ ሰውነት</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="131"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="99"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="139"/>
         <source>Left Eye 1</source>
         <translation>ግራ ዓይን 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="103"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="143"/>
         <source>Lower body</source>
         <translation>ታችኛው አካል</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="139"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="107"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="147"/>
         <source>Eye pair big</source>
         <translation>የዓይን ጥንድ ትልቅ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="143"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="111"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="151"/>
         <source>Eye pair small</source>
         <translation>የዓይን ጥንድ ትንሽ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="147"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="115"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="155"/>
         <source>Left ear</source>
         <translation>ግራ ጆሮ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="151"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="119"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="159"/>
         <source>Left eye 2</source>
         <translation>ግራ ዓይን 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="155"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="123"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="163"/>
         <source>Mouth</source>
         <translation>አፍ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="159"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="127"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="167"/>
         <source>Nose</source>
         <translation>አፍንጫ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="163"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="131"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="171"/>
         <source>Right ear</source>
         <translation>ቀኝ ጆሮ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="167"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="135"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="175"/>
         <source>Right Eye 1</source>
         <translation>ቀኝ ዓይን 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="171"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="139"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="179"/>
         <source>Upper body 1</source>
         <translation>ላይኛው አካል 1</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="175"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="143"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="183"/>
         <source>Profile face</source>
         <translation>ፕሮፋይል ፊት</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="179"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="147"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="187"/>
         <source>Right eye 2</source>
         <translation>ቀኝ ዓይን 2</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="183"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="151"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="191"/>
         <source>Smile</source>
         <translation>ልብስ</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="187"/>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="155"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="195"/>
         <source>Upper body</source>
         <translation>ላይኛው አካል</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="226"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="221"/>
         <source>Marker type</source>
         <translation>የምልክት አይነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="234"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="229"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="329"/>
         <source>Rectangle</source>
         <translation>አራት ማእዘን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="238"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="233"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="330"/>
         <source>Ellipse</source>
         <translation>ኤሊፕስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="246"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="241"/>
         <source>Pixelate</source>
         <translation>ፒክሰሌት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="113"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="245"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="135"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="93"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="250"/>
         <source>Blur</source>
         <translation>ደብዝዝ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="254"/>
-        <source>Blur Outer</source>
-        <translation>የውጭ ደብዝዝ</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="473"/>
+        <source>Pixel grid width</source>
+        <translation>የፒክሰል ፍርግርግ ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="258"/>
-        <source>Background Image</source>
-        <translation>የጀርባ ምስል</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="490"/>
+        <source>Pixel grid height</source>
+        <translation>የፒክሰል ፍርግርግ ቁመት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="269"/>
-        <source>Marker style</source>
-        <translation>የምልክት ቅጥ</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="533"/>
+        <source>Adjust the size and position of the face marker area.</source>
+        <translation>የፊት ምልክት አካባቢውን መጠንና ቦታ ያስተካክሉ።</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="277"/>
-        <source>Solid</source>
-        <translation>ጠንካራ</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="639"/>
+        <source>Detection Loss</source>
+        <translation>የመለየት መጥፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="281"/>
-        <source>Dash</source>
-        <translation>ዳሽ</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="644"/>
+        <source>Keep the marker in its last position for some time after the face is lost, to avoid showing the face when the detector misses it. Set to 0 to disable.</source>
+        <translation>ፊቱ ከጠፋ በኋላ ምልክቱን ለተወሰነ ጊዜ በመጨረሻው ቦታ ያቆዩት፤ መለያዩ ፊቱን ሲያመልጠው እንዳይታይ ይረዳል። ለማሰናከል 0 ያድርጉ።</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="285"/>
-        <source>Dot</source>
-        <translation>ነጥብ</translation>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="652"/>
+        <source>Hold time (ms)</source>
+        <translation>የመያዣ ጊዜ (ms)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="289"/>
-        <source>Dash dot</source>
-        <translation>ዳሽ ነጥብ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="293"/>
-        <source>Dash dot dot</source>
-        <translation>ዳሽ ነጥብ ነጥብ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="303"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="255"/>
         <source>Marker color</source>
         <translation>የምልክት ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="305"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="257"/>
         <source>Select marker color</source>
         <translation>የምልክት ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="316"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="322"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="270"/>
         <source>Marker width</source>
         <translation>የምልክት ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="336"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="292"/>
         <source>Masks</source>
         <translation>ማስኮች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="343"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="301"/>
         <source>Angel</source>
         <translation>መልአክ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="347"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="305"/>
         <source>Bear</source>
         <translation>ድመት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="351"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="309"/>
         <source>Beaver</source>
         <translation>ቢቭር</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="355"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="313"/>
         <source>Cat</source>
         <translation>ድመት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="359"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="317"/>
         <source>Chicken</source>
         <translation>ዶሮ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="363"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="321"/>
         <source>Cow</source>
         <translation>ላም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="367"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="325"/>
         <source>Devil</source>
         <translation>ሰይጣን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="371"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="329"/>
         <source>Dog</source>
         <translation>ውሻ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="379"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="337"/>
         <source>Elephant</source>
         <translation>ዘንዶ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="423"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="381"/>
         <source>Mouse</source>
         <translation>አይጥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="435"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="393"/>
         <source>Pumpkin</source>
         <translation>ዱባ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="451"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="409"/>
         <source>Skull</source>
         <translation>የጭንቅላት አጥንት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="375"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="333"/>
         <source>Dragon</source>
         <translation>ድራጎን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="383"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="341"/>
         <source>Elk</source>
         <translation>ኤልክ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="387"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="345"/>
         <source>Frog</source>
         <translation>እንቁራሪት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="391"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="349"/>
         <source>Ghost</source>
         <translation>ነፍስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="395"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="353"/>
         <source>Giraffe</source>
         <translation>ቀጭኔ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="399"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="357"/>
         <source>Gnu</source>
         <translation>ጉ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="403"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="361"/>
         <source>Goat</source>
         <translation>ፍየል</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="407"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="365"/>
         <source>Hippo</source>
         <translation>ጉድጓድ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="411"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="369"/>
         <source>Horse</source>
         <translation>ፈረስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="415"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="373"/>
         <source>Koala</source>
         <translation>ኮዋላ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="419"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="377"/>
         <source>Monkey</source>
         <translation>ዝንጀሮ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="427"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="385"/>
         <source>Panda</source>
         <translation>ፓንዳ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="431"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="389"/>
         <source>Penguin</source>
         <translation>ፔንጉይን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="439"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="397"/>
         <source>Raccoon</source>
         <translation>ራኩን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="443"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="401"/>
         <source>Rhino</source>
         <translation>ታንክ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="447"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="405"/>
         <source>Sheep</source>
         <translation>በግ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="455"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="413"/>
         <source>Triceratops</source>
         <translation>ትራይሰራቶፕስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="459"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="417"/>
         <source>Zebra</source>
         <translation>ዘብራ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="473"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="434"/>
         <source>Marker picture</source>
         <translation>የምልክት ምስል</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="491"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="443"/>
         <source>Replace face with this picture</source>
         <translation>ፊቱን በዚህ ምስል ይቀይሩ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="492"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="444"/>
         <source>Search the image to put into the detected rectangle</source>
         <translation>በተገኘው አራት ማዕዘን ውስጥ ለማስገባት ምስል ይፈልጉ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="516"/>
-        <source>Background</source>
-        <translation>ጀርባ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="523"/>
-        <source>Black Square</source>
-        <translation>ጥቁር ካሬ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="537"/>
-        <source>Background picture</source>
-        <translation>የጀርባ ምስል</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="555"/>
-        <source>Replace background with this picture</source>
-        <translation>ጀርባውን በዚህ ምስል ይቀይሩ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="556"/>
-        <source>Search the image to use as background</source>
-        <translation>እንደ ጀርባ ለመጠቀም ምስል ይፈልጉ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="580"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="586"/>
-        <source>Pixel grid size</source>
-        <translation>የፒክሰል ፍርግርግ መጠን</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="600"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="606"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="509"/>
         <source>Blur radius</source>
         <translation>የደብዝዝ ራዲየስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="618"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="528"/>
         <source>Face Area Settings</source>
         <translation>የፊት አካባቢ ማቀናበሪያዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="623"/>
-        <source>Advanced face area settings for background blur or image below.</source>
-        <translation>ለጀርባ ደብዝዝ ወይም ለታችኛው ምስል የላቀ የፊት አካባቢ ማቀናበሪያዎች።</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="63"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="632"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="741"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="542"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="63"/>
         <source>Scale</source>
         <translation>መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="652"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="562"/>
         <source>Horizontal Offset</source>
         <translation>አግድም ማስተካከያ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="671"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="581"/>
         <source>Vertical Offset</source>
         <translation>ቀጥታ ማስተካከያ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="691"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="761"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="601"/>
         <source>Width Adjust %</source>
         <translation>ስፋት ማስተካከያ %</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="710"/>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="779"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FaceDetect/share/qml/main.qml" line="620"/>
         <source>Height Adjust %</source>
         <translation>ቁመት ማስተካከያ %</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="730"/>
-        <source>Round Area</source>
-        <translation>የቀላል አካባቢ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="798"/>
-        <source>Horizontal Radius %</source>
-        <translation>አግድም ራዲየስ %</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FaceDetect/share/qml/main.qml" line="815"/>
-        <source>Vertical Radius %</source>
-        <translation>ቀጥታ ራዲየስ %</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/FaceTrack/share/qml/main.qml" line="191"/>
@@ -4145,90 +5603,144 @@
         <translation>ዲባግ ሁነታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="81"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="81"/>
         <source>Add color</source>
         <translation>ቀለም ያክሉ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="88"/>
         <source>Clear all colors</source>
         <translation>ሁሉንም ቀለሞች አጽዳ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FalseColor/share/qml/main.qml" line="102"/>
+        <location filename="../../../libAvKys/ExtraPlugins/FalseColor/share/qml/main.qml" line="102"/>
         <source>Select the color to add</source>
         <extracomment>Select the color to add to the color table</extracomment>
         <translation>ለመጨመር ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="60"/>
         <source>Hard</source>
         <translation>ጠንካራ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="60"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="64"/>
         <source>Luminance soft</source>
         <translation>የብርሃን መጠን ለስላሳ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="68"/>
         <source>Luminance hard</source>
         <translation>የብርሃን መጠን ጠንካራ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="79"/>
         <source>Cooling</source>
         <translation>ማቀዝቀዝ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="95"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="99"/>
         <source>Dissolve</source>
         <translation>መበስበስ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="132"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="117"/>
+        <source>Turbulence</source>
+        <translation>ረብሻ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="154"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="52"/>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="66"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="109"/>
-        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="28"/>
         <source>Zoom</source>
         <translation>ዝምታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="62"/>
+        <source>Camera distance</source>
+        <translation>የካሜራ ርቀት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="80"/>
+        <source>Rotation X</source>
+        <translation>X ማዞር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="98"/>
+        <source>Rotation Y</source>
+        <translation>Y ማዞር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="116"/>
+        <source>Rotation Z</source>
+        <translation>Z ማዞር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="134"/>
+        <source>Speed X</source>
+        <translation>X ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="152"/>
+        <source>Speed Y</source>
+        <translation>Y ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="170"/>
+        <source>Speed Z</source>
+        <translation>Z ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="188"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="148"/>
+        <source>Keep aspect ratio</source>
+        <translation>የምጥጥን ሬሾን ጠብቅ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Cube/share/qml/main.qml" line="196"/>
+        <source>Shading</source>
+        <translation>ጥላ መስጠት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="195"/>
         <location filename="../../../libAvKys/ExtraPlugins/Radiactive/share/qml/main.qml" line="146"/>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="135"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="135"/>
         <source>Luma threshold</source>
         <extracomment>Minimum luminance/light/white level/intensity in a gray or black and white picture. https://en.wikipedia.org/wiki/Luma_(video)</extracomment>
         <translation>ሉማ ከፍተኛ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="194"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="216"/>
         <source>Alpha diff</source>
         <extracomment>Alpha channel, also known as the transparency component of a pixel in an image.</extracomment>
         <translation>አልፋ ልዩነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="217"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="239"/>
         <source>Alpha variation</source>
         <extracomment>Alpha channel, also known as the transparency component of a pixel in an image.</extracomment>
         <translation>አልፋ ልዩነት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="251"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="273"/>
         <source>Cold color</source>
         <translation>ቀዝቃዛ ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="253"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="275"/>
         <source>Choose the fire cold color</source>
         <translation>የእሳቱን ቀዝቃዛ ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="260"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="282"/>
         <source>Hot color</source>
         <translation>ሞቃታማ ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="262"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Fire/share/qml/main.qml" line="284"/>
         <source>Choose the fire hot color</source>
         <translation>የእሳቱን ሞቃታማ ቀለም ይምረጡ</translation>
     </message>
@@ -4243,110 +5755,100 @@
         <translation>ቀጥታ ገልብጥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/FpsControl/share/qml/main.qml" line="74"/>
-        <source>Fill gaps</source>
-        <translation>ክፍተቶችን አጥፋ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="48"/>
-        <location filename="../../../libAvKys/Plugins/FrameOverlap/share/qml/main.qml" line="54"/>
-        <source>Stride</source>
-        <translation>እርከን</translation>
-    </message>
-    <message>
         <location filename="../../../libAvKys/Plugins/Gamma/share/qml/main.qml" line="29"/>
         <source>Gamma</source>
         <translation>ጋማ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="57"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="57"/>
         <source>Pattern</source>
         <translation>ንድፍ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="64"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="64"/>
         <source>90° Halftone 6x6</source>
         <translation>90° ሃልፍቶን 6x6</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="68"/>
         <source>Cluster 3</source>
         <translation>ክላስተር 3</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="72"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="72"/>
         <source>Cluster 4</source>
         <translation>ክላስተር 4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="76"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="76"/>
         <source>Cluster 8</source>
         <translation>ክላስተር 8</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="80"/>
         <source>Lines 4x4</source>
         <translation>መስመሮች 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="84"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="84"/>
         <source>Magic 2x2</source>
         <translation>ማጅክ 2x2</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="88"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="88"/>
         <source>Magic 4x4</source>
         <translation>ማጅክ 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="92"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="92"/>
         <source>Ordered 4x4</source>
         <translation>ታዘዙ 4x4</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="96"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="96"/>
         <source>Ordered 6x6</source>
         <translation>ታዘዙ 6x6</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="100"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="100"/>
         <source>Ordered 8x8</source>
         <translation>ታዘዙ 8x8</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="123"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="115"/>
         <source>Bitmap pattern</source>
         <translation>ቢትማፕ ንድፍ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="124"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="116"/>
         <source>Search the image to use as pattern</source>
         <translation>እንደ ንድፍ ለመጠቀም ምስል ይፈልጉ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="148"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="154"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="138"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="144"/>
         <source>Pattern size</source>
         <translation>የንድፍ መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="166"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="156"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="435"/>
         <source>Lightning</source>
         <translation>ብልጭታ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="183"/>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="189"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="173"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="179"/>
         <source>Slope</source>
         <translation>የመስመር ማዕዘን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="202"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="192"/>
         <source>Interception</source>
         <translation>መቆራረጥ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Halftone/share/qml/main.qml" line="208"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Halftone/share/qml/main.qml" line="198"/>
         <source>Intercept</source>
         <translation>ማቆራረጥ</translation>
     </message>
@@ -4382,18 +5884,18 @@
         <translation>የፍሬም ፍጥነት አስገድድ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Implode/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Implode/share/qml/main.qml" line="28"/>
         <source>Amount</source>
         <translation>መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="36"/>
         <source>Choose the automata color</source>
         <extracomment>https://en.wikipedia.org/wiki/Life-like_cellular_automaton</extracomment>
         <translation>የአውቶማታ ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Life/share/qml/main.qml" line="68"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Life/share/qml/main.qml" line="68"/>
         <source>Luma Threshold</source>
         <extracomment>Minimum luminance/light/white level/intensity in a gray or black and white picture. https://en.wikipedia.org/wiki/Luma_(video)</extracomment>
         <translation>ሉማ ከፍተኛ</translation>
@@ -4480,28 +5982,13 @@
         <translation>የትርጉም ጽሑፍ እርምጃ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/MultiSrc/src/share/qml/main.qml" line="160"/>
-        <source>Synchronise</source>
-        <translation>ማስተካከያ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Nervous/share/qml/main.qml" line="45"/>
-        <source>Simple</source>
-        <translation>ቀላል</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Opacity/share/qml/main.qml" line="28"/>
-        <source>Opacity</source>
-        <translation>አስገላቢነት</translation>
-    </message>
-    <message>
         <location filename="../../../libAvKys/ExtraPlugins/Otsu/share/qml/main.qml" line="28"/>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="61"/>
         <source>Levels</source>
         <translation>ደረጃዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Photocopy/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Photocopy/share/qml/main.qml" line="27"/>
         <source>Brightness</source>
         <translation>ብሩህነት</translation>
     </message>
@@ -4557,82 +6044,76 @@
         <translation>የጨረራ ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="51"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="51"/>
         <source>Motion detect</source>
         <translation>እንቅስቃሴ አሳይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="55"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="55"/>
         <source>Rain</source>
         <translation>ዝናብ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="63"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="63"/>
         <source>General parameters</source>
         <translation>አጠቃላይ መመዘኛዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="89"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="89"/>
         <source>Decay</source>
         <translation>ዝላይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="104"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="104"/>
         <source>Motion detection parameters</source>
         <translation>የእንቅስቃሴ ማሳያ መመዘኛዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="150"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="150"/>
         <source>Rain parameters</source>
         <translation>የዝናብ መመዘኛዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="160"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="160"/>
         <source>Minimum drop size</source>
         <translation>ትንሹ የነጠብጣብ መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="176"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="176"/>
         <source>Maximum drop size</source>
         <translation>ከፍተኛው የነጠብጣብ መጠን</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="192"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="192"/>
         <source>Drop thickness</source>
         <translation>የነጠብጣብ ውፍረት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Ripple/share/qml/main.qml" line="209"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Ripple/share/qml/main.qml" line="209"/>
         <source>Drop frequency</source>
         <translation>የነጠብጣብ ድግግም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="38"/>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="38"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="44"/>
         <source>Show lines</source>
         <translation>መስመሮችን አሳይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="56"/>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="62"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="56"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="62"/>
         <source>Hide lines</source>
         <translation>መስመሮችን ደብቅ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="73"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="73"/>
         <source>Hide color</source>
         <translation>ቀለም ደብቅ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ScanLines/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ScanLines/share/qml/main.qml" line="75"/>
         <source>Choose the hide color</source>
         <translation>ለማደብቅ ቀለም ይምረጡ</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/Plugins/Shagadelic/share/qml/main.qml" line="27"/>
-        <location filename="../../../libAvKys/Plugins/Shagadelic/share/qml/main.qml" line="33"/>
-        <source>Mask</source>
-        <translation>ማስኮ</translation>
     </message>
     <message>
         <location filename="../../../libAvKys/Plugins/Temperature/share/qml/main.qml" line="27"/>
@@ -4640,38 +6121,38 @@
         <translation>ትኩሳት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="129"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="143"/>
         <source>Video format</source>
         <translation>የቪዲዮ ቅርጸት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="146"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="155"/>
         <source>Resolution</source>
         <translation>ምሳሌ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="164"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="170"/>
         <source>FPS</source>
         <translation>FPS</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="188"/>
+        <location filename="../../../libAvKys/Plugins/VideoCapture/src/share/qml/main.qml" line="190"/>
         <source>Reset to default values</source>
         <translation>ወደ ነባሪ እሴቶች ዳግም አስጀምር</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="35"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="35"/>
         <source>Choose the vignette color</source>
         <translation>የቪኔት ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="46"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="46"/>
         <source>Aspect</source>
         <extracomment>Aspect ratio</extracomment>
         <translation>አስፔክት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Vignette/share/qml/main.qml" line="80"/>
+        <location filename="../../../libAvKys/Plugins/Vignette/share/qml/main.qml" line="80"/>
         <source>Softness</source>
         <translation>ለስላሳነት</translation>
     </message>
@@ -4712,6 +6193,7 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="162"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="510"/>
         <source>Shadow</source>
         <translation>ጥላ</translation>
     </message>
@@ -4722,6 +6204,7 @@
     </message>
     <message>
         <location filename="../../../libAvKys/ExtraPlugins/Warhol/share/qml/main.qml" line="189"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="521"/>
         <source>Shadow color</source>
         <translation>የጥላ ቀለም</translation>
     </message>
@@ -4731,237 +6214,975 @@
         <translation>የጥላውን ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Warp/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/share/qml/main.qml" line="27"/>
         <source>Ripples</source>
         <translation>እርፍዎች</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Warp/share/qml/main.qml" line="43"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Warp/share/qml/main.qml" line="43"/>
         <source>Duration (in seconds)</source>
         <translation>ቆይታ (በሰከንዶች)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="28"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="33"/>
         <source>X-Axis</source>
         <translation>X-ዘንግ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="38"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="43"/>
         <source>Amplitude (X)</source>
         <translation>አምፕሊትዩድ (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="54"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="59"/>
         <source>Frequency (X)</source>
         <translation>ድግግም (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="70"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="75"/>
         <source>Phase (X)</source>
         <translation>ደረጃ (X)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="85"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="90"/>
         <source>Y-Axis</source>
         <translation>Y-ዘንግ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="95"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="100"/>
         <source>Amplitude (Y)</source>
         <translation>አምፕሊትዩድ (Y)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="111"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="116"/>
         <source>Frequency (Y)</source>
         <translation>ድግግም (Y)</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Wave/share/qml/main.qml" line="127"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="132"/>
         <source>Phase (Y)</source>
         <translation>ደረጃ (Y)</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="46"/>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="149"/>
+        <source>Backgroud color</source>
+        <translation>የጀርባ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Wave/share/qml/main.qml" line="151"/>
+        <source>Choose the backgroud color</source>
+        <translation>የጀርባ ቀለሙን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="70"/>
         <source>Daily Build</source>
         <translation>ዕለታዊ ግንባታ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="60"/>
+        <location filename="../qml/main.qml" line="84"/>
         <source>%1/Picture %2.%3</source>
         <translation>%1/ምስል %2.%3</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="258"/>
+        <location filename="../qml/main.qml" line="183"/>
+        <source>Creating &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>ምናባዊ ካሜራ &lt;b&gt;%1&lt;/b&gt; በመፍጠር ላይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="193"/>
+        <source>Editing &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>ምናባዊ ካሜራ &lt;b&gt;%1&lt;/b&gt; በማስተካከል ላይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="203"/>
+        <source>Removing &lt;b&gt;%1&lt;/b&gt; virtual camera</source>
+        <translation>ምናባዊ ካሜራ &lt;b&gt;%1&lt;/b&gt; በማስወገድ ላይ</translation>
+    </message>
+    <message>
+        <location filename="../qml/main.qml" line="386"/>
         <source>Main menu</source>
         <translation>ዋና ምናሌ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="264"/>
+        <location filename="../qml/main.qml" line="392"/>
         <source>Open main menu</source>
         <translation>ዋና ምናሌ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="295"/>
+        <location filename="../qml/main.qml" line="422"/>
         <source>Start streaming</source>
         <translation>ስትሪሚንግ ጀምር</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="295"/>
+        <location filename="../qml/main.qml" line="422"/>
         <source>Stop streaming</source>
         <translation>ስትሪሚንግ አቁም</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="300"/>
+        <location filename="../qml/main.qml" line="427"/>
         <source>You must add at least one streaming platform to the video outputs</source>
         <translation>ቢያንስ አንድ የስትሪሚንግ መድረክ ወደ ቪዲዮ ውጤቶች መጨመር አለብዎት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="302"/>
+        <location filename="../qml/main.qml" line="429"/>
         <source>The following platforms are not configured:&lt;br/&gt;&lt;br/&gt;%1</source>
         <translation>ሚከተሉት መድረኮች አልተዋቀሩም፡&lt;br/&gt;&lt;br/&gt;%1</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="336"/>
+        <location filename="../qml/main.qml" line="463"/>
         <source>Capture options</source>
         <translation>የቀረጻ አማራጮች</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="342"/>
+        <location filename="../qml/main.qml" line="469"/>
         <source>Open capture options menu</source>
         <translation>የቀረጻ አማራጮች ምናሌ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="373"/>
+        <location filename="../qml/main.qml" line="500"/>
         <source>Open last photo</source>
         <translation>መጨረሻውን ፎቶ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="384"/>
+        <location filename="../qml/main.qml" line="511"/>
         <source>Open last photo taken</source>
         <translation>በመጨረሻ የተወሰደውን ፎቶ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="415"/>
-        <location filename="../qml/main.qml" line="418"/>
+        <location filename="../qml/main.qml" line="536"/>
+        <location filename="../qml/main.qml" line="539"/>
         <source>Take a photo</source>
         <translation>ፎቶ ይውሰዱ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="419"/>
+        <location filename="../qml/main.qml" line="540"/>
         <source>Image capture mode</source>
         <translation>የምስል ቀረጻ ሁነታ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="422"/>
+        <location filename="../qml/main.qml" line="543"/>
         <source>Make a capture and save it to an image file</source>
         <translation>ቀረጻ ያድርጉ እና በምስል ፋይል ያስቀምጡ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="423"/>
+        <location filename="../qml/main.qml" line="544"/>
         <source>Put %1 in image capture mode</source>
         <translation>%1ን በምስል ቀረጻ ሁነታ ያስገቡ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="472"/>
-        <location filename="../qml/main.qml" line="478"/>
+        <location filename="../qml/main.qml" line="593"/>
+        <location filename="../qml/main.qml" line="599"/>
         <source>Record video</source>
         <translation>ቪዲዮ ይመዝግቡ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="473"/>
-        <location filename="../qml/main.qml" line="479"/>
+        <location filename="../qml/main.qml" line="594"/>
+        <location filename="../qml/main.qml" line="600"/>
         <source>Stop video recording</source>
         <translation>ቪዲዮ መዝገብ አቁም</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="476"/>
+        <location filename="../qml/main.qml" line="597"/>
         <source>Video capture mode</source>
         <translation>የቪዲዮ ቀረጻ ሁነታ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="482"/>
+        <location filename="../qml/main.qml" line="603"/>
         <source>Put %1 in video recording mode</source>
         <translation>%1ን በቪዲዮ መዝገብ ሁነታ ያስገቡ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="484"/>
+        <location filename="../qml/main.qml" line="605"/>
         <source>Start recording to a video file</source>
         <translation>ወደ ቪዲዮ ፋይል መዝገብ ይጀምሩ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="485"/>
+        <location filename="../qml/main.qml" line="606"/>
         <source>Stop current video recording</source>
         <translation>አሁን ያለውን የቪዲዮ መዝገብ አቁም</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="512"/>
+        <location filename="../qml/main.qml" line="653"/>
         <source>Open last video</source>
         <translation>መጨረሻውን ቪዲዮ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="524"/>
+        <location filename="../qml/main.qml" line="665"/>
         <source>Open last recorded video</source>
         <translation>በመጨረሻ የተመዘገበውን ቪዲዮ ክፈት</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="760"/>
+        <location filename="../qml/main.qml" line="920"/>
         <source>Installing virtual camera</source>
         <translation>ምናባዊ ካሜራ በመጫን ላይ</translation>
     </message>
     <message>
-        <location filename="../qml/main.qml" line="761"/>
+        <location filename="../qml/main.qml" line="921"/>
         <source>Running commands</source>
         <translation>ትእዛዞች በማስፈፀም ላይ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="34"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="34"/>
         <source>Old color</source>
         <translation>የቆየ ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="36"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="36"/>
         <source>Select the color to replace</source>
         <translation>ለመቀየር ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="48"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="48"/>
         <source>New color</source>
         <translation>አዲስ ቀለም</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/ColorReplace/share/qml/main.qml" line="50"/>
+        <location filename="../../../libAvKys/ExtraPlugins/ColorReplace/share/qml/main.qml" line="50"/>
         <source>Select the new color</source>
         <translation>አዲሱን ቀለም ይምረጡ</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/Plugins/Rotate/share/qml/main.qml" line="29"/>
-        <source>Angle %1°</source>
-        <translation>ዲግሪ %1°</translation>
-    </message>
-    <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Pixelate/share/qml/main.qml" line="27"/>
+        <location filename="../../../libAvKys/Plugins/Pixelate/share/qml/main.qml" line="36"/>
         <source>Block width</source>
         <translation>የብሎክ ስፋት</translation>
     </message>
     <message>
-        <location filename="../../../libAvKys/ExtraPlugins/Pixelate/share/qml/main.qml" line="44"/>
+        <location filename="../../../libAvKys/Plugins/Pixelate/share/qml/main.qml" line="51"/>
         <source>Block height</source>
         <translation>የብሎክ ቁመት</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="34"/>
+        <source>Segments</source>
+        <translation>ክፍሎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="70"/>
+        <source>Rotation</source>
+        <translation>ማዞር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="88"/>
+        <source>Rotation speed</source>
+        <translation>የማዞር ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="106"/>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="28"/>
         <source>Center X</source>
         <translation>መካከለኛ X</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="124"/>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="47"/>
         <source>Center Y</source>
         <translation>መካከለኛ Y</translation>
     </message>
     <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Kaleidoscope/share/qml/main.qml" line="142"/>
+        <source>Mirror</source>
+        <translation>መስታወት</translation>
+    </message>
+    <message>
         <location filename="../../../libAvKys/ExtraPlugins/Swirl/share/qml/main.qml" line="66"/>
         <source>Degrees</source>
         <translation>ዲግሪዎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Nervous/share/qml/main.qml" line="42"/>
+        <source>Smooth</source>
+        <translation>ለስላሳ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="45"/>
+        <source>Horizontal pan</source>
+        <translation>አግድም ማንቀሳቀስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/Zoom/share/qml/main.qml" line="62"/>
+        <source>Vertical pan</source>
+        <translation>ቁመታዊ ማንቀሳቀስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="27"/>
+        <source>Red intensity</source>
+        <translation>የቀይ ጥንካሬ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="45"/>
+        <source>Green intensity</source>
+        <translation>የአረንጓዴ ጥንካሬ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Shagadelic/share/qml/main.qml" line="63"/>
+        <source>Blue intensity</source>
+        <translation>የሰማያዊ ጥንካሬ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="75"/>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="102"/>
+        <source>Text</source>
+        <translation>ጽሑፍ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="79"/>
+        <source>Text from</source>
+        <translation>ጽሑፍ ከ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="81"/>
+        <source>Text box</source>
+        <translation>የጽሑፍ ሳጥን</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="81"/>
+        <source>File</source>
+        <translation>ፋይል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="97"/>
+        <source>Type the text here</source>
+        <translation>ጽሑፉን እዚህ ይተይቡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="114"/>
+        <source>Text file path</source>
+        <translation>የጽሑፍ ፋይል መንገድ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="115"/>
+        <source>Search the text file to use</source>
+        <translation>የሚጠቀሙበትን የጽሑፍ ፋይል ይፈልጉ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="134"/>
+        <source>The text updates automatically when the file changes.</source>
+        <translation>ፋይሉ ሲቀየር ጽሑፉ በራስ-ሰር ይዘምናል።</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="148"/>
+        <source>Family</source>
+        <translation>ቤተሰብ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="157"/>
+        <source>Size (pixels)</source>
+        <translation>መጠን (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="165"/>
+        <source>Bold</source>
+        <translation>ደማቅ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="173"/>
+        <source>Italic</source>
+        <translation>ሰያፍ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="181"/>
+        <source>Underline</source>
+        <translation>ከስር መስመር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="189"/>
+        <source>Strikethrough</source>
+        <translation>በመስመር ሰርዝ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="197"/>
+        <source>Letter spacing (pixels)</source>
+        <translation>የፊደል ክፍተት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="205"/>
+        <source>Line spacing (%)</source>
+        <translation>የመስመር ክፍተት (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="214"/>
+        <source>Antialiasing</source>
+        <translation>የጠርዝ ማለስለስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="225"/>
+        <source>Layout</source>
+        <translation>አቀማመጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="228"/>
+        <source>Frame width</source>
+        <translation>የፍሬም ስፋት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="237"/>
+        <source>Frame height</source>
+        <translation>የፍሬም ቁመት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="246"/>
+        <source>Horizontal alignment</source>
+        <translation>አግድም ማስተካከያ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="249"/>
+        <source>Center</source>
+        <translation>መሃል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="251"/>
+        <source>Justify</source>
+        <translation>ከሁለቱም ጠርዞች አስተካክል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="258"/>
+        <source>Vertical alignment</source>
+        <translation>ቁመታዊ ማስተካከያ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="261"/>
+        <source>Middle</source>
+        <translation>መካከለኛ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="269"/>
+        <source>Word wrap</source>
+        <translation>ቃላትን ወደ ቀጣይ መስመር አውርድ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="277"/>
+        <source>Padding (pixels)</source>
+        <translation>ውስጣዊ ክፍተት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="288"/>
+        <source>Colors</source>
+        <translation>ቀለሞች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="291"/>
+        <source>Text color</source>
+        <translation>የጽሑፍ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="293"/>
+        <source>Choose the text color</source>
+        <translation>የጽሑፉን ቀለም ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="305"/>
+        <source>Background</source>
+        <translation>የጀርባ ክፍል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="319"/>
+        <source>Background fits the text</source>
+        <translation>የጀርባው ክፍል ከጽሑፉ ጋር ይስማማል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="327"/>
+        <source>Shape</source>
+        <translation>ቅርጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="331"/>
+        <source>Cloud (thought)</source>
+        <translation>ደመና (ሐሳብ)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="332"/>
+        <source>Burst (shout)</source>
+        <translation>ፍንዳታ (ጩኸት)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="339"/>
+        <source>Corner radius</source>
+        <translation>የማዕዘን ራዲየስ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="348"/>
+        <source>Enable border</source>
+        <translation>ድንበርን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="356"/>
+        <source>Border color</source>
+        <translation>የድንበር ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="358"/>
+        <source>Choose the border color</source>
+        <translation>የድንበሩን ቀለም ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="368"/>
+        <source>Border width (pixels)</source>
+        <translation>የድንበር ስፋት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="377"/>
+        <source>Enable background shadow</source>
+        <translation>የጀርባ ጥላን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="385"/>
+        <source>Background shadow color</source>
+        <translation>የጀርባ ጥላ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="387"/>
+        <source>Choose the background shadow color</source>
+        <translation>የጀርባ ጥላ ቀለምን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="397"/>
+        <source>Background shadow horizontal offset (pixels)</source>
+        <translation>የጀርባ ጥላ አግድም ማካካሻ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="406"/>
+        <source>Background shadow vertical offset (pixels)</source>
+        <translation>የጀርባ ጥላ ቁመታዊ ማካካሻ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="415"/>
+        <source>Background shadow blur (pixels)</source>
+        <translation>የጀርባ ጥላ ማደብዘዣ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="427"/>
+        <source>Balloon tail</source>
+        <translation>የፊኛ ጅራት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="432"/>
+        <source>None</source>
+        <translation>ምንም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="433"/>
+        <source>Pointer (speech)</source>
+        <translation>ጠቋሚ (ንግግር)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="434"/>
+        <source>Circles (thought)</source>
+        <translation>ክበቦች (ሐሳብ)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="442"/>
+        <source>Direction (degrees, 90 = down)</source>
+        <translation>አቅጣጫ (ዲግሪ፣ 90 = ወደ ታች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="452"/>
+        <source>Length (pixels)</source>
+        <translation>ርዝመት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="462"/>
+        <source>Width (pixels)</source>
+        <translation>ስፋት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="478"/>
+        <source>Enable outline</source>
+        <translation>የውጭ መስመርን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="486"/>
+        <source>Outline color</source>
+        <translation>የውጭ መስመር ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="488"/>
+        <source>Choose the outline color</source>
+        <translation>የውጭ መስመሩን ቀለም ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="498"/>
+        <source>Outline width (pixels)</source>
+        <translation>የውጭ መስመር ስፋት (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="513"/>
+        <source>Enable shadow</source>
+        <translation>ጥላን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="523"/>
+        <source>Choose the shadow color</source>
+        <translation>የጥላውን ቀለም ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="533"/>
+        <source>Horizontal offset (pixels)</source>
+        <translation>አግድም ማካካሻ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="542"/>
+        <source>Vertical offset (pixels)</source>
+        <translation>ቁመታዊ ማካካሻ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="551"/>
+        <source>Blur (pixels)</source>
+        <translation>ማደብዘዣ (ፒክሰሎች)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="562"/>
+        <source>Choose the text file</source>
+        <translation>የጽሑፍ ፋይሉን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="564"/>
+        <source>Text files</source>
+        <translation>የጽሑፍ ፋይሎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/Plugins/TextSrc/share/qml/main.qml" line="565"/>
+        <source>All Files</source>
+        <translation>ሁሉም ፋይሎች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="83"/>
+        <source>Still</source>
+        <translation>የቆመ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="87"/>
+        <source>Loop</source>
+        <translation>ዙር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="96"/>
+        <source>Loop: while Freeze is off, the last seconds of video are kept in memory. When Freeze is on, they are played back and forth.</source>
+        <translation>ዙር፦ ማቆም ጠፍቶ ሲሆን የመጨረሻዎቹ የቪዲዮ ሰከንዶች በማህደረ ትውስታ ይቀመጣሉ። ማቆም ሲበራ ወዲያና ወዲህ ይጫወታሉ።</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="97"/>
+        <source>Still: when Freeze is on, the current frame is kept on the output.</source>
+        <translation>የቆመ፦ ማቆም ሲበራ የአሁኑ ፍሬም በውጤቱ ላይ ይቆያል።</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="106"/>
+        <source>Freeze</source>
+        <translation>አቁም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="118"/>
+        <source>Duration: %1 s</source>
+        <translation>ቆይታ፦ %1 s</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="138"/>
+        <source>Loop maximum height</source>
+        <translation>የዙር ከፍተኛ ቁመት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/FreezeFrame/share/qml/main.qml" line="167"/>
+        <source>The loop is stored at this height or lower and scaled up when played. Estimated memory: %1 MiB (30 FPS, 16:9).</source>
+        <translation>ዙሩ በዚህ ቁመት ወይም ከዚያ በታች ይቀመጣል፣ ሲጫወትም ይሰፋል። የሚገመተው ማህደረ ትውስታ፦ %1 MiB (30 FPS, 16:9)።</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="30"/>
+        <source>Distortion</source>
+        <translation>ማዛባት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="48"/>
+        <source>Edge distortion</source>
+        <translation>የጠርዝ ማዛባት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="84"/>
+        <source>Horizontal center</source>
+        <translation>አግድም መሃል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/LensDistortion/share/qml/main.qml" line="102"/>
+        <source>Vertical center</source>
+        <translation>ቁመታዊ መሃል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="33"/>
+        <source>Radar color</source>
+        <translation>የራዳር ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="35"/>
+        <source>Choose the radar color</source>
+        <translation>የራዳር ቀለሙን ይምረጡ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="54"/>
+        <source>Glow intensity</source>
+        <translation>የብርሃን ግርማ ጥንካሬ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="72"/>
+        <source>Sweep speed</source>
+        <translation>የማሰስ ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="90"/>
+        <source>Sweep width</source>
+        <translation>የማሰስ ስፋት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="108"/>
+        <source>Fade speed</source>
+        <translation>የመደብዘዝ ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="126"/>
+        <source>Keep color</source>
+        <translation>ቀለሙን ጠብቅ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="134"/>
+        <source>Circular radar</source>
+        <translation>ክብ ራዳር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="142"/>
+        <source>Enable glow</source>
+        <translation>ብርሃን አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="150"/>
+        <source>Enable grid</source>
+        <translation>ፍርግርግ አንቃ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Radar/share/qml/main.qml" line="158"/>
+        <source>Grid opacity</source>
+        <translation>የፍርግርግ ግልጽነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="34"/>
+        <source>Glitch rate</source>
+        <translation>የግሊች መጠን</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="70"/>
+        <source>Block displacement</source>
+        <translation>የብሎክ መፈናቀል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="88"/>
+        <source>RGB split</source>
+        <translation>RGB መከፋፈል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="106"/>
+        <source>Line jitter</source>
+        <translation>የመስመር መንቀጥቀጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="124"/>
+        <source>Corruption</source>
+        <translation>ብልሽት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="160"/>
+        <source>Datamosh</source>
+        <translation>ዳታሞሽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="178"/>
+        <source>Datamosh motion</source>
+        <translation>የዳታሞሽ እንቅስቃሴ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Glitch/share/qml/main.qml" line="196"/>
+        <source>Keyframe interval (s)</source>
+        <translation>የቁልፍ ፍሬም ክፍተት (s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="62"/>
+        <source>Fill time (s)</source>
+        <translation>የመሙያ ጊዜ (s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="80"/>
+        <source>Fall time (s)</source>
+        <translation>የመውደቅ ጊዜ (s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="98"/>
+        <source>Hold time (s)</source>
+        <translation>የመያዣ ጊዜ (s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="116"/>
+        <source>Explosion time (s)</source>
+        <translation>የፍንዳታ ጊዜ (s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="134"/>
+        <source>Explosion power</source>
+        <translation>የፍንዳታ ኃይል</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="152"/>
+        <source>Piece color</source>
+        <translation>የቁራጭ ቀለም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="170"/>
+        <source>Border</source>
+        <translation>ድንበር</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Tetromino/share/qml/main.qml" line="188"/>
+        <source>Smart placement</source>
+        <translation>ብልህ አቀማመጥ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="34"/>
+        <source>Window frame</source>
+        <translation>የመስኮት ፍሬም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="42"/>
+        <source>Elephants in their own window</source>
+        <translation>ዝሆኖች በራሳቸው መስኮት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="50"/>
+        <source>Realistic elephant</source>
+        <translation>ተፈጥሯዊ ዝሆን</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="58"/>
+        <source>Camera window size</source>
+        <translation>የካሜራ መስኮት መጠን</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="76"/>
+        <source>Elephants</source>
+        <translation>ዝሆኖች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="94"/>
+        <source>Elephant speed</source>
+        <translation>የዝሆን ፍጥነት</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="112"/>
+        <source>Elephant size</source>
+        <translation>የዝሆን መጠን</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="130"/>
+        <source>Dithering</source>
+        <translation>ዲተሪንግ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/Temple/share/qml/main.qml" line="156"/>
+        <source>Stretch to the frame</source>
+        <translation>እስከ ፍሬሙ ድረስ ዘርጋ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="37"/>
+        <source>Graph</source>
+        <translation>ግራፍ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="44"/>
+        <source>Waveform</source>
+        <translation>የሞገድ ቅርጽ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="48"/>
+        <source>Spectrum</source>
+        <translation>ስፔክትረም</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="59"/>
+        <source>Radius (%)</source>
+        <translation>ራዲየስ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="78"/>
+        <source>Amplitude (%)</source>
+        <translation>አምፕሊቱድ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="97"/>
+        <source>Rotation (°)</source>
+        <translation>ማዞር (°)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="116"/>
+        <source>Symmetric</source>
+        <translation>ተመጣጣኝ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/AudioWarp/share/qml/main.qml" line="127"/>
+        <source>Gain (dB)</source>
+        <translation>ማጉያ (dB)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="29"/>
+        <source>Horizontal position (%)</source>
+        <translation>አግድም ቦታ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="48"/>
+        <source>Vertical position (%)</source>
+        <translation>ቁመታዊ ቦታ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="67"/>
+        <source>Ball size (%)</source>
+        <translation>የኳስ መጠን (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="86"/>
+        <source>Mirror rows</source>
+        <translation>ረድፎችን አንጸባርቅ</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="105"/>
+        <source>Spin speed (°/s)</source>
+        <translation>የመዞር ፍጥነት (°/s)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="124"/>
+        <source>Lights</source>
+        <translation>መብራቶች</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="143"/>
+        <source>Light intensity (%)</source>
+        <translation>የብርሃን ጥንካሬ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="162"/>
+        <source>Light spot size (%)</source>
+        <translation>የብርሃን ነጥብ መጠን (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="181"/>
+        <source>Strobe (%)</source>
+        <translation>ስትሮብ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="200"/>
+        <source>Room darkness (%)</source>
+        <translation>የክፍሉ ጨለማ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="219"/>
+        <source>Video in the mirrors (%)</source>
+        <translation>በመስታወቶቹ ውስጥ ያለ ቪዲዮ (%)</translation>
+    </message>
+    <message>
+        <location filename="../../../libAvKys/ExtraPlugins/DiscoBall/share/qml/main.qml" line="238"/>
+        <source>Sensitivity (dB)</source>
+        <translation>ተጋላጭነት (dB)</translation>
     </message>
 </context>
 </TS>

@@ -21,7 +21,6 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
-import QtMultimedia
 import Ak
 
 Dialog {
@@ -39,12 +38,29 @@ Dialog {
     property alias directory: galleryModel.directory
     property alias model: grid.model
 
+    readonly property color activeHighlight: AkTheme.palette.active.highlight
+    readonly property color activeHighlightedText: AkTheme.palette.active.highlightedText
+
     signal openMedia(url mediaUrl)
 
     function openAtUrl(url)
     {
         open()
         openMedia(url)
+    }
+
+    // The thumbnails provider takes the media URL encoded as an hexadecimal
+    // string of its UTF-8 bytes, so it doesn't depend on how the engine
+    // escapes the characters in the image id.
+    function thumbnailSource(url)
+    {
+        let utf8 = unescape(encodeURIComponent(String(url)))
+        let hex = ""
+
+        for (let i = 0; i < utf8.length; i++)
+            hex += ("0" + utf8.charCodeAt(i).toString(16)).slice(-2)
+
+        return "image://thumbnails/" + hex
     }
 
     function formatBytes(bytes)
@@ -83,13 +99,13 @@ Dialog {
                 Label {
                     text: qsTr("%1 selected").arg(grid.model.selectedCount)
                     font.bold: true
-                    color: AkTheme.palette.active.highlightedText
+                    color: root.activeHighlightedText
                     Layout.fillWidth: true
                 }
                 Label {
                     text: formatBytes(grid.model.totalSelectedSize)
                     font: AkTheme.fontSettings.subtitle2
-                    color: AkTheme.palette.active.highlightedText
+                    color: root.activeHighlightedText
                     Layout.fillWidth: true
                 }
             }
@@ -99,6 +115,7 @@ Dialog {
 
                 ToolButton {
                     icon.source: "image://icons/share"
+                    visible: Ak.platform == "android"
                     implicitWidth: implicitHeight
 
                     onClicked: {
@@ -198,53 +215,44 @@ Dialog {
                     }
                 }
 
-                // Video thumbnail
-                MediaPlayer {
-                    id: videoPlayer
-                    source: videoOutput.visible? model.url: ""
-                    videoOutput: videoOutput
-
-                    // Get first video frame
-                    Component.onCompleted: {
-                        if (model.type === AkMediaGalleryModel.Type_Movie) {
-                            play()
-                            pause()
-
-                            // Seek some time forward to get a more
-                            // representative frame (10% of the video)
-                            if (duration > 0)
-                                seek(Math.min(5000, duration * 0.1))
-                        }
-                    }
-                }
-
-                VideoOutput {
-                    id: videoOutput
-                    anchors.fill: parent
+                // Video thumbnail, generated and cached by the 'thumbnails'
+                // image provider, so there are no decoders running in the
+                // gallery.
+                Image {
+                    id: videoPreview
                     visible: model.type === AkMediaGalleryModel.Type_Movie
-                    fillMode: VideoOutput.PreserveAspectCrop
+                    source: visible? root.thumbnailSource(model.url): ""
+                    fillMode: Image.PreserveAspectCrop
+                    asynchronous: true
+                    anchors.fill: parent
 
                     BusyIndicator {
                         anchors.centerIn: parent
-                        running: videoPlayer.playbackState === MediaPlayer.LoadingState
+                        running: videoPreview.status === Image.Loading
                         visible: running
                     }
                 }
 
                 // video play icon
                 Rectangle {
+                    width: AkUnit.create(60 * AkTheme.controlScale, "dp").pixels
+                    height: width
+                    radius: width / 2
+                    color: root.activeHighlight
+                    opacity: 0.5
                     visible: model.type === AkMediaGalleryModel.Type_Movie
                     anchors.centerIn: parent
-                    width: AkUnit.create(60 * AkTheme.controlScale, "dp").pixels
-                    height: AkUnit.create(60 * AkTheme.controlScale, "dp").pixels
-                    radius: AkUnit.create(30 * AkTheme.controlScale, "dp").pixels
-                    color: "#80000000"
 
-                    Text {
+                    AkColorizedImage {
+                        width: AkUnit.create(40 * AkTheme.controlScale, "dp").pixels
+                        height: width
+                        source: "image://icons/play"
+                        sourceSize: Qt.size(width, height)
+                        color: root.activeHighlightedText
+                        asynchronous: true
+                        mipmap: true
+                        fillMode: Image.PreserveAspectFit
                         anchors.centerIn: parent
-                        text: "▶"
-                        color: "white"
-                        font.pixelSize: AkUnit.create(40 * AkTheme.controlScale, "dp").pixels
                     }
                 }
             }
@@ -257,17 +265,22 @@ Dialog {
                 width: AkUnit.create(40 * AkTheme.controlScale, "dp").pixels
                 height: AkUnit.create(40 * AkTheme.controlScale, "dp").pixels
                 radius: AkUnit.create(20 * AkTheme.controlScale, "dp").pixels
-                color: model.selected? "#2196F3": "transparent"
-                border.color: "white"
+                color: model.selected? root.activeHighlight: Qt.rgba(0, 0, 0, 0)
+                border.color: root.activeHighlightedText
                 border.width: AkUnit.create(2 * AkTheme.controlScale, "dp").pixels
                 visible: grid.model.selectedCount > 0
 
-                Text {
-                    anchors.centerIn: parent
-                    text: "✓"
-                    color: "white"
-                    font.pixelSize: 28
+                AkColorizedImage {
+                    width: AkUnit.create(28 * AkTheme.controlScale, "dp").pixels
+                    height: width
+                    source: "image://icons/check"
+                    sourceSize: Qt.size(width, height)
+                    color: root.activeHighlightedText
+                    asynchronous: true
+                    mipmap: true
+                    fillMode: Image.PreserveAspectFit
                     visible: model.selected
+                    anchors.centerIn: parent
                 }
             }
 
@@ -284,7 +297,7 @@ Dialog {
         Label {
             anchors.centerIn: parent
             text: qsTr("The directory is empty")
-            font.pixelSize: 20
+            font: AkTheme.fontSettings.h6
             visible: grid.count === 0
         }
     }
@@ -307,7 +320,7 @@ Dialog {
             }
             Label {
                 text: qsTr("This action can't be undone.")
-                font.pixelSize: 12
+                font: AkTheme.fontSettings.body1
                 Layout.fillWidth: true
             }
         }

@@ -29,6 +29,7 @@ set(CMAKE_AUTORCC ON)
 
 set(QT_COMPONENTS
     Gui
+    OpenGL
     Qml)
 find_package(QT NAMES Qt${QT_VERSION_MAJOR} COMPONENTS
              ${QT_COMPONENTS}
@@ -42,7 +43,6 @@ qt_add_plugin(Blur
 target_sources(Blur PRIVATE
                src/blur.h
                src/blurelement.h
-               src/pixel.h
                src/blur.cpp
                src/blurelement.cpp
                Blur.qrc
