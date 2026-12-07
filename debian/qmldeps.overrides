@@ -4,7 +4,4 @@
 Ak
 AkControls
 Webcamoid
-ColorKeyElement
-DelayGrabElement
-FaceDetectElement
-RippleElement
+TextSrcElement

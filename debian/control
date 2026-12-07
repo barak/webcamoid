@@ -19,14 +19,16 @@ Build-Depends: debhelper-compat (= 14),
 	       libqt6svg6-dev,
 	       libswresample-dev,
 	       libswscale-dev,
+	       libturbojpeg0-dev,
 	       libusb-1.0-0-dev,
-	       libusb-dev,
-	       libuvc-dev,
 	       libv4l-dev,
 	       libvulkan-dev,
+	       libwayland-dev,
 	       libwebpdemux2,
+	       libx11-dev,
 	       libxext-dev,
 	       libxfixes-dev,
+	       libxrandr-dev,
 	       linux-libc-dev,
 	       portaudio19-dev,
 	       qml6-module-qt-labs-folderlistmodel,
@@ -87,13 +89,11 @@ Description: full featured webcam capture application
   * Many recording formats.
   * Virtual webcam support for feeding other programs.
 
-Package: libavkys9
+Package: libavkys10
 Section: libs
 Architecture: linux-any
 Multi-Arch: same
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: libavkys7 (<< 7.2.1+dfsg1-5~)
-Replaces: libavkys7 (<< 7.2.1+dfsg1-5~)
 Description: full featured webcam capture application - library
  webcamoid allows one to capture, save and view a video stream. It also can
  do a lot of funny things.
@@ -119,9 +119,7 @@ Package: libavkys-dev
 Section: libdevel
 Architecture: linux-any
 Multi-Arch: same
-Depends: libavkys9 (= ${binary:Version}), ${misc:Depends}
-Breaks: libavkys7 (<= 7.2.1+dfsg1-5~)
-Replaces: libavkys7 (<= 7.2.1+dfsg1-5~)
+Depends: libavkys10 (= ${binary:Version}), ${misc:Depends}
 Description: full featured webcam capture application - dev
  webcamoid allows one to capture, save and view a video stream. It also can
  do a lot of funny things.
@@ -147,8 +145,6 @@ Package: webcamoid-plugins
 Architecture: linux-any
 Multi-Arch: same
 Depends: ${misc:Depends}, ${shlibs:Depends}
-Breaks: qb-plugins (= 6.2.0)
-Replaces: qb-plugins (= 6.2.0)
 Description: full featured webcam capture application - plugins
  webcamoid allows one to capture, save and view a video stream. It also can
  do a lot of funny things.

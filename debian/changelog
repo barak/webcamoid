@@ -1,3 +1,37 @@
+webcamoid (10.0.0-1) unstable; urgency=medium
+
+  * New upstream release.  Upstream highlights:
+    - Video composition reworked: several sources (cameras, screens,
+      files, images, text, solid colors) composed on a shared canvas by a
+      new OpenGL compositor, with a layout editor and per-source effects.
+    - Local streaming presented as an ONVIF network camera (RTSP, MJPEG,
+      fragmented MP4/WebM over HTTP).
+    - Shared encoding settings with hardware encoder selection.
+    - New effects: Audio Level Meter, Audio Radial Warp, Cube, Disco Ball,
+      Freeze Frame, Glitch, Kaleidoscope, Lens Distortion, Radar, Temple,
+      Tetromino.
+    - 28 effects (including FaceDetect, Ripple, ColorKey and DelayGrab)
+      moved out to the separate ExtraPlugins project; the libuvc capture
+      plugin was removed.
+  * SONAME bump: rename libavkys9 to libavkys10.
+  * Configure with -DNOCHECKUPDATES=ON and an empty GITHUB_APP_CLIENT_ID,
+    disabling the new update check and GitHub sign-in daily builds
+    channel, which would download and install binaries from outside the
+    archive.
+  * Build depend on libturbojpeg0-dev (new MJPEG encoder support), and
+    explicitly on libx11-dev, libxrandr-dev and libwayland-dev for screen
+    capture.  Drop libusb-dev and libuvc-dev, no longer used.
+  * Update debian/qmldeps.overrides for the QML modules now registered
+    from C++ (TextSrcElement replacing the effects that moved out).
+  * Drop lintian overrides for the removed libuvc and FaceDetect plugins.
+  * Drop Breaks/Replaces on libavkys7 and qb-plugins, which predate
+    oldoldstable.
+  * debian/copyright: drop stanzas for files no longer shipped upstream
+    (FaceDetect haar cascades and masks, usb.ids), add the BSD-2-Clause
+    Tanner Helland colour temperature code, update years and Source URL.
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Mon, 07 Dec 2026 21:30:57 +0000
+
 webcamoid (9.4.0-2) unstable; urgency=medium
 
   * Fix the QML module dependencies (closes: #1089101, #1142265). The

@@ -1,41 +1,24 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: webcamoid
-Source: http://webcamoid.github.io/#downloads
+Source: https://github.com/webcamoid/webcamoid
 
 Files: *
-Copyright: 2011-2019 Gonzalo Exequiel Pedone <hipersayan.x@gmail.com>
+Copyright: 2011-2026 Gonzalo Exequiel Pedone <hipersayan.x@gmail.com>
 License: GPL-3+
 
-Files: libAvKys/Plugins/FaceDetect/src/haar/*
-Copyright: 2016  Gonzalo Exequiel Pedone <hipersayan.x@gmail.com>
-           2000       Intel Corporation
-License: GPL-3+ and BSD-3-Clause
-
-Files: libAvKys/Plugins/FaceDetect/share/haarcascades/*
-Copyright: 2000      Intel Corporation
-           2004      Hannes Kruppa and Bernt Schiele (ETH Zurich, Switzerland)
-           2006-2011 Modesto Castrillon-Santana (IUSIANI, University of
-                     Las Palmas de Gran Canaria, Spain)
-License: BSD-3-Clause
-
-Files: libAvKys/Plugins/FaceDetect/share/masks/*
-Copyright: 2017 ?
-License: CC0-1.0
-Comment: All files in THIS FOLDER incorporates work from
-         https://openclipart.org/
+Files: libAvKys/Plugins/Temperature/src/temperatureelement.cpp
+Copyright: 2011-2026 Gonzalo Exequiel Pedone <hipersayan.x@gmail.com>
+           2012 Tanner Helland
+License: GPL-3+ and BSD-2-Clause
 
 Files: io.github.webcamoid.Webcamoid.metainfo.xml
 Copyright: 2020 Joel Barrios <darkshram@gmail.com>
 License: CC0-1.0
 Comment: license from metadata license in metadata; year and author from git log
 
-Files: libAvKys/Plugins/VideoCapture/src/capture/libuvc/share/usbdb/usb.ids
-Copyright: 2016-2021 Stephen J. Gowdy <linux.usb.ids@gmail.com>
-License: BSD-3-clause
-
 Files: debian/*
 Copyright: 2015-2019 Herbert Parentes Fortes Neto <hpfn@debian.org>
-           2022-2023 Barak A. Pearlmutter <bap@debian.org>
+           2022-2026 Barak A. Pearlmutter <bap@debian.org>
 License: GPL-3+
 
 License: GPL-3+
@@ -55,31 +38,27 @@ License: GPL-3+
  On Debian systems, the complete text of the GNU General
  Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
 
-License: BSD-3-Clause
+License: BSD-2-Clause
  Redistribution and use in source and binary forms, with or without
- modification, are permitted provided that the following conditions
- are met:
+ modification, are permitted provided that the following conditions are met:
  .
- * Redistribution's of source code must retain the above copyright notice,
-   this list of conditions and the following disclaimer.
- * Redistribution's in binary form must reproduce the above copyright
-   notice, this list of conditions and the following disclaimer in the
-   documentation and/or other materials provided with the distribution.
- * The name of Contributor may not be used to endorse or promote
-   products derived from this software without specific prior written
-   permission.
+ 1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
  .
- This software is provided by the copyright holders and contributors
- "as is" and any express or implied warranties, including, but not limited
- to, the implied warranties of merchantability and fitness for a
- particular purpose are disclaimed. In no event shall the Contributors be
- liable for any direct, indirect, incidental, special, exemplary, or
- consequential damages (including, but not limited to, procurement of
- substitute goods or services; loss of use, data, or profits; or business
- interruption) however caused and on any theory of liability, whether in
- contract, strict liability, or tort (including negligence or otherwise)
- arising in any way out of the use of this software, even if advised of
- the possibility of such damage.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 License: CC0-1.0
  To the extent possible under law, the author(s) have dedicated all copyright

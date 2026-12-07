@@ -14,6 +14,8 @@ override_dh_auto_configure:
 	dh_auto_configure -- \
 	 -DCMAKE_BUILD_TYPE=Release \
 	 -DUPDATE_TRANSLATIONS=OFF \
+	 -DNOCHECKUPDATES=ON \
+	 -DGITHUB_APP_CLIENT_ID= \
 	 -DQT_QMAKE_EXECUTABLE=/usr/lib/qt6/bin/qmake \
 	 -DLRELEASE_TOOL=/usr/lib/qt6/bin/lrelease \
 	 -DLUPDATE_TOOL=/usr/lib/qt6/bin/lupdate
