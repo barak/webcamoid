@@ -1,0 +1,23 @@
+webcamoid (10.0.0-1) unstable; urgency=medium
+
+  Upstream has moved 28 video effects out of webcamoid into a separate
+  ExtraPlugins project, which is not packaged in Debian. These effects
+  are no longer available:
+
+    ColorFilter, ColorKey, ColorReplace, ColorTap, ColorTransform,
+    Convolve, DelayGrab, Denoise, Distort, Dizzy, Equalize, FaceDetect,
+    FalseColor, FrameOverlap, Halftone, Implode, Life, MatrixTransform,
+    Nervous, OilPaint, Photocopy, Quark, Ripple, Saturated, ScanLines,
+    Shagadelic, Warp and Wave.
+
+  The Rotate, Opacity and FpsControl effects have also been removed. Use
+  the per-source rotation and opacity in the new layout editor, and the
+  frame rate setting in the Composition panel, instead.
+
+  The libuvc video capture plugin has been removed as well; cameras are
+  still captured through V4L2 and PipeWire.
+
+  Effect chains saved by earlier versions that use any of these effects
+  will be missing them.
+
+ -- Barak A. Pearlmutter <bap@debian.org>  Mon, 07 Dec 2026 21:30:57 +0000

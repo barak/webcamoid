@@ -24,6 +24,7 @@ webcamoid (10.0.0-1) unstable; urgency=medium
   * Update debian/qmldeps.overrides for the QML modules now registered
     from C++ (TextSrcElement replacing the effects that moved out).
   * Drop lintian overrides for the removed libuvc and FaceDetect plugins.
+  * Add debian/NEWS entry about the effects and plugins removed upstream.
   * Drop Breaks/Replaces on libavkys7 and qb-plugins, which predate
     oldoldstable.
   * debian/copyright: drop stanzas for files no longer shipped upstream
