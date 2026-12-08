@@ -1,0 +1,19 @@
+#!/bin/sh
+# Every installed libavkys-dev header must compile on its own, using only
+# the packages libavkys-dev depends on.  Catches headers that include
+# headers that are not installed, or need a Qt module not depended on.
+set -e
+
+cd "${AUTOPKGTEST_TMP:-$(mktemp -d)}"
+CXXFLAGS="-std=c++17 -fPIC $(pkg-config --cflags Qt6Core Qt6Gui)"
+fail=0
+for h in /usr/include/libAvKys/*.h /usr/include/libAvKys/iak/*.h; do
+    h=${h#/usr/include/}
+    if echo "#include <$h>" | g++ $CXXFLAGS -fsyntax-only -x c++ -; then
+        echo "ok   $h"
+    else
+        echo "FAIL $h"
+        fail=1
+    fi
+done
+exit $fail

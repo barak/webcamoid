@@ -1,2 +1,3 @@
 libAvKys/Lib/src/*.h usr/include/libAvKys
 usr/lib/*/libavkys.so
+libAvKys/Lib/src/iak/*.h usr/include/libAvKys/iak

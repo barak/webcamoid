@@ -5,3 +5,6 @@ Restrictions: allow-stderr, superficial
 Tests: qml-modules
 Depends: @, libgl1-mesa-dri, xauth, xvfb
 Restrictions: allow-stderr
+
+Tests: headers
+Depends: libavkys-dev, g++, pkgconf

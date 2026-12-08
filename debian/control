@@ -119,7 +119,7 @@ Package: libavkys-dev
 Section: libdevel
 Architecture: linux-any
 Multi-Arch: same
-Depends: libavkys10 (= ${binary:Version}), ${misc:Depends}
+Depends: libavkys10 (= ${binary:Version}), qt6-base-dev, ${misc:Depends}
 Description: full featured webcam capture application - dev
  webcamoid allows one to capture, save and view a video stream. It also can
  do a lot of funny things.

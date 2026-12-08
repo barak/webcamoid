@@ -30,8 +30,14 @@ webcamoid (10.0.0-1) unstable; urgency=medium
   * debian/copyright: drop stanzas for files no longer shipped upstream
     (FaceDetect haar cascades and masks, usb.ids), add the BSD-2-Clause
     Tanner Helland colour temperature code, update years and Source URL.
+  * debian/copyright: describe the Wayland protocol XMLs (Expat and
+    HPND-sell-variant), the CC0 openclipart icons, the third-party licence
+    texts, and CODE_OF_CONDUCT.md (CC-BY-SA-3.0).
+  * libavkys-dev: install the iak/ headers, which the installed headers
+    include, and depend on qt6-base-dev, whose headers they include.
+  * New autopkgtest compiling each libavkys-dev header on its own.
 
- -- Barak A. Pearlmutter <bap@debian.org>  Mon, 07 Dec 2026 21:30:57 +0000
+ -- Barak A. Pearlmutter <bap@debian.org>  Tue, 08 Dec 2026 13:56:26 +0000
 
 webcamoid (9.4.0-2) unstable; urgency=medium
 
