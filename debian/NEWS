@@ -1,8 +1,7 @@
 webcamoid (10.0.0-1) unstable; urgency=medium
 
   Upstream has moved 28 video effects out of webcamoid into a separate
-  ExtraPlugins project, which is not packaged in Debian. These effects
-  are no longer available:
+  ExtraPlugins project. These effects are no longer available in Debian:
 
     ColorFilter, ColorKey, ColorReplace, ColorTap, ColorTransform,
     Convolve, DelayGrab, Denoise, Distort, Dizzy, Equalize, FaceDetect,
@@ -19,5 +18,15 @@ webcamoid (10.0.0-1) unstable; urgency=medium
 
   Effect chains saved by earlier versions that use any of these effects
   will be missing them.
+
+  ExtraPlugins is not free software that Debian can distribute. Its
+  source is kept in a private upstream repository, and only upstream's
+  paying GitHub sponsors can access it. It is not part of the published
+  webcamoid source and its license is unknown, so it cannot be included
+  in Debian.
+
+  The new in-application update channel is disabled in this package. It
+  lets sponsors sign in with GitHub and download and install upstream's
+  daily builds.
 
  -- Barak A. Pearlmutter <bap@debian.org>  Mon, 07 Dec 2026 21:30:57 +0000
